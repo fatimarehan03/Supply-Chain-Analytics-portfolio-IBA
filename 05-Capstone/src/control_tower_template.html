@@ -144,7 +144,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
  <div class="filters"><label>Supplier origin<select id="f-origin"><option value="">All</option></select></label><label>Supplier segment<select id="f-seg"><option value="">All</option></select></label></div>
  <div class="grid k4" id="proc-tiles"></div>
  <div class="grid c2" style="margin-top:14px">
-  <div class="card"><h3>Committed vs invoiced spend by month</h3><p class="sub">PKR million by PO issue month. Committed excludes interunit denim transfers; invoiced is net of GST.</p><div class="chart" id="proc-spend"></div></div>
+  <div class="card"><h3>Committed vs invoiced spend by month</h3><p class="sub">PKR million by PO issue month. Committed excludes interunit denim transfers; invoiced is net of GST and credit notes.</p><div class="chart" id="proc-spend"></div></div>
   <div class="card"><h3>Direct material dominates external spend</h3><p class="sub">PKR million committed, by category, whole horizon.</p><div class="chart" id="proc-cat"></div></div>
  </div>
  <div class="card" style="margin-top:14px"><h3>Supplier risk ranking</h3><p class="sub">Risk index = 50% late share (1 − OTIF) + 30% mean model-estimated miss risk + 20% quality rejection, scaled to 100. Click a column header to sort.</p><div class="tablewrap" id="proc-sup"></div></div>
@@ -350,7 +350,7 @@ $("#exec-tiles").innerHTML = [
   tile("Forecast demand", fmt(C.weekly_forecast_pairs) + " pairs/wk", `${F.horizon_weeks}-week horizon · accuracy ${pct(E.forecast_accuracy)} (100 − WAPE)`, null),
   tile("Supplier OTIF", pct(E.otif), "to promise; illustrative target 95%", ["Below target", "crit"]),
   tile("Ready by production need", pct(E.ready_by_need), "PO lines accepted by required-by date", ["Critical gap", "crit"]),
-  tile("Procurement committed", pkr(E.committed_m, 0), `invoiced ${pkr(E.invoiced_m, 0)} net · paid ${pkr(E.paid_m, 0)} incl. GST`, null),
+  tile("Procurement committed", pkr(E.committed_m, 0), `invoiced ${pkr(E.invoiced_m, 0)} net of credits · paid ${pkr(E.paid_m, 0)} incl. GST`, null),
   tile("Raw-material stock value", pkr(E.inventory_value_m, 2), `at snapshot ${D.as_of}`, null),
   tile("Customer fill rate", pct(E.fill_rate_baseline), `baseline policy; ${pct(E.fill_rate_improved)} with M2 improved policy`, ["Improve", "serious"]),
   tile("Items to reorder now", `${E.reorder_items} of ${D.inventory.length}`, `lots worth ${pkr(C.reorder_value / 1e6, 2)}`, ["Act", "crit"]),

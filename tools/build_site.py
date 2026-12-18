@@ -69,6 +69,7 @@ def deck_facts(d: dict) -> list[str]:
         f"{card['train_rows']:,} earlier lines", f"{card['test_rows']:,} lines issued",
         f"{e['forecast_accuracy']}%", f"{e['otif']}%", f"{e['ready_by_need']}%",
         f"{e['reorder_items']} of {len(d['inventory'])}", f"{e['open_lines']} lines",
+        f"PKR {e['invoiced_m']:,.0f}m", f"PKR {e['committed_m']:,.0f}m committed",
     ]
     base = scn["Five POs needing attention"]["materials_below_rop"]
     facts.append(f"Base: {base} of 25 raw materials")
@@ -82,7 +83,7 @@ def deck_facts(d: dict) -> list[str]:
 def build_facts(d: dict) -> list[str]:
     """Strings the "How it was built" deck must show, recomputed here rather than copied.
 
-    These are the deck's hand checks (recall and precision, the denim reorder point, the Milestone 3
+    These are the deck's recompute checks (recall and precision, the denim reorder point, the Milestone 3
     saving), so a change in any module's data that is not carried onto the slides stops the build.
     """
     e, card, ch = d["exec"], d["ml"]["card"], d["chain"]

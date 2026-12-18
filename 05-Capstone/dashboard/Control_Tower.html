@@ -146,7 +146,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
  <div class="filters"><label>Supplier origin<select id="f-origin"><option value="">All</option></select></label><label>Supplier segment<select id="f-seg"><option value="">All</option></select></label></div>
  <div class="grid k4" id="proc-tiles"></div>
  <div class="grid c2" style="margin-top:14px">
-  <div class="card"><h3>Committed vs invoiced spend by month</h3><p class="sub">PKR million by PO issue month. Committed excludes interunit denim transfers; invoiced is net of GST.</p><div class="chart" id="proc-spend"></div></div>
+  <div class="card"><h3>Committed vs invoiced spend by month</h3><p class="sub">PKR million by PO issue month. Committed excludes interunit denim transfers; invoiced is net of GST and credit notes.</p><div class="chart" id="proc-spend"></div></div>
   <div class="card"><h3>Direct material dominates external spend</h3><p class="sub">PKR million committed, by category, whole horizon.</p><div class="chart" id="proc-cat"></div></div>
  </div>
  <div class="card" style="margin-top:14px"><h3>Supplier risk ranking</h3><p class="sub">Risk index = 50% late share (1 − OTIF) + 30% mean model-estimated miss risk + 20% quality rejection, scaled to 100. Click a column header to sort.</p><div class="tablewrap" id="proc-sup"></div></div>
@@ -1310,7 +1310,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
  },
  "exec": {
   "committed_m": 1517.0,
-  "invoiced_m": 1500.8,
+  "invoiced_m": 1495.8,
   "paid_m": 1610.1,
   "ap_open_m": 154.9,
   "overdue_m": 60.3,
@@ -1751,7 +1751,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
  "procurement": {
   "kpi": {
    "committed_PKR": 1516950925.45,
-   "invoiced_net_PKR": 1500833222.88,
+   "invoiced_net_PKR": 1495793321.96,
    "paid_PKR": 1610131450.96,
    "ap_open_PKR": 154904668.03,
    "overdue_PKR": 60291139.68,
@@ -1776,7 +1776,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
    {
     "month": "2024-10",
     "committed_m": 13.06,
-    "invoiced_m": 13.0,
+    "invoiced_m": 12.95,
     "otif": 46.3,
     "ready": 63.0,
     "pr_to_po": 10.0,
@@ -1785,7 +1785,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
    {
     "month": "2024-11",
     "committed_m": 69.2,
-    "invoiced_m": 69.04,
+    "invoiced_m": 68.97,
     "otif": 47.8,
     "ready": 43.6,
     "pr_to_po": 11.0,
@@ -1794,7 +1794,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
    {
     "month": "2024-12",
     "committed_m": 72.11,
-    "invoiced_m": 72.23,
+    "invoiced_m": 71.89,
     "otif": 48.3,
     "ready": 47.1,
     "pr_to_po": 11.1,
@@ -1803,7 +1803,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
    {
     "month": "2025-01",
     "committed_m": 60.37,
-    "invoiced_m": 60.41,
+    "invoiced_m": 60.15,
     "otif": 52.5,
     "ready": 49.6,
     "pr_to_po": 10.9,
@@ -1812,7 +1812,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
    {
     "month": "2025-02",
     "committed_m": 69.33,
-    "invoiced_m": 69.04,
+    "invoiced_m": 68.8,
     "otif": 49.6,
     "ready": 47.8,
     "pr_to_po": 10.9,
@@ -1821,7 +1821,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
    {
     "month": "2025-03",
     "committed_m": 51.29,
-    "invoiced_m": 51.41,
+    "invoiced_m": 51.22,
     "otif": 53.2,
     "ready": 49.2,
     "pr_to_po": 11.2,
@@ -1830,7 +1830,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
    {
     "month": "2025-04",
     "committed_m": 57.32,
-    "invoiced_m": 57.29,
+    "invoiced_m": 57.1,
     "otif": 51.1,
     "ready": 48.7,
     "pr_to_po": 10.9,
@@ -1839,7 +1839,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
    {
     "month": "2025-05",
     "committed_m": 69.52,
-    "invoiced_m": 69.87,
+    "invoiced_m": 69.42,
     "otif": 53.4,
     "ready": 52.0,
     "pr_to_po": 10.9,
@@ -1848,7 +1848,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
    {
     "month": "2025-06",
     "committed_m": 64.11,
-    "invoiced_m": 64.15,
+    "invoiced_m": 63.99,
     "otif": 50.7,
     "ready": 49.3,
     "pr_to_po": 10.9,
@@ -1857,7 +1857,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
    {
     "month": "2025-07",
     "committed_m": 51.26,
-    "invoiced_m": 51.26,
+    "invoiced_m": 51.11,
     "otif": 50.5,
     "ready": 51.4,
     "pr_to_po": 11.2,
@@ -1866,7 +1866,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
    {
     "month": "2025-08",
     "committed_m": 41.24,
-    "invoiced_m": 41.11,
+    "invoiced_m": 40.93,
     "otif": 51.1,
     "ready": 49.6,
     "pr_to_po": 11.1,
@@ -1875,7 +1875,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
    {
     "month": "2025-09",
     "committed_m": 50.59,
-    "invoiced_m": 50.67,
+    "invoiced_m": 50.47,
     "otif": 48.8,
     "ready": 47.4,
     "pr_to_po": 11.2,
@@ -1884,7 +1884,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
    {
     "month": "2025-10",
     "committed_m": 49.71,
-    "invoiced_m": 49.15,
+    "invoiced_m": 48.99,
     "otif": 54.2,
     "ready": 50.2,
     "pr_to_po": 11.3,
@@ -1893,7 +1893,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
    {
     "month": "2025-11",
     "committed_m": 50.94,
-    "invoiced_m": 51.05,
+    "invoiced_m": 50.84,
     "otif": 50.7,
     "ready": 50.7,
     "pr_to_po": 10.9,
@@ -1902,7 +1902,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
    {
     "month": "2025-12",
     "committed_m": 55.19,
-    "invoiced_m": 55.37,
+    "invoiced_m": 55.07,
     "otif": 53.4,
     "ready": 48.0,
     "pr_to_po": 10.9,
@@ -1911,7 +1911,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
    {
     "month": "2026-01",
     "committed_m": 82.06,
-    "invoiced_m": 81.92,
+    "invoiced_m": 81.75,
     "otif": 53.5,
     "ready": 50.4,
     "pr_to_po": 11.0,
@@ -1920,7 +1920,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
    {
     "month": "2026-02",
     "committed_m": 70.81,
-    "invoiced_m": 69.83,
+    "invoiced_m": 69.73,
     "otif": 56.3,
     "ready": 49.3,
     "pr_to_po": 11.0,
@@ -1929,7 +1929,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
    {
     "month": "2026-03",
     "committed_m": 71.32,
-    "invoiced_m": 71.16,
+    "invoiced_m": 70.98,
     "otif": 52.8,
     "ready": 47.4,
     "pr_to_po": 11.0,
@@ -1938,7 +1938,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
    {
     "month": "2026-04",
     "committed_m": 55.81,
-    "invoiced_m": 55.94,
+    "invoiced_m": 55.64,
     "otif": 49.3,
     "ready": 42.4,
     "pr_to_po": 11.2,
@@ -1947,7 +1947,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
    {
     "month": "2026-05",
     "committed_m": 77.4,
-    "invoiced_m": 76.52,
+    "invoiced_m": 76.41,
     "otif": 50.2,
     "ready": 47.3,
     "pr_to_po": 10.9,
@@ -1956,7 +1956,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
    {
     "month": "2026-06",
     "committed_m": 71.28,
-    "invoiced_m": 70.85,
+    "invoiced_m": 70.71,
     "otif": 51.2,
     "ready": 47.0,
     "pr_to_po": 11.0,
@@ -1965,7 +1965,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
    {
     "month": "2026-07",
     "committed_m": 87.88,
-    "invoiced_m": 87.94,
+    "invoiced_m": 87.53,
     "otif": 51.4,
     "ready": 45.9,
     "pr_to_po": 10.9,
@@ -1974,7 +1974,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
    {
     "month": "2026-08",
     "committed_m": 83.68,
-    "invoiced_m": 83.57,
+    "invoiced_m": 83.23,
     "otif": 50.5,
     "ready": 50.5,
     "pr_to_po": 11.1,
@@ -1983,7 +1983,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
    {
     "month": "2026-09",
     "committed_m": 49.25,
-    "invoiced_m": 49.1,
+    "invoiced_m": 49.01,
     "otif": 51.4,
     "ready": 50.4,
     "pr_to_po": 11.2,
@@ -6996,7 +6996,7 @@ $("#exec-tiles").innerHTML = [
   tile("Forecast demand", fmt(C.weekly_forecast_pairs) + " pairs/wk", `${F.horizon_weeks}-week horizon · accuracy ${pct(E.forecast_accuracy)} (100 − WAPE)`, null),
   tile("Supplier OTIF", pct(E.otif), "to promise; illustrative target 95%", ["Below target", "crit"]),
   tile("Ready by production need", pct(E.ready_by_need), "PO lines accepted by required-by date", ["Critical gap", "crit"]),
-  tile("Procurement committed", pkr(E.committed_m, 0), `invoiced ${pkr(E.invoiced_m, 0)} net · paid ${pkr(E.paid_m, 0)} incl. GST`, null),
+  tile("Procurement committed", pkr(E.committed_m, 0), `invoiced ${pkr(E.invoiced_m, 0)} net of credits · paid ${pkr(E.paid_m, 0)} incl. GST`, null),
   tile("Raw-material stock value", pkr(E.inventory_value_m, 2), `at snapshot ${D.as_of}`, null),
   tile("Customer fill rate", pct(E.fill_rate_baseline), `baseline policy; ${pct(E.fill_rate_improved)} with M2 improved policy`, ["Improve", "serious"]),
   tile("Items to reorder now", `${E.reorder_items} of ${D.inventory.length}`, `lots worth ${pkr(C.reorder_value / 1e6, 2)}`, ["Act", "crit"]),

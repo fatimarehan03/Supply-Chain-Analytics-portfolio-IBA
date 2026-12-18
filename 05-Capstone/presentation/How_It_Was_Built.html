@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How the portfolio was built · Fatima Rehan</title>
-<meta name="description" content="How the MGT-353 supply chain analytics portfolio was built: the data spine, the build pipeline, where AI was used, what it got wrong and how each mistake was caught. Prepared by Fatima Rehan.">
+<meta name="description" content="How the MGT-353 supply chain analytics portfolio was built: the data spine, the build pipeline and its checks, the six errors caught in review, and three numbers anyone can recompute. Prepared by Fatima Rehan.">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/css/portfolio.css">
 <style>
@@ -139,6 +139,9 @@ table.rules .src { display: inline-block; margin-left: 6px; font: 700 11px/1 var
 .calc .so { margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 15px; color: var(--ink-2); line-height: 1.45; }
 
 /* limits */
+.rules4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+.rules4 div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-size: 15px; line-height: 1.4; color: var(--ink-2); box-shadow: var(--shadow-sm); }
+.rules4 b { display: block; color: var(--ink); font: 700 16px/1.3 var(--font-head); margin-bottom: 3px; }
 .lims { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .lims div { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px; min-height: 176px; font-size: 17px; line-height: 1.5; color: var(--ink-2); box-shadow: var(--shadow-sm); border-left: 4px solid var(--stitch); }
 .lims b { display: block; color: var(--ink); font: 700 20px/1.3 var(--font-head); margin-bottom: 6px; }
@@ -198,7 +201,7 @@ body.show-notes .notes-panel { display: block; }
   <div>
    <div class="kicker">MGT-353 · Portfolio method · IBA Karachi</div>
    <h1>How the portfolio was <em>built<span class="stop">.</span></em></h1>
-   <p class="sub">One denim SKU, four milestones and a capstone: how the data moves, how the pipeline runs, where AI helped, and how its mistakes were caught.</p>
+   <p class="sub">One denim SKU, four milestones and a capstone: how the data moves, how the pipeline runs, which errors the checks caught, and three numbers you can recompute.</p>
    <div class="by"><b>Prepared by Fatima Rehan</b><br>Faculty: Faisal Jalal · December 2026<br>Nishat Mills Limited (PSX: NML) · Men's indigo denim jeans<br>SKU NML-MJ-IND-ST-W32L32 · BOM v1.0</div>
    <div class="disc"><b>Illustrative model built from public information and synthetic data.</b> Not company internal data.</div>
   </div>
@@ -212,7 +215,7 @@ body.show-notes .notes-panel { display: block; }
   </ol>
  </div>
  <footer class="sf"><span><b>How it was built</b> · MGT-353 portfolio, Fatima Rehan</span><span class="pg"></span></footer>
- <aside class="notes"><p>“Good morning. I'm Fatima Rehan, and this is my MGT-353 portfolio. This talk is about how it was built, not only what it found. One product runs through all of it: a pair of Nishat Mills men's indigo denim jeans, waist 32, length 32. I'll show how the data moves, how the pipeline runs, where AI helped, what AI got wrong, and how each mistake was caught.”</p><p><em>[About 30 seconds.]</em></p></aside>
+ <aside class="notes"><p>“Good morning. I'm Fatima Rehan, and this is my MGT-353 portfolio. This talk is about how it was built, not only what it found. One product runs through all of it: a pair of Nishat Mills men's indigo denim jeans, waist 32, length 32. I'll show how the data moves, how the pipeline runs, which errors the checks caught, and three numbers you can recompute with me.”</p><p><em>[About 30 seconds.]</em></p></aside>
 </section>
 
 <!-- 2 · The question -->
@@ -290,7 +293,7 @@ body.show-notes .notes-panel { display: block; }
 <section class="slide" aria-label="The build pipeline">
  <div class="kicker">04 · The build pipeline</div>
  <h2>Nothing ships until two automatic gates pass</h2>
- <p class="lead">AI drafted the code for every step. The gates decide what ships, and both have stopped a build in this project.</p>
+ <p class="lead">Code runs every step. Two gates decide what ships, and both have stopped a build in this project.</p>
  <div class="pipe">
   <div class="ps"><div class="n">1</div><h3>Generate</h3><p>Python writes the synthetic data from fixed seeds: 353 for Milestone 1, 42 for the rest.</p></div>
   <div class="ps gate"><div class="n">2</div><h3>Validate <em class="gtag">Gate</em></h3><p>Row counts, keys and reconciliations are asserted. Any failure stops the build.</p></div>
@@ -308,30 +311,11 @@ body.show-notes .notes-panel { display: block; }
  <aside class="notes"><p>“Every milestone runs the same six steps. Generate: Python creates the synthetic data from a fixed seed, 353 in Milestone 1 and 42 everywhere else, so every run gives identical numbers. Validate: the scripts check row counts, keys and reconciliations, and stop if anything fails. Analyse: the models run. Build: each dashboard is generated from its own data file. Check: a script compares the key figures on the slides with the data and stops the build if they drift, and a link check catches broken links. Publish: GitHub Pages serves the site. The capstone rebuilds with one command.”</p><p><em>[About 1 minute 15 seconds. Point at the two dark gate boxes and the red notes under them.]</em></p></aside>
 </section>
 
-<!-- 6 · AI use -->
-<section class="slide" aria-label="Where AI was used">
- <div class="kicker">05 · AI use</div>
- <h2>AI wrote the drafts<span class="stop">.</span> The logs say where<span class="stop">.</span></h2>
- <p class="lead">Tools named in the logs: ChatGPT and Codex for Milestone 1, a Codex runtime for the Milestone 3 workbook, and Claude (Anthropic) for the capstone, the site and these decks.</p>
- <table class="dt ai">
-  <thead><tr><th>Where</th><th>What AI produced</th><th>What was checked or corrected</th></tr></thead>
-  <tbody>
-   <tr class="m1"><td><span class="mod"></span><b>M1 · Forecast</b></td><td>Research, analysis code, dashboard and writing</td><td>Revenue checked against PSX filings; data fixed at seed 353 with its hash archived; holdout actuals perturbed to prove no leakage</td></tr>
-   <tr class="m2"><td><span class="mod"></span><b>M2 · Inventory</b></td><td>Code, BOM tables and 730 days of data</td><td>Cutting efficiency, yield and zipper spec corrected; open POs dropped from lead-time estimates</td></tr>
-   <tr class="m3"><td><span class="mod"></span><b>M3 · Network</b></td><td>Location model and reports</td><td>Rebuilt on BOM v1.0; a solver closure error fixed; a missed storage allowance restored</td></tr>
-   <tr class="m4"><td><span class="mod"></span><b>M4 · Procurement</b></td><td>Generator for 10,000 PO lines, analysis and dashboards</td><td>Generator failed its quantity and payables tests and was fixed; a service penalty added</td></tr>
-   <tr class="mcap"><td><span class="mod"></span><b>Capstone</b></td><td>Integration, risk model, Control Tower, site and decks</td><td>OTIF target rejected; model rebuilt; leakage fields removed; slide figures checked by script</td></tr>
-  </tbody>
- </table>
- <footer class="sf"><span><b>AI use</b> · the AI-use log in each milestone folder and 05-Capstone/docs/AI_Use_Log.md</span><span class="pg"></span></footer>
- <aside class="notes"><p>“AI was used in every milestone, as the course asks, and every folder has a log. In Milestone 1 it was ChatGPT and Codex, for research, code, the dashboard and writing. <em>[Name the tool you used for Milestones 2 to 4; those logs do not name it.]</em> The capstone, the site and these decks were drafted with Claude, from Anthropic. In every case AI produced code and first drafts. I set the questions, chose the product, approved the bill of materials, and decided what to change when a check failed.”</p><p><em>[About 1 minute.]</em></p></aside>
-</section>
-
-<!-- 7 · Corrections -->
-<section class="slide" aria-label="What AI got wrong">
- <div class="kicker">06 · Corrections</div>
- <h2>What AI got wrong, and how each one was caught</h2>
- <p class="lead">Six errors recorded in the logs, and the test, audit or cross-check that caught each one.</p>
+<!-- 6 · Corrections -->
+<section class="slide" aria-label="Six errors and how each was caught">
+ <div class="kicker">05 · Corrections</div>
+ <h2>Six errors<span class="stop">,</span> and how each one was caught</h2>
+ <p class="lead">Six errors recorded in the milestone logs, and the test, audit or cross-check that caught each one.</p>
  <div class="errs">
   <div class="err m3"><div class="k">Milestone 3 · Network</div><h3>The wrong bill of materials</h3><p>The first build borrowed another product's BOM through a crosswalk.</p><p><b>Caught by</b> integration review. <b>Fix:</b> rebuilt on BOM v1.0.</p></div>
   <div class="err m4"><div class="k">Milestone 4 · Procurement</div><h3>A generator that failed its own tests</h3><p>Quantities and payables did not reconcile.</p><p><b>Caught by</b> the validation gate. <b>Fix:</b> generator corrected.</p></div>
@@ -340,15 +324,15 @@ body.show-notes .notes-panel { display: block; }
   <div class="err mcap"><div class="k">Capstone · Target</div><h3>A target that scored like a coin</h3><p>Predicting on-time-in-full to the supplier's promise gave an AUC of about 0.52.</p><p><b>Caught by</b> the holdout test. <b>Fix:</b> target is now ready by need date.</p></div>
   <div class="err mcap"><div class="k">Capstone · Scenarios</div><h3>Two numbers for one thing</h3><p>The scenario counted 15 items below reorder point; Milestone 2 said 19.</p><p><b>Caught by</b> a cross-check between modules. <b>Fix:</b> scenarios move M2's own reorder points.</p></div>
  </div>
- <footer class="sf"><span><b>Corrections</b> · milestone AI-use logs and 05-Capstone/docs/AI_Use_Log.md</span><span class="pg"></span></footer>
+ <footer class="sf"><span><b>Corrections</b> · the correction log in each milestone folder and in 05-Capstone/docs</span><span class="pg"></span></footer>
  <aside class="notes"><p>“This is the slide that matters most, because it shows the checks working. The first network model used another product's bill of materials through a crosswalk, so it was rebuilt on version 1.0. The procurement generator failed its own quantity and payables tests, so it could not finish until it was fixed. The network cost audit missed a storage allowance of PKR 92.47 a pair, and it was restored. The first risk model just re-learned a simple rule and added nothing, so it was rebuilt as the rule plus a model that only scores the lines the rule calls safe. Predicting on-time-in-full directly scored an AUC of 0.52, a coin flip, so that target was dropped. And the dashboard's scenario counted 15 items below reorder point while Milestone 2 said 19; the scenario now moves Milestone 2's own reorder points, so the two agree.”</p><p><em>[About 1 minute 30 seconds. This is the slide to slow down on.]</em></p></aside>
 </section>
 
-<!-- 8 · Decisions -->
+<!-- 7 · Decisions -->
 <section class="slide" aria-label="Decisions that were mine">
- <div class="kicker">07 · Decisions</div>
- <h2>AI drafted<span class="stop">.</span> These calls were mine<span class="stop">.</span></h2>
- <p class="lead">Each of these is recorded in a milestone file or an AI-use log.</p>
+ <div class="kicker">06 · Decisions</div>
+ <h2>Five calls that were mine</h2>
+ <p class="lead">Each of these is on record in a milestone file or log.</p>
  <ol class="dec">
   <li><span class="rn">1</span><span class="what">One company, one product</span><span class="why">Chose Nishat Mills, its N-Denim &amp; Garments segment and one men's denim jean, so every milestone could share data.</span></li>
   <li><span class="rn">2</span><span class="what">Approved the bill of materials</span><span class="why">Asked for evidence-based revisions, then approved BOM v1.0 for Milestones 2, 3 and 4.</span></li>
@@ -356,13 +340,13 @@ body.show-notes .notes-panel { display: block; }
   <li><span class="rn">4</span><span class="what">Fixed the risk model</span><span class="why">When the model leaned on one rule, asked for a design in which the model adds something.</span></li>
   <li><span class="rn">5</span><span class="what">Kept the data honest</span><span class="why">Refused to plant a supplier pattern in the synthetic data to flatter the model, and shipped its limits instead.</span></li>
  </ol>
- <footer class="sf"><span><b>Decisions</b> · M1 AI-use log, M2 BOM approval dialogue, 05-Capstone/docs/AI_Use_Log.md</span><span class="pg"></span></footer>
- <aside class="notes"><p>“AI drafts. The decisions stay with me, and these are on record. I chose Nishat Mills, its denim segment and this one jean. I approved the bill of materials after asking for evidence-based revisions. When the network model used the wrong bill of materials, I asked for the rebuild. When the risk model leaned on one rule, I asked for it to be fixed. And when one option was to add a supplier pattern to the synthetic data so the model would look smarter, I said no. I kept the data as generated and shipped the honest model, which states its own limits.”</p><p><em>[About 1 minute.]</em></p></aside>
+ <footer class="sf"><span><b>Decisions</b> · the M2 BOM approval record and each milestone's log</span><span class="pg"></span></footer>
+ <aside class="notes"><p>“The decisions stay with me, and these are on record. I chose Nishat Mills, its denim segment and this one jean. I approved the bill of materials after asking for evidence-based revisions. When the network model used the wrong bill of materials, I asked for the rebuild. When the risk model leaned on one rule, I asked for it to be fixed. And when one option was to add a supplier pattern to the synthetic data so the model would look smarter, I said no. I kept the data as generated and shipped the honest model, which states its own limits.”</p><p><em>[About 1 minute.]</em></p></aside>
 </section>
 
-<!-- 9 · Guardrails -->
+<!-- 8 · Guardrails -->
 <section class="slide" aria-label="Guardrails">
- <div class="kicker">08 · Guardrails</div>
+ <div class="kicker">07 · Guardrails</div>
  <h2>Six guardrails that run on every build</h2>
  <p class="lead">They are code, not promises, so they run again whenever anything is rebuilt.</p>
  <div class="g6">
@@ -377,9 +361,9 @@ body.show-notes .notes-panel { display: block; }
  <aside class="notes"><p>“These run on every build, not once. Fixed seeds. Validation files that stop the build. A time split: the model learns from 7,647 lines issued before 1 May 2026 and is tested on 2,327 lines issued after. Fields that give away the answer, like receipt dates, were removed. The alert threshold was chosen on earlier months and frozen before testing. Milestones 2 to 4 tag their data real, derived, assumed or synthetic, so assumptions are visible. And a script checked this deck's key figures against the data before it was exported.”</p><p><em>[About 1 minute.]</em></p></aside>
 </section>
 
-<!-- 10 · Recompute -->
+<!-- 9 · Recompute -->
 <section class="slide" aria-label="Three numbers I can recompute">
- <div class="kicker">09 · Proof</div>
+ <div class="kicker">08 · Proof</div>
  <h2>Three numbers I can recompute in front of you</h2>
  <p class="lead">Each one takes a calculator and a file from the repository.</p>
  <div class="calc">
@@ -398,28 +382,9 @@ body.show-notes .notes-panel { display: block; }
  <aside class="notes"><p>“Here are three numbers you can ask me to redo. Recall: 990 caught out of 1,208 late lines, 82%. Precision: 990 real out of 1,286 flags, 77%. The denim reorder point: 180 metres a day over a 13.5-day lead time is 2,431 metres, plus 1,313 metres of safety stock, so 3,744 metres, against 3,743 in Milestone 2; the gap is rounding. About 90% of the variance behind that safety stock comes from lead-time variability, not demand. And the network saving: PKR 311,690 a year on 80 million is 0.4%, which is why I recommend a pilot, not a move.”</p><p><em>[About 1 minute 15 seconds. Say “I redid these by hand” only after you have.]</em></p></aside>
 </section>
 
-<!-- 11 · Course rules -->
-<section class="slide" aria-label="How this meets the course AI rules">
- <div class="kicker">10 · Course rules</div>
- <h2>How this meets the course's AI rules</h2>
- <p class="lead">The briefs do not ban AI. They require it, with conditions.</p>
- <table class="dt rules">
-  <thead><tr><th>The brief says</th><th>Where this project meets it</th></tr></thead>
-  <tbody>
-   <tr><td><q>AI is required as an accelerator, not as a substitute for understanding.</q><span class="src">M1</span></td><td>Slides 6 to 10: what AI did, what it got wrong, my decisions, and numbers I can redo</td></tr>
-   <tr><td><q>keep a prompt/correction log</q><span class="src">M2 to M4</span></td><td>An AI-use and corrections log in every milestone folder, plus the capstone log</td></tr>
-   <tr><td><q>Do not assert that generated files or tests exist unless executed.</q><span class="src">M2 to M4</span></td><td>Every output is written by code that ran; the checks are files you can open</td></tr>
-   <tr><td><q>three independently checked calculations</q><span class="src">M2 to M4</span></td><td>independent_checks.csv in Milestones 2 and 4, and three worked calculations on slide 10</td></tr>
-   <tr><td><q>Disclose AI assistance and be able to explain and reproduce your work.</q><span class="src">Capstone</span></td><td>Disclosed here and in every log; each README lists the commands that rebuild it</td></tr>
-  </tbody>
- </table>
- <footer class="sf"><span><b>Course rules</b> · MGT-353 milestone and capstone briefs</span><span class="pg"></span></footer>
- <aside class="notes"><p>“The briefs call AI an accelerator, not a substitute for understanding. They ask for a log, for code that was run and verified, for independent checks, and for work you can explain and reproduce. The logs are in every folder. Every output comes from code that ran, and nothing claims a test that did not run. The three checks are on the previous slide. And each milestone's README lists the commands that rebuild it.”</p><p><em>[About 1 minute.]</em></p></aside>
-</section>
-
-<!-- 12 · Limits -->
+<!-- 10 · Limits -->
 <section class="slide" aria-label="What this cannot tell you">
- <div class="kicker">11 · Limits</div>
+ <div class="kicker">09 · Limits</div>
  <h2>What this cannot tell you</h2>
  <p class="lead">Every limit is written down before anyone has to find it.</p>
  <div class="lims">
@@ -434,11 +399,37 @@ body.show-notes .notes-panel { display: block; }
  <aside class="notes"><p>“Five limits. The data is synthetic and calibrated to public figures, so it shows a method, not Nishat's real performance. Milestone 4 runs at an 18 times scale. The risk model's signal is the date cushion, the gap between the promised date and the need date; supplier history added nothing in this data, with an AUC of 0.729 with the cushion and 0.520 without. The carbon figure covers outbound road transport only. And the network saving is small, which is why I recommend a pilot. To make it real, I would need ERP purchase-order history with need dates, receipt and QA timestamps.”</p><p><em>[About 1 minute.]</em></p></aside>
 </section>
 
-<!-- 13 · Questions -->
+<!-- 11 · AI use -->
+<section class="slide" aria-label="Where AI was used and how the rules are met">
+ <div class="kicker">10 · AI use</div>
+ <h2>Where AI was used and how the rules are met</h2>
+ <p class="lead">Tools named in the logs: ChatGPT and Codex (Milestone 1), a Codex runtime (Milestone 3 workbook) and Claude by Anthropic (capstone, site and decks). The six errors on slide 6 were in AI drafts.</p>
+ <table class="dt ai">
+  <caption class="sr-only">What AI produced in each milestone, and what was checked or corrected</caption>
+  <thead><tr><th>Where</th><th>What AI produced</th><th>What was checked or corrected</th></tr></thead>
+  <tbody>
+   <tr class="m1"><td><span class="mod"></span><b>M1 · Forecast</b></td><td>Research, analysis code, dashboard, writing</td><td>PSX revenue check; seed 353 hash archived; leakage test</td></tr>
+   <tr class="m2"><td><span class="mod"></span><b>M2 · Inventory</b></td><td>Code, BOM tables and 730 days of data</td><td>Cutting efficiency, yield and zipper spec corrected</td></tr>
+   <tr class="m3"><td><span class="mod"></span><b>M3 · Network</b></td><td>Location model and reports</td><td>Rebuilt on BOM v1.0; solver error fixed; storage cost restored</td></tr>
+   <tr class="m4"><td><span class="mod"></span><b>M4 · Procurement</b></td><td>10,000-line generator, analysis, dashboards</td><td>Failed its own tests and was fixed; service penalty added</td></tr>
+   <tr class="mcap"><td><span class="mod"></span><b>Capstone</b></td><td>Integration, model, Control Tower, decks</td><td>Target and model rebuilt; slide figures checked by script</td></tr>
+  </tbody>
+ </table>
+ <div class="rules4" role="list" aria-label="How the course rules on AI are met">
+  <div role="listitem"><b>Keep a correction log</b>One in every milestone folder, plus the capstone's</div>
+  <div role="listitem"><b>Run it, don't assert it</b>Every output is written by code that ran</div>
+  <div role="listitem"><b>Check three calculations</b>independent_checks.csv in M2 and M4, and slide 9</div>
+  <div role="listitem"><b>Disclose and reproduce</b>This slide; each README lists its rebuild commands</div>
+ </div>
+ <footer class="sf"><span><b>AI use</b> · each milestone's AI-use log, 05-Capstone/docs/AI_Use_Log.md and the MGT-353 briefs</span><span class="pg"></span></footer>
+ <aside class="notes"><p>“One slide on AI, because the course requires it and asks for it to be disclosed. The briefs call AI an accelerator, not a substitute for understanding, and every folder has a log. In Milestone 1 it was ChatGPT and Codex, for research, code, the dashboard and writing. <em>[Name the tool you used for Milestones 2 and 4; those logs do not name it.]</em> Milestone 3's workbook used a Codex runtime. The capstone, the site and these decks were drafted with Claude, from Anthropic. In every case AI produced code and first drafts. I set the questions, chose the product, approved the bill of materials, and decided what to change when a check failed. The six errors on slide 6 were in those drafts, and the checks caught them. The briefs also ask for code that was really run, for independent checks, and for work you can reproduce: every output comes from code that ran, the three checks are on slide 9, and each README lists the commands that rebuild it.”</p><p><em>[About 1 minute 15 seconds.]</em></p></aside>
+</section>
+
+<!-- 12 · Questions -->
 <section class="slide dark s-qa" aria-label="Questions">
  <div class="qa-grid">
   <div>
-   <div class="kicker">12 · Questions</div>
+   <div class="kicker">11 · Questions</div>
    <h2>Questions</h2>
    <ul class="links">
     <li><a href="../../index.html">Portfolio site<span>fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA</span></a></li>
@@ -450,7 +441,7 @@ body.show-notes .notes-panel { display: block; }
   <div class="qrbox"><svg class="qr" viewBox="-2 -2 41 41" role="img" aria-label="QR code that opens the portfolio site" shape-rendering="crispEdges"><rect x="-2" y="-2" width="41" height="41" fill="#fff"/><path fill="#0b1f3a" d="M0 0h7v1h-7zM10 0h5v1h-5zM16 0h1v1h-1zM18 0h1v1h-1zM20 0h2v1h-2zM26 0h1v1h-1zM28 0h1v1h-1zM30 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h2v1h-2zM14 1h3v1h-3zM19 1h1v1h-1zM21 1h2v1h-2zM24 1h1v1h-1zM26 1h2v1h-2zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM11 2h2v1h-2zM19 2h3v1h-3zM23 2h2v1h-2zM26 2h1v1h-1zM30 2h1v1h-1zM32 2h3v1h-3zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM14 3h2v1h-2zM17 3h1v1h-1zM19 3h2v1h-2zM22 3h1v1h-1zM25 3h3v1h-3zM30 3h1v1h-1zM32 3h3v1h-3zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h2v1h-2zM13 4h1v1h-1zM15 4h2v1h-2zM19 4h3v1h-3zM23 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM32 4h3v1h-3zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM15 5h2v1h-2zM18 5h1v1h-1zM20 5h2v1h-2zM26 5h2v1h-2zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h7v1h-7zM8 7h1v1h-1zM12 7h3v1h-3zM16 7h1v1h-1zM19 7h1v1h-1zM21 7h2v1h-2zM24 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM11 8h1v1h-1zM14 8h2v1h-2zM18 8h1v1h-1zM20 8h1v1h-1zM23 8h6v1h-6zM30 8h5v1h-5zM0 9h1v1h-1zM2 9h4v1h-4zM7 9h1v1h-1zM10 9h2v1h-2zM13 9h1v1h-1zM15 9h2v1h-2zM25 9h1v1h-1zM28 9h1v1h-1zM31 9h1v1h-1zM34 9h2v1h-2zM0 10h7v1h-7zM8 10h4v1h-4zM14 10h1v1h-1zM18 10h1v1h-1zM20 10h2v1h-2zM27 10h4v1h-4zM35 10h2v1h-2zM3 11h2v1h-2zM14 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM21 11h1v1h-1zM24 11h1v1h-1zM28 11h1v1h-1zM31 11h1v1h-1zM36 11h1v1h-1zM3 12h4v1h-4zM8 12h1v1h-1zM10 12h3v1h-3zM17 12h1v1h-1zM20 12h1v1h-1zM22 12h5v1h-5zM28 12h3v1h-3zM32 12h2v1h-2zM35 12h2v1h-2zM7 13h1v1h-1zM10 13h3v1h-3zM14 13h1v1h-1zM16 13h2v1h-2zM20 13h1v1h-1zM22 13h2v1h-2zM28 13h1v1h-1zM31 13h1v1h-1zM0 14h1v1h-1zM2 14h3v1h-3zM6 14h1v1h-1zM8 14h2v1h-2zM11 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM25 14h4v1h-4zM31 14h3v1h-3zM36 14h1v1h-1zM1 15h2v1h-2zM5 15h1v1h-1zM7 15h2v1h-2zM10 15h1v1h-1zM13 15h3v1h-3zM17 15h7v1h-7zM27 15h1v1h-1zM29 15h4v1h-4zM6 16h2v1h-2zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM24 16h4v1h-4zM29 16h4v1h-4zM34 16h2v1h-2zM0 17h2v1h-2zM3 17h2v1h-2zM8 17h1v1h-1zM10 17h1v1h-1zM12 17h2v1h-2zM15 17h1v1h-1zM18 17h1v1h-1zM20 17h2v1h-2zM28 17h1v1h-1zM31 17h1v1h-1zM33 17h1v1h-1zM35 17h1v1h-1zM4 18h1v1h-1zM6 18h2v1h-2zM11 18h2v1h-2zM15 18h2v1h-2zM18 18h2v1h-2zM21 18h2v1h-2zM27 18h1v1h-1zM30 18h2v1h-2zM35 18h2v1h-2zM2 19h3v1h-3zM10 19h2v1h-2zM14 19h2v1h-2zM18 19h5v1h-5zM26 19h2v1h-2zM29 19h2v1h-2zM32 19h1v1h-1zM36 19h1v1h-1zM1 20h1v1h-1zM6 20h2v1h-2zM9 20h2v1h-2zM12 20h2v1h-2zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM22 20h6v1h-6zM29 20h2v1h-2zM32 20h3v1h-3zM0 21h4v1h-4zM7 21h3v1h-3zM13 21h2v1h-2zM16 21h1v1h-1zM18 21h2v1h-2zM23 21h1v1h-1zM25 21h1v1h-1zM28 21h2v1h-2zM33 21h1v1h-1zM0 22h2v1h-2zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h2v1h-2zM15 22h2v1h-2zM18 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h5v1h-5zM30 22h4v1h-4zM35 22h2v1h-2zM0 23h1v1h-1zM10 23h1v1h-1zM13 23h2v1h-2zM19 23h2v1h-2zM23 23h1v1h-1zM26 23h4v1h-4zM31 23h2v1h-2zM35 23h2v1h-2zM0 24h2v1h-2zM3 24h1v1h-1zM6 24h1v1h-1zM8 24h3v1h-3zM12 24h1v1h-1zM14 24h2v1h-2zM18 24h9v1h-9zM28 24h5v1h-5zM34 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM4 25h1v1h-1zM8 25h1v1h-1zM10 25h2v1h-2zM15 25h3v1h-3zM21 25h1v1h-1zM23 25h3v1h-3zM28 25h2v1h-2zM31 25h1v1h-1zM34 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM14 26h1v1h-1zM20 26h1v1h-1zM25 26h6v1h-6zM33 26h4v1h-4zM0 27h1v1h-1zM4 27h1v1h-1zM7 27h3v1h-3zM12 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM27 27h2v1h-2zM30 27h3v1h-3zM35 27h2v1h-2zM0 28h1v1h-1zM6 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM17 28h1v1h-1zM23 28h3v1h-3zM28 28h9v1h-9zM8 29h5v1h-5zM15 29h3v1h-3zM19 29h3v1h-3zM23 29h6v1h-6zM32 29h2v1h-2zM0 30h7v1h-7zM9 30h1v1h-1zM14 30h4v1h-4zM20 30h2v1h-2zM26 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h3v1h-3zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM15 31h4v1h-4zM21 31h4v1h-4zM28 31h1v1h-1zM32 31h2v1h-2zM35 31h2v1h-2zM0 32h1v1h-1zM2 32h3v1h-3zM6 32h1v1h-1zM8 32h1v1h-1zM10 32h2v1h-2zM16 32h1v1h-1zM19 32h1v1h-1zM21 32h1v1h-1zM24 32h9v1h-9zM34 32h1v1h-1zM36 32h1v1h-1zM0 33h1v1h-1zM2 33h3v1h-3zM6 33h1v1h-1zM8 33h1v1h-1zM12 33h2v1h-2zM15 33h1v1h-1zM17 33h2v1h-2zM20 33h1v1h-1zM22 33h2v1h-2zM29 33h2v1h-2zM32 33h2v1h-2zM36 33h1v1h-1zM0 34h1v1h-1zM2 34h3v1h-3zM6 34h1v1h-1zM8 34h3v1h-3zM14 34h3v1h-3zM18 34h2v1h-2zM22 34h1v1h-1zM27 34h2v1h-2zM35 34h2v1h-2zM0 35h1v1h-1zM6 35h1v1h-1zM9 35h5v1h-5zM15 35h1v1h-1zM19 35h3v1h-3zM24 35h1v1h-1zM27 35h2v1h-2zM30 35h1v1h-1zM32 35h1v1h-1zM36 35h1v1h-1zM0 36h7v1h-7zM8 36h1v1h-1zM10 36h1v1h-1zM13 36h1v1h-1zM15 36h1v1h-1zM17 36h3v1h-3zM22 36h2v1h-2zM25 36h1v1h-1zM27 36h1v1h-1zM29 36h1v1h-1zM32 36h5v1h-5z"/></svg>Scan to open the portfolio</div>
  </div>
  <footer class="sf"><span><b>Prepared by Fatima Rehan</b> · MGT-353 Supply Chain Analytics · IBA Karachi</span><span class="pg"></span></footer>
- <aside class="notes"><p>“Everything I showed is on the site and in the repository, and the QR code opens it. If you want to see any number rebuilt, I can run it now. Thank you.”</p><p><em>[Prepared answers are in the outline doc, section 10. Keep each answer under 30 seconds and point at the file that proves it.]</em></p></aside>
+ <aside class="notes"><p>“Everything I showed is on the site and in the repository, and the QR code opens it. If you want to see any number rebuilt, I can run it now. Thank you.”</p><p><em>[Prepared answers are in the outline doc, sections 8 and 9. Keep each answer under 30 seconds and point at the file that proves it.]</em></p></aside>
 </section>
 
 </main>
