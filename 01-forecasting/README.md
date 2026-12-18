@@ -2,6 +2,10 @@
 
 > Illustrative models built from public information and synthetic data. Not company internal data.
 
+<a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/01-forecasting/M1-Forecasting-Nishat-Mills/MGT353_Forecasting_M1_FatimaRehan_NishatMills_Dashboard.html"><img src="../assets/thumbs/m1-dashboard.jpg" alt="Milestone 1 forecasting dashboard: KPI tiles, weekly demand with forecast, and the method comparison" width="100%"></a>
+
+**[▶ Open the live dashboard](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/01-forecasting/M1-Forecasting-Nishat-Mills/MGT353_Forecasting_M1_FatimaRehan_NishatMills_Dashboard.html)** · [Decision memo (PDF)](M1-Forecasting-Nishat-Mills/MGT353_Forecasting_M1_FatimaRehan_NishatMills_Executive_Decision_Memo.pdf) · [← Portfolio site](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/)
+
 ## Portfolio Milestone 1: Forecasting Intelligence Dashboard & Decision Story
 
 **Folder:** [`M1-Forecasting-Nishat-Mills/`](M1-Forecasting-Nishat-Mills/) · **Live dashboard:** [open in browser](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/01-forecasting/M1-Forecasting-Nishat-Mills/MGT353_Forecasting_M1_FatimaRehan_NishatMills_Dashboard.html)

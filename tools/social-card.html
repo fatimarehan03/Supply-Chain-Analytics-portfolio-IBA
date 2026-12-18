@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Social preview card</title>
+<!-- Source for assets/img/og-card.jpg (1200 x 630). Render with: node tools/render_social_card.js -->
+<link rel="stylesheet" href="../assets/css/portfolio.css">
+<style>
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+.card { position: relative; width: 1200px; height: 630px; box-sizing: border-box; padding: 64px 72px; color: #fff;
+  background: radial-gradient(900px 500px at 90% 0%, #1b4580 0%, transparent 60%), linear-gradient(160deg, #0b1f3a 0%, #071427 100%); }
+.card::before { content: ""; position: absolute; inset: 0; background: var(--twill); }
+.card::after { content: ""; position: absolute; inset: 22px; border: 2px dashed rgba(244,114,48,.55); border-radius: 22px; }
+.card > * { position: relative; z-index: 1; }
+.k { font: 700 18px/1.3 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: #ffb48a; }
+h1 { font: 800 76px/1.02 var(--font-head); letter-spacing: -.035em; margin: 18px 0 18px; }
+h1 em { font-style: normal; color: #ffb48a; }
+p { font: 400 26px/1.4 var(--font-body); color: #cfdaea; margin: 0; max-width: 900px; }
+.stats { position: absolute; left: 72px; right: 72px; bottom: 64px; display: flex; gap: 18px; }
+.s { flex: 1; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 14px 18px; }
+.s b { display: block; font: 800 36px/1.1 var(--font-head); }
+.s span { font: 500 16px/1.3 var(--font-body); color: #a9bbd6; }
+.by { position: absolute; right: 72px; top: 64px; font: 600 18px/1.3 var(--font-body); color: #d5e0f0; }
+</style>
+</head>
+<body>
+<div class="card">
+ <div class="k">Supply Chain Analytics Portfolio · IBA Karachi</div>
+ <div class="by">Fatima Rehan</div>
+ <h1>Supply arrives <em>late<span class="stop">.</span></em></h1>
+ <p>Forecast, inventory, network, procurement and a PO risk model for one Nishat Mills denim SKU, joined in a live control tower.</p>
+ <div class="stats">
+  <div class="s"><b>82.6%</b><span>forecast accuracy</span></div>
+  <div class="s"><b>51.2%</b><span>supplier OTIF</span></div>
+  <div class="s"><b>48.5%</b><span>PO lines ready by need</span></div>
+  <div class="s"><b>82%</b><span>late lines caught by rule + model</span></div>
+ </div>
+</div>
+</body>
+</html>

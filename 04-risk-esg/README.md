@@ -2,6 +2,10 @@
 
 > Illustrative model built from public information and synthetic data. Not company internal data.
 
+<a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/dashboard/Control_Tower.html#risk"><img src="../assets/thumbs/ct-risk.jpg" alt="Risk and ESG tab of the Control Tower: likelihood by impact heat map and ESG indicators" width="100%"></a>
+
+**[▶ Open the live heat map](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/dashboard/Control_Tower.html#risk)** (Control Tower, Risk &amp; ESG tab) · [← Portfolio site](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/)
+
 The course has no separate milestone brief for this module; the capstone guidelines ask for "relevant risks and sustainability indicators". This folder holds both, computed from the Milestone 1–4 data by [`05-Capstone/src/capstone.py`](../05-Capstone/src/capstone.py) and shown live on the [Control Tower · Risk & ESG tab](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/dashboard/Control_Tower.html#risk).
 
 ## Key finding

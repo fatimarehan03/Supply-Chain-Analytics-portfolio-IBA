@@ -1,7 +1,7 @@
 scenario,materials_below_rop,change_vs_base,extra_rop_value_PKR,note
-Demand +20%,18,3,938821.4178701793,Normal-approximation ROP recomputed from M2 parameters; intermittent MRO spares are approximate.
-Supplier lead time +7 days,19,4,1579546.661721084,Normal-approximation ROP recomputed from M2 parameters; intermittent MRO spares are approximate.
-Demand +20% and lead time +7 days,20,5,2834277.4119354817,Normal-approximation ROP recomputed from M2 parameters; intermittent MRO spares are approximate.
-Inventory -10% target,15,0,-111337.73374150001,"Target cut PKR 111,338; on-hand above ROP worth PKR 15,198 can be released without breaching ROP."
-Critical material delay,15,0,0.0,11 open high-criticality lines; denim cover 6.0 days.
-Five POs needing attention,15,0,0.0,PL09652 TR-BUTTON (Critical); PL09638 TR-ZIP (Critical); PL09642 TR-ZIP (Critical); PL09778 TR-SIZE (Critical); PL09735 TR-CARE (Critical)
+Demand +20%,19,1,938821.4178701793,Milestone 2 reorder point moved by the normal-approximation change; intermittent MRO spares are approximate.
+Supplier lead time +7 days,20,2,1579546.661721084,Milestone 2 reorder point moved by the normal-approximation change; intermittent MRO spares are approximate.
+Demand +20% and lead time +7 days,21,3,2834277.4119354817,Milestone 2 reorder point moved by the normal-approximation change; intermittent MRO spares are approximate.
+Inventory -10% target,18,0,-111337.73374150001,"Target cut PKR 111,338; on-hand above ROP worth PKR 15,198 can be released without breaching ROP."
+Critical material delay,18,0,0.0,11 open high-criticality lines; denim cover 6.0 days.
+Five POs needing attention,18,0,0.0,PL09652 TR-BUTTON (Critical); PL09638 TR-ZIP (Critical); PL09642 TR-ZIP (Critical); PL09778 TR-SIZE (Critical); PL09735 TR-CARE (Critical)
