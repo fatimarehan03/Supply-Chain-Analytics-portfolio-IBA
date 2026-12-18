@@ -1,0 +1,10 @@
+pillar,indicator,value,unit,per_unit,per_unit_label,basis,provenance
+Environmental,"Outbound road CO2e, As-is plan (24 months)",3.7,t CO2e,56.2,g CO2e per pair,M3 plan_flows pairs x road km x 0.75 kg/pair x 0.10 kg CO2e/t-km,DERIVED from SYNTHETIC flows + ASSUMED factors
+Environmental,"Outbound road CO2e, Network MILP plan (24 months)",3.6,t CO2e,55.1,g CO2e per pair,M3 plan_flows pairs x road km x 0.75 kg/pair x 0.10 kg CO2e/t-km,DERIVED from SYNTHETIC flows + ASSUMED factors
+Environmental,"Outbound road CO2e, Transport LP plan (24 months)",3.5,t CO2e,52.7,g CO2e per pair,M3 plan_flows pairs x road km x 0.75 kg/pair x 0.10 kg CO2e/t-km,DERIVED from SYNTHETIC flows + ASSUMED factors
+Environmental,Local share of external spend,96.3,%,,,"M4 external commitment, origin = Local",DERIVED from SYNTHETIC
+Environmental,Received material rejected at QA,0.5,% of received qty,,,M4 rejected / received quantity,DERIVED from SYNTHETIC
+Social,Supplier invoices overdue,38.9,% of open AP,,,M4 overdue / open payables (late payment burdens small local suppliers),DERIVED from SYNTHETIC
+Governance,Competitively sourced PO lines,35.0,% of lines,,,M4 competitive_flag,DERIVED from SYNTHETIC
+Governance,Supplier concentration (HHI),1771.0,"index 0-10,000",,,"M4 external spend shares; >2,500 = highly concentrated",DERIVED from SYNTHETIC
+Environmental,Water and energy per pair,,not modelled,,,Needs metered wash-line and dyeing data; excluded rather than invented,DATA GAP

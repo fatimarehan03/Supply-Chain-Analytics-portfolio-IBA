@@ -1,6 +1,6 @@
 # Network and Sourcing Analytics
 
-Distribution network design and procurement analytics for MGT-353. Both milestones use the same Nishat Mills denim SKU and the approved BOM v1.0 from Milestone 2.
+Distribution network design and procurement analytics for MGT-353. Both milestones model the same Nishat Mills denim jeans family. Milestone 4 uses the approved BOM v1.0 and SKU NML-MJ-IND-ST-W32L32 from Milestone 2. Milestone 3 used a separately approved Assignment 1 BOM under SKU ID NML-JEAN-IND-3232 and carries the Milestone 2 forecast and finished-goods policy through a disclosed crosswalk (see `M3-Distribution-Network/docs/Evidence_and_Provenance.md`).
 
 > Illustrative models built from public information and synthetic data. Not company internal data.
 
@@ -16,7 +16,7 @@ Moving the distribution point is worth doing only as a reversible pilot. Shiftin
 | Open | What it is |
 |---|---|
 | [Management recommendation](M3-Distribution-Network/docs/Management_Recommendation.pdf) | Two-page decision memo |
-| [Dashboards](M3-Distribution-Network/dashboards/) | Distribution, COO and CEO views (download and open in a browser) plus PDF exports and network map |
+| Live dashboards | [Distribution Manager](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/03-%20Network-Sourcing/M3-Distribution-Network/dashboards/Distribution.html) · [COO](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/03-%20Network-Sourcing/M3-Distribution-Network/dashboards/COO.html) · [CEO](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/03-%20Network-Sourcing/M3-Distribution-Network/dashboards/CEO.html) · [PDF exports](M3-Distribution-Network/dashboards/Dashboard_Exports.pdf) · [network map](M3-Distribution-Network/dashboards/network_map.png) |
 | [Excel workbook](M3-Distribution-Network/Nishat_Mills_Milestone_3.xlsx) | Scenario selector, cost reconciliation, PivotTables and sensitivity |
 | [Milestone README](M3-Distribution-Network/README.md) | Folder guide and reproduction steps |
 
@@ -34,6 +34,6 @@ Caveat: in the baseline the backup mix only lifts production readiness from 49.1
 | Open | What it is |
 |---|---|
 | [Management recommendation](M4-Procurement-Sourcing/04_Documentation/Management_Recommendation.pdf) | The decision and stress-test table |
-| [Dashboards](M4-Procurement-Sourcing/03_Dashboards/) | Procurement Manager, COO and CEO views (download and open in a browser) plus PDF exports |
+| Live dashboards | [Procurement Manager](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/03-%20Network-Sourcing/M4-Procurement-Sourcing/03_Dashboards/Procurement_Manager.html) · [COO](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/03-%20Network-Sourcing/M4-Procurement-Sourcing/03_Dashboards/COO.html) · [CEO](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/03-%20Network-Sourcing/M4-Procurement-Sourcing/03_Dashboards/CEO.html) · [PDF exports](M4-Procurement-Sourcing/03_Dashboards/Dashboard_Exports.pdf) |
 | [Excel workbook](M4-Procurement-Sourcing/Nishat_Mills_Milestone_4.xlsx) | Procurement workbook with audit formulas |
 | [Milestone README](M4-Procurement-Sourcing/README.md) | Folder guide and reproduction steps |

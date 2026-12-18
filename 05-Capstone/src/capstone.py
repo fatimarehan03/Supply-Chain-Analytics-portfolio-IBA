@@ -1,0 +1,680 @@
+"""Capstone integration model for the Nishat Mills denim jeans portfolio.
+
+Reads the outputs of Milestones 1-4 that already sit in this repository and builds:
+
+* the forecast -> BOM -> inventory -> procurement chain,
+* a purchase-order "miss the production need date" risk model (scikit-learn),
+* a prioritised risk register for open purchase-order lines,
+* executive decision-challenge scenarios,
+* the risk register and ESG indicators for 04-risk-esg,
+* one JSON file that feeds the offline Control Tower dashboard.
+
+Illustrative model built from public information and synthetic data. Not company internal data.
+Run from the repository root or from 05-Capstone:  python 05-Capstone/src/capstone.py
+"""
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.inspection import permutation_importance
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import (average_precision_score, brier_score_loss, confusion_matrix,
+                             precision_score, recall_score, roc_auc_score, roc_curve,
+                             precision_recall_curve)
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+SEED = 42
+DISCLOSURE = "Illustrative model built from public information and synthetic data. Not company internal data."
+ROOT = Path(__file__).resolve().parents[2]
+CAP = ROOT / "05-Capstone"
+OUT = CAP / "outputs"
+RISK_OUT = ROOT / "04-risk-esg" / "outputs"
+M2 = ROOT / "02-Inventory" / "M2-Inventory-Management"
+M3 = ROOT / "03- Network-Sourcing" / "M3-Distribution-Network"
+M4 = ROOT / "03- Network-Sourcing" / "M4-Procurement-Sourcing"
+AS_OF = pd.Timestamp("2026-10-31")
+SPLIT_DATE = pd.Timestamp("2026-05-01")      # train: PO lines issued before; test: issued on/after
+VALID_FROM = pd.Timestamp("2026-02-01")      # last 3 train months used to pick the threshold
+TARGET_RECALL = 0.80
+
+
+def read(path: Path, **kw) -> pd.DataFrame:
+    return pd.read_csv(path, encoding="utf-8-sig", **kw)
+
+
+def r(x, n=1):
+    """Round for JSON: no more decimals than management needs."""
+    if x is None or (isinstance(x, float) and (math.isnan(x) or math.isinf(x))):
+        return None
+    return round(float(x), n)
+
+
+# --------------------------------------------------------------------------- 1. Forecast
+def forecast_module():
+    weekly = read(M2 / "01_Data" / "m1_weekly_input.csv", skiprows=1, parse_dates=["Week_Start_Date"])
+    fwd = read(M2 / "00_BOM" / "m1_forecast_input.csv", parse_dates=["week_start"])
+    y = weekly["Actual_Demand"].astype(float).to_numpy()
+    n_test = 12
+    train, test = y[:-n_test], y[-n_test:]
+
+    # Simple exponential smoothing fitted on the training weeks only; flat multi-step forecast.
+    alpha = 0.6
+    level = train[0]
+    for v in train[1:]:
+        level = alpha * v + (1 - alpha) * level
+    fc = np.full(n_test, level)
+    err = test - fc                               # Error = Actual - Forecast
+    mad = np.mean(np.abs(err))
+    wape = np.abs(err).sum() / test.sum()
+    metrics = dict(method="SES alpha 0.6 (fitted on first 92 weeks)", holdout_weeks=n_test,
+                   MAD=r(mad), MAPE_pct=r(np.mean(np.abs(err) / test) * 100),
+                   WAPE_pct=r(wape * 100), RMSE=r(np.sqrt(np.mean(err ** 2))),
+                   bias=r(err.mean()), tracking_signal=r(err.sum() / mad, 2),
+                   accuracy_pct=r((1 - wape) * 100))
+    hist_err = weekly["Actual_Demand"] - weekly["Historical_Forecast"]
+    metrics["historical_forecast_WAPE_pct"] = r(hist_err.abs().sum() / weekly["Actual_Demand"].sum() * 100)
+
+    series = [dict(week=d.strftime("%Y-%m-%d"), actual=int(a), prior_forecast=int(f),
+                   promo=int(p), event=int(e), stockout=int(s), note=(x if isinstance(x, str) else ""))
+              for d, a, f, p, e, s, x in zip(weekly.Week_Start_Date, weekly.Actual_Demand,
+                                             weekly.Historical_Forecast, weekly.Promo_Flag,
+                                             weekly.Event_Flag, weekly.Stockout_Flag,
+                                             weekly.Exceptional_Event)]
+    holdout = [dict(week=d.strftime("%Y-%m-%d"), actual=int(a), forecast=r(f, 0))
+               for d, a, f in zip(weekly.Week_Start_Date.iloc[-n_test:], test, fc)]
+    forward = [dict(week=d.strftime("%Y-%m-%d"), forecast=r(f, 0)) for d, f in zip(fwd.week_start, fwd.forecast_pairs)]
+    return dict(series=series, holdout=holdout, forward=forward, metrics=metrics,
+                train_end=weekly.Week_Start_Date.iloc[-n_test - 1].strftime("%Y-%m-%d"),
+                weekly_forecast_pairs=r(fwd.forecast_pairs.mean(), 0),
+                horizon_weeks=len(fwd))
+
+
+# --------------------------------------------------------------------------- 2. BOM + inventory
+def inventory_module(weekly_fc_pairs: float):
+    pol = read(M2 / "02_Analysis" / "policy_calculations.csv")
+    pos = read(M2 / "02_Analysis" / "sku_position.csv")
+    req = read(M2 / "00_BOM" / "requirements_1000.csv")
+    inv = pos.merge(pol[["sku", "location", "mean_daily", "sd_daily", "lead_days", "lead_sd", "z",
+                         "target_service", "unit_cost", "basis"]], on=["sku", "location"])
+    inv = inv.merge(req[["material_id", "gross_per_pair"]].rename(columns={"material_id": "sku"}), on="sku", how="left")
+
+    def status(row):
+        if row["position"] <= row["rop"]:
+            return "Reorder now"
+        if row["slow_mover"] == 1 or row["days_supply"] > 120:
+            return "Excess / slow"
+        if row["position"] <= row["rop"] * 1.15:
+            return "Approaching ROP"
+        return "Healthy"
+
+    inv["status"] = inv.apply(status, axis=1)
+    inv = inv.rename(columns={"class": "cls"})
+    lot = inv["lot"].where(inv["lot"] > 0, inv["eoq"].round())
+    gap = (inv["rop"] - inv["position"]).clip(lower=0)
+    # Order whole lots until inventory position clears the reorder point.
+    inv["recommended_order"] = np.where(inv["status"] == "Reorder now",
+                                        np.ceil((gap + 1) / lot.replace(0, 1)) * lot, 0)
+    inv["recommended_order_value"] = inv["recommended_order"] * inv["unit_cost"]
+    inv["inventory_value"] = inv["on_hand"] * inv["unit_cost"]
+    inv["fc_weekly_requirement"] = inv["gross_per_pair"] * weekly_fc_pairs
+    site = read(M2 / "02_Analysis" / "site_daily.csv", parse_dates=["date"])
+    trend = site.groupby("date").value_PKR.sum().resample("W").last()
+    return inv, trend
+
+
+# --------------------------------------------------------------------------- 3. Procurement
+def load_fact():
+    f = read(M4 / "01_Data" / "p2p_po_line_fact.csv",
+             parse_dates=["issue_date", "required_by", "promised_date", "last_receipt_date"])
+    return f
+
+
+def procurement_module(f: pd.DataFrame):
+    sc = read(M4 / "02_Analysis" / "supplier_scorecard.csv")
+    sup = read(M4 / "01_Data" / "supplier_master.csv")
+    name_col = next((c for c in sup.columns if "label" in c.lower() or "name" in c.lower()), None)
+    names = dict(zip(sup["supplier_id"], sup[name_col])) if name_col else {}
+    ext = f[f.origin != "Interunit"]
+    kpi = dict(
+        committed_PKR=ext.external_commitment_PKR.sum(),
+        invoiced_net_PKR=f.invoiced_net_PKR.sum(),
+        paid_PKR=f.paid_PKR.sum(),
+        ap_open_PKR=f.ap_balance_PKR.sum(),
+        overdue_PKR=f.overdue_PKR.sum(),
+        otif_pct=f.otif_pass.sum() / f.promise_due.sum() * 100,
+        ready_by_need_pct=f.ready_by_need.sum() / f.required_due.sum() * 100,
+        pr_to_po_days=f.pr_to_po_days.mean(),
+        rfq_to_award_days=f.rfq_to_award_days.mean(),
+        ppv_PKR=f.price_variance_PKR.sum(),
+        realized_savings_PKR=f.realized_savings_PKR.sum(),
+        negotiated_savings_PKR=f.negotiated_savings_PKR.sum(),
+        leakage_PKR=f.leakage_PKR.sum(),
+        missed_discount_PKR=(f.agreed_invoice_discount_PKR - f.realized_invoice_discount_PKR).sum(),
+        open_lines=int(f.open_line.sum()),
+        open_ncr=int(f.open_ncr_count.sum()),
+        invoice_mismatches_open=int(f.open_mismatch_count.sum()),
+        competitive_share_pct=f.competitive_flag.mean() * 100,
+        lines=len(f),
+    )
+    # Herfindahl-Hirschman index of external spend by supplier (0-10,000)
+    share = ext.groupby("supplier_id").external_commitment_PKR.sum()
+    share = share / share.sum()
+    kpi["hhi"] = float((share.mul(100) ** 2).sum())
+    kpi["top3_share_pct"] = float(share.sort_values(ascending=False).head(3).sum() * 100)
+
+    monthly = f.groupby("issue_month").agg(
+        committed=("external_commitment_PKR", "sum"), invoiced=("invoiced_net_PKR", "sum"),
+        otif_num=("otif_pass", "sum"), otif_den=("promise_due", "sum"),
+        ready=("ready_by_need", "sum"), due=("required_due", "sum"),
+        pr_to_po=("pr_to_po_days", "mean"), lines=("po_line_id", "count")).reset_index()
+    monthly["otif_pct"] = monthly.otif_num / monthly.otif_den * 100
+    monthly["ready_pct"] = monthly.ready / monthly.due * 100
+
+    by_cat = ext.groupby("category").external_commitment_PKR.sum().sort_values(ascending=False)
+    sc = sc.copy()
+    sc["name"] = sc.supplier_id.map(names).fillna(sc.supplier_id)
+    return kpi, monthly, by_cat, sc
+
+
+# --------------------------------------------------------------------------- 4. ML model
+NUM = ["log_qty", "pr_approval_days", "pr_to_po_days", "rfq_to_award_days", "bid_count",
+       "competitive_flag", "contract_applied", "promised_lead_days", "buffer_days",
+       "need_lead_days", "issue_month_num", "supplier_hist_miss_rate"]
+CAT = ["category", "origin", "criticality", "sourcing_method", "supplier_id", "material_id"]
+
+
+def build_features(f: pd.DataFrame) -> pd.DataFrame:
+    """Only fields known on the day the PO line is issued. Receipt, QA, invoice and payment
+    fields are excluded because they are not available at prediction time (leakage)."""
+    d = f.sort_values(["issue_date", "po_line_id"]).reset_index(drop=True).copy()
+    d["target_miss_need"] = ((d.required_due == 1) & (d.ready_by_need == 0)).astype(int)
+    d["log_qty"] = np.log1p(d.ordered_qty)
+    d["promised_lead_days"] = (d.promised_date - d.issue_date).dt.days
+    d["buffer_days"] = (d.required_by - d.promised_date).dt.days
+    d["need_lead_days"] = (d.required_by - d.issue_date).dt.days
+    d["issue_month_num"] = d.issue_date.dt.month
+    # Supplier's historical miss rate, using only lines whose outcome was known before this issue date.
+    closed = d[d.open_line == 0][["supplier_id", "last_receipt_date", "target_miss_need"]].dropna()
+    rates = []
+    for sid, grp in d.groupby("supplier_id"):
+        c = closed[closed.supplier_id == sid].sort_values("last_receipt_date")
+        known_t = c.last_receipt_date.to_numpy()
+        cum = np.concatenate([[0], np.cumsum(c.target_miss_need.to_numpy())])
+        idx = np.searchsorted(known_t, grp.issue_date.to_numpy(), side="left")
+        rate = np.where(idx >= 5, cum[idx] / np.maximum(idx, 1), np.nan)
+        rates.append(pd.Series(rate, index=grp.index))
+    d["supplier_hist_miss_rate"] = pd.concat(rates).sort_index()
+    return d
+
+
+def make_models():
+    pre_lin = ColumnTransformer([
+        ("num", Pipeline([("imp", _Imputer()), ("sc", StandardScaler())]), NUM),
+        ("cat", OneHotEncoder(handle_unknown="ignore"), CAT)])
+    pre_tree = ColumnTransformer([
+        ("num", _Imputer(), NUM),
+        ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), CAT)])
+    return {
+        "Logistic regression": Pipeline([("pre", pre_lin), ("m", LogisticRegression(max_iter=4000))]),
+        "Gradient boosting": Pipeline([("pre", pre_tree), ("m", HistGradientBoostingClassifier(
+            max_depth=3, learning_rate=0.05, max_iter=250, random_state=SEED))]),
+    }
+
+
+class _Imputer:
+    """Median imputer that keeps the pipeline dependency-light and picklable."""
+    def fit(self, X, y=None):
+        self.med_ = pd.DataFrame(X).median(numeric_only=True)
+        return self
+
+    def transform(self, X):
+        return pd.DataFrame(X).fillna(self.med_).to_numpy()
+
+    def get_params(self, deep=True):
+        return {}
+
+    def set_params(self, **p):
+        return self
+
+
+def pick_threshold(y, p, target_recall=TARGET_RECALL):
+    """Highest threshold that still reaches the target recall on the validation months."""
+    prec, rec, thr = precision_recall_curve(y, p)
+    ok = np.where(rec[:-1] >= target_recall)[0]
+    return float(thr[ok[-1]]) if len(ok) else 0.5
+
+
+def ml_module(f: pd.DataFrame):
+    d = build_features(f)
+    known = d[d.open_line == 0]
+    train = known[known.issue_date < SPLIT_DATE]
+    test = known[known.issue_date >= SPLIT_DATE]
+    fit_part = train[train.issue_date < VALID_FROM]
+    valid = train[train.issue_date >= VALID_FROM]
+    X = lambda df: df[NUM + CAT]
+
+    results, fitted, probs = [], {}, {}
+    # Business-rule baseline: flag any line promised after the production need date.
+    rule_pred = (test.buffer_days < 0).astype(int)
+    results.append(dict(model="Rule: promised after need date", roc_auc=None, pr_auc=None,
+                        threshold=None, precision=precision_score(test.target_miss_need, rule_pred),
+                        recall=recall_score(test.target_miss_need, rule_pred), brier=None,
+                        flagged_share=rule_pred.mean()))
+    for name, model in make_models().items():
+        model.fit(X(fit_part), fit_part.target_miss_need)
+        thr = pick_threshold(valid.target_miss_need, model.predict_proba(X(valid))[:, 1])
+        model.fit(X(train), train.target_miss_need)          # refit on all training months
+        p = model.predict_proba(X(test))[:, 1]
+        pred = (p >= thr).astype(int)
+        results.append(dict(model=name, roc_auc=roc_auc_score(test.target_miss_need, p),
+                            pr_auc=average_precision_score(test.target_miss_need, p), threshold=thr,
+                            precision=precision_score(test.target_miss_need, pred),
+                            recall=recall_score(test.target_miss_need, pred),
+                            brier=brier_score_loss(test.target_miss_need, p), flagged_share=pred.mean()))
+        fitted[name], probs[name] = model, p
+    res = pd.DataFrame(results)
+    best_name = res.dropna(subset=["roc_auc"]).sort_values("pr_auc", ascending=False).iloc[0]["model"]
+    best = fitted[best_name]
+    thr = float(res.loc[res.model == best_name, "threshold"].iloc[0])
+    p = probs[best_name]
+    y = test.target_miss_need.to_numpy()
+    tn, fp, fn, tp = confusion_matrix(y, (p >= thr).astype(int)).ravel()
+
+    imp = permutation_importance(best, X(test), y, scoring="average_precision", n_repeats=5,
+                                 random_state=SEED)
+    importance = (pd.DataFrame({"feature": NUM + CAT, "importance": imp.importances_mean})
+                  .sort_values("importance", ascending=False))
+
+    # Lift by risk decile on the test months
+    dec = pd.DataFrame({"p": p, "y": y})
+    dec["decile"] = pd.qcut(dec.p.rank(method="first"), 10, labels=False)
+    lift = dec.groupby("decile").agg(lines=("y", "size"), miss_rate=("y", "mean"), mean_p=("p", "mean"))
+    lift = lift.sort_index(ascending=False).reset_index()
+
+    fpr, tpr, _ = roc_curve(y, p)
+    keep = np.linspace(0, len(fpr) - 1, 60).astype(int)
+    card = dict(
+        target="PO line not accepted and available by the production need date (required_by)",
+        positive_rate_train=r(train.target_miss_need.mean() * 100),
+        positive_rate_test=r(test.target_miss_need.mean() * 100),
+        train_rows=len(train), test_rows=len(test),
+        train_period=f"{train.issue_date.min():%d %b %Y} - {train.issue_date.max():%d %b %Y}",
+        test_period=f"{test.issue_date.min():%d %b %Y} - {test.issue_date.max():%d %b %Y}",
+        algorithm=best_name, threshold=r(thr, 3),
+        confusion=dict(tp=int(tp), fp=int(fp), fn=int(fn), tn=int(tn)),
+        features=NUM + CAT,
+        excluded=["last_receipt_date", "received/accepted/rejected qty", "lead_variance_days",
+                  "delay_driver", "ready_by_need", "otif_pass", "NCR, invoice and payment fields"],
+        roc=[dict(fpr=r(fpr[i], 3), tpr=r(tpr[i], 3)) for i in keep])
+
+    # Score open lines -> prioritised risk register
+    open_ = d[d.open_line == 1].copy()
+    open_["risk"] = best.predict_proba(X(open_))[:, 1]
+    return d, res, card, importance, lift, open_, best, thr
+
+
+def risk_register(open_: pd.DataFrame, inv: pd.DataFrame, thr: float):
+    cover = inv.set_index("sku")[["days_supply", "status", "position", "rop"]]
+    reg = open_.merge(cover, left_on="material_id", right_index=True, how="left")
+    reg["past_need"] = reg.required_by <= AS_OF
+    high_cut = max(0.70, thr)
+
+    def band(row):
+        if row.past_need:
+            return "Critical"
+        if row.risk >= high_cut:
+            return "High"
+        if row.risk >= thr:
+            return "Medium"
+        return "Low"
+
+    def action(row):
+        crit = row.criticality == "High"
+        if row.band == "Critical":
+            return "Expedite today: call supplier, confirm dispatch date, re-sequence production"
+        if row.band == "High":
+            return ("Expedite and confirm production status; check alternate source"
+                    if crit else "Confirm production status with supplier this week")
+        if row.band == "Medium":
+            return "Monitor: request ASN and confirm dispatch 5 days before need"
+        return "Routine follow-up"
+
+    reg["band"] = reg.apply(band, axis=1)
+    reg["action"] = reg.apply(action, axis=1)
+    reg["days_to_need"] = (reg.required_by - AS_OF).dt.days
+    reg["consequence"] = np.where(
+        reg.criticality == "High",
+        "Line-stopping material: a miss can halt cutting/sewing for the jeans SKU",
+        np.where(reg.criticality == "Medium", "Slows finishing or packing; workaround possible",
+                 "Low production impact"))
+    order = {"Critical": 0, "High": 1, "Medium": 2, "Low": 3}
+    crit_rank = {"High": 0, "Medium": 1, "Low": 2}
+    reg = reg.assign(_b=reg.band.map(order), _c=reg.criticality.map(crit_rank))
+    reg = reg.sort_values(["_b", "_c", "required_by", "risk"], ascending=[True, True, True, False])
+    cols = ["po_line_id", "po_id", "material_id", "category", "supplier_id", "origin", "criticality",
+            "issue_date", "promised_date", "required_by", "days_to_need", "open_qty", "risk", "band",
+            "action", "consequence", "days_supply", "status"]
+    return reg[cols].reset_index(drop=True)
+
+
+EW_DATE = pd.Timestamp("2026-09-30")        # back-test decision date for the early-warning register
+
+
+def early_warning(d: pd.DataFrame, model, thr: float, inv: pd.DataFrame):
+    """What the register would have shown on 30 Sep 2026 for lines due in the next 31 days.
+    The model never saw these lines (trained on lines issued before May 2026), and the
+    supplier-history feature only uses receipts dated before each issue date."""
+    w = d[(d.issue_date <= EW_DATE) & (d.required_by > EW_DATE)
+          & (d.required_by <= EW_DATE + pd.Timedelta(days=31))].copy()
+    w["risk"] = model.predict_proba(w[NUM + CAT])[:, 1]
+    high_cut = max(0.70, thr)
+    w["band"] = np.select([w.risk >= high_cut, w.risk >= thr], ["High", "Medium"], "Low")
+    crit = w.criticality == "High"
+    w["action"] = np.select(
+        [(w.band == "High") & crit, w.band == "High", w.band == "Medium"],
+        ["Expedite and confirm production status; check alternate source",
+         "Confirm production status with supplier this week",
+         "Monitor: request ASN 5 days before need"], "Routine follow-up")
+    w["days_to_need"] = (w.required_by - EW_DATE).dt.days
+    w["actual_outcome"] = np.where(w.target_miss_need == 1, "Missed need date", "Ready by need")
+    w = w.merge(inv.set_index("sku")[["days_supply"]], left_on="material_id", right_index=True, how="left")
+    w = w.sort_values("risk", ascending=False).reset_index(drop=True)
+    y, pred = w.target_miss_need, (w.risk >= thr).astype(int)
+    summary = dict(decision_date=EW_DATE.strftime("%d %b %Y"), lines=len(w),
+                   high=int((w.band == "High").sum()), medium=int((w.band == "Medium").sum()),
+                   low=int((w.band == "Low").sum()),
+                   recall=r(recall_score(y, pred) * 100), precision=r(precision_score(y, pred) * 100),
+                   miss_rate_high=r(w.loc[w.band == "High", "target_miss_need"].mean() * 100),
+                   miss_rate_low=r(w.loc[w.band == "Low", "target_miss_need"].mean() * 100),
+                   missed_by_model=int(((pred == 0) & (y == 1)).sum()))
+    cols = ["po_line_id", "po_id", "material_id", "category", "supplier_id", "origin", "criticality",
+            "issue_date", "promised_date", "required_by", "days_to_need", "buffer_days", "ordered_qty",
+            "risk", "band", "action", "days_supply", "actual_outcome"]
+    return w[cols], summary
+
+
+# --------------------------------------------------------------------------- 5. Scenarios
+def scenario_module(inv: pd.DataFrame, reg: pd.DataFrame, kpi: dict):
+    """reg = open lines at the as-of date (all past their need date in this dataset)."""
+    rows = []
+    raw = inv[inv["cls"] != "Finished goods"].copy()
+
+    def rop(df, dmul=1.0, add_lt=0.0):
+        d = df.mean_daily * dmul
+        sd = df.sd_daily * dmul
+        lt = df.lead_days + add_lt
+        return d * lt + df.z * np.sqrt(lt * sd ** 2 + d ** 2 * df.lead_sd ** 2)
+
+    base_rop = rop(raw)
+    base_below = int((raw.position <= base_rop).sum())
+    for name, dmul, add_lt in [("Demand +20%", 1.2, 0), ("Supplier lead time +7 days", 1.0, 7),
+                               ("Demand +20% and lead time +7 days", 1.2, 7)]:
+        new_rop = rop(raw, dmul, add_lt)
+        below = raw.position <= new_rop
+        extra_units = (new_rop - base_rop).clip(lower=0)
+        rows.append(dict(scenario=name, materials_below_rop=int(below.sum()),
+                         change_vs_base=int(below.sum()) - base_below,
+                         extra_rop_value_PKR=float((extra_units * raw.unit_cost).sum()),
+                         note="Normal-approximation ROP recomputed from M2 parameters; "
+                              "intermittent MRO spares are approximate."))
+    inv_value = float((raw.on_hand * raw.unit_cost).sum())
+    excess = ((raw.on_hand - raw.rop).clip(lower=0) * raw.unit_cost)
+    rows.append(dict(scenario="Inventory -10% target", materials_below_rop=base_below, change_vs_base=0,
+                     extra_rop_value_PKR=-0.10 * inv_value,
+                     note=f"Target cut PKR {0.10 * inv_value:,.0f}; on-hand above ROP worth "
+                          f"PKR {excess.sum():,.0f} can be released without breaching ROP."))
+    crit = reg[reg.criticality == "High"]
+    rows.append(dict(scenario="Critical material delay", materials_below_rop=base_below, change_vs_base=0,
+                     extra_rop_value_PKR=0.0,
+                     note=f"{len(crit)} open high-criticality lines; denim cover "
+                          f"{float(inv.loc[inv.sku == 'DM-DENIM', 'days_supply'].iloc[0]):.1f} days."))
+    rows.append(dict(scenario="Five POs needing attention", materials_below_rop=base_below, change_vs_base=0,
+                     extra_rop_value_PKR=0.0,
+                     note="; ".join(f"{x.po_line_id} {x.material_id} ({x.band})" for x in reg.head(5).itertuples())))
+    return pd.DataFrame(rows), base_below
+
+
+# --------------------------------------------------------------------------- 6. Risk & ESG
+def risk_esg_module(kpi, inv, reg, fc, card, f):
+    # ---- ESG: transport emissions from the M3 base network plan
+    flows = read(M3 / "outputs" / "plan_flows.csv")
+    base = flows[flows.scenario == "Base"]
+    pair_kg = 0.75          # ASSUMED packed pair incl. bag and carton share (range 0.6-0.9 kg)
+    ef = 0.10               # ASSUMED kg CO2e per tonne-km, road LTL (range 0.06-0.15)
+    esg_rows = []
+    plans = {}
+    for plan, g in base.groupby("plan"):
+        tkm = (g.pairs * pair_kg / 1000 * g.road_km).sum()
+        plans[plan] = dict(pairs=g.pairs.sum(), tkm=tkm, co2_t=tkm * ef / 1000)
+    for plan, v in plans.items():
+        esg_rows.append(dict(pillar="Environmental", indicator=f"Outbound road CO2e, {plan} plan (24 months)",
+                             value=r(v["co2_t"], 1), unit="t CO2e",
+                             per_unit=r(v["co2_t"] * 1e6 / v["pairs"], 1), per_unit_label="g CO2e per pair",
+                             basis="M3 plan_flows pairs x road km x 0.75 kg/pair x 0.10 kg CO2e/t-km",
+                             provenance="DERIVED from SYNTHETIC flows + ASSUMED factors"))
+    ext = f[f.origin != "Interunit"]
+    local_share = ext.loc[ext.origin == "Local", "external_commitment_PKR"].sum() / ext.external_commitment_PKR.sum()
+    esg_rows.append(dict(pillar="Environmental", indicator="Local share of external spend",
+                         value=r(local_share * 100), unit="%", per_unit=None, per_unit_label="",
+                         basis="M4 external commitment, origin = Local", provenance="DERIVED from SYNTHETIC"))
+    rej = f.rejected_qty.sum() / f.received_qty.sum()
+    esg_rows.append(dict(pillar="Environmental", indicator="Received material rejected at QA",
+                         value=r(rej * 100, 2), unit="% of received qty", per_unit=None, per_unit_label="",
+                         basis="M4 rejected / received quantity", provenance="DERIVED from SYNTHETIC"))
+    esg_rows.append(dict(pillar="Social", indicator="Supplier invoices overdue",
+                         value=r(kpi["overdue_PKR"] / max(kpi["ap_open_PKR"], 1) * 100), unit="% of open AP",
+                         per_unit=None, per_unit_label="",
+                         basis="M4 overdue / open payables (late payment burdens small local suppliers)",
+                         provenance="DERIVED from SYNTHETIC"))
+    esg_rows.append(dict(pillar="Governance", indicator="Competitively sourced PO lines",
+                         value=r(kpi["competitive_share_pct"]), unit="% of lines", per_unit=None, per_unit_label="",
+                         basis="M4 competitive_flag", provenance="DERIVED from SYNTHETIC"))
+    esg_rows.append(dict(pillar="Governance", indicator="Supplier concentration (HHI)",
+                         value=r(kpi["hhi"], 0), unit="index 0-10,000", per_unit=None, per_unit_label="",
+                         basis="M4 external spend shares; >2,500 = highly concentrated",
+                         provenance="DERIVED from SYNTHETIC"))
+    esg_rows.append(dict(pillar="Environmental", indicator="Water and energy per pair",
+                         value=None, unit="not modelled", per_unit=None, per_unit_label="",
+                         basis="Needs metered wash-line and dyeing data; excluded rather than invented",
+                         provenance="DATA GAP"))
+    esg = pd.DataFrame(esg_rows)
+
+    # ---- Enterprise supply-chain risk register (likelihood x impact, 1-5 each)
+    denim = inv[inv.sku == "DM-DENIM"].iloc[0]
+    below = int((inv.status == "Reorder now").sum())
+    risks = [
+        ("R1", "Late supplier deliveries starve production", "Procurement",
+         5 if kpi["ready_by_need_pct"] < 60 else 4, 5,
+         f"Only {kpi['ready_by_need_pct']:.1f}% of PO lines ready by need date; OTIF {kpi['otif_pct']:.1f}%",
+         "Expedite ML-flagged lines; qualify local backup source for denim and metal trims",
+         "Ready-by-need below 60% for 2 consecutive months", "Head of Procurement"),
+        ("R2", "Critical materials below reorder point", "Inventory", 4 if below > 10 else 3, 4,
+         f"{below} of {len(inv)} item-locations at or below proposed ROP",
+         "Release recommended replenishment lots; move to daily inventory-position trigger (M2)",
+         "Any A-class item below ROP for more than 2 days", "Inventory Planning"),
+        ("R3", "Denim single-site dependency (N-Denim interunit)", "Supply continuity", 2, 5,
+         f"Denim cover {denim.days_supply:.1f} days vs lead time {denim.lead_days:.1f} days",
+         "Hold 1 lot of safety stock at garment site; pre-approve an external mill for emergency buys",
+         "Interunit lead time above 17 days", "COO"),
+        ("R4", "Forecast bias in buyer-driven export demand", "Demand",
+         3 if abs(fc["metrics"]["tracking_signal"] or 0) < 4 else 4, 3,
+         f"Holdout WAPE {fc['metrics']['WAPE_pct']}%, tracking signal {fc['metrics']['tracking_signal']}",
+         "Reforecast monthly with the latest buyer bookings",
+         "Tracking signal outside +/-4 or two weeks off forecast by more than 10%", "Demand Planning"),
+        ("R5", "Payables backlog damages supplier relationships", "Finance",
+         4 if kpi["overdue_PKR"] > 0.2 * kpi["ap_open_PKR"] else 3, 3,
+         f"PKR {kpi['overdue_PKR'] / 1e6:.1f}m overdue of PKR {kpi['ap_open_PKR'] / 1e6:.1f}m open AP",
+         "Clear 61+ day invoices on hold; resolve three-way-match exceptions weekly",
+         "Overdue share above 25%", "Finance Controller"),
+        ("R6", "FX and imported material cost shock", "Commercial", 3, 3,
+         "M4 scenarios: FX +15% and material cost +12% raise external cost",
+         "Index-linked contracts; local alternates for imported trims", "PKR/USD move above 10% in a quarter",
+         "Head of Procurement"),
+        ("R7", "Quality escapes from suppliers", "Quality", 2, 3,
+         f"{kpi['open_ncr']} open NCRs; {rej * 100:.2f}% of received quantity rejected",
+         "Supplier corrective action plans; incoming inspection for repeat offenders",
+         "Defect rate doubles (M4 scenario)", "QA Manager"),
+        ("R8", "Distribution DC switch disrupts service", "Network", 2, 2,
+         "M3: Lahore east DC saves ~0.4% landed cost; keep Sheikhupura as fallback",
+         "Pilot before full switch; retain fallback lane contracts", "OTIF of pilot zones below 92%",
+         "Distribution Manager"),
+        ("R9", "Machine spare stockout stops a line", "MRO", 3, 4,
+         "Intermittent MRO spares (loopers, wash seals, belts) at or below floor",
+         "Critical-spare floor of 2; monthly spares review", "Any critical spare at zero", "Maintenance"),
+        ("R10", "Outbound transport emissions and fuel cost", "ESG", 3, 2,
+         f"Base network ~{plans.get('Network MILP', plans.get('As-is'))['co2_t']:.1f} t CO2e over 24 months (assumed factors)",
+         "Consolidate loads, prefer the MILP network; track fuel index monthly", "Fuel +15% (M3 scenario)",
+         "Distribution Manager"),
+    ]
+    rr = pd.DataFrame(risks, columns=["id", "risk", "area", "likelihood", "impact", "evidence",
+                                      "mitigation", "trigger", "owner"])
+    rr["score"] = rr.likelihood * rr.impact
+    rr["rating"] = pd.cut(rr.score, [0, 6, 12, 19, 25], labels=["Low", "Medium", "High", "Critical"])
+    rr = rr.sort_values("score", ascending=False).reset_index(drop=True)
+    return esg, rr, plans
+
+
+def clean(o):
+    """Make the payload strict JSON: NaN/inf -> null, numpy scalars -> Python."""
+    if isinstance(o, dict):
+        return {k: clean(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [clean(v) for v in o]
+    if isinstance(o, np.generic):
+        o = o.item()
+    if isinstance(o, float) and (math.isnan(o) or math.isinf(o)):
+        return None
+    return o
+
+
+# --------------------------------------------------------------------------- main
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    RISK_OUT.mkdir(parents=True, exist_ok=True)
+    fc = forecast_module()
+    inv, inv_trend = inventory_module(fc["weekly_forecast_pairs"])
+    f = load_fact()
+    kpi, monthly, by_cat, sc = procurement_module(f)
+    d, res, card, importance, lift, open_, model, thr = ml_module(f)
+    reg = risk_register(open_, inv, thr)
+    ew, ew_sum = early_warning(d, model, thr, inv)
+    ew.to_csv(OUT / "early_warning_register_2026-09-30.csv", index=False)
+    scen, base_below = scenario_module(inv, reg, kpi)
+    esg, rr, plans = risk_esg_module(kpi, inv, reg, fc, card, f)
+
+    # Supplier risk ranking: blend of observed late share, quality and spend exposure
+    test_mask = (d.open_line == 0) & (d.issue_date >= SPLIT_DATE)
+    sup_risk = (d[test_mask].assign(p=model.predict_proba(d[test_mask][NUM + CAT])[:, 1])
+                .groupby("supplier_id").p.mean().rename("model_risk"))
+    sc = sc.merge(sup_risk, left_on="supplier_id", right_index=True, how="left")
+    sc["risk_index"] = (0.5 * (1 - sc.otif) + 0.3 * sc.model_risk.fillna(sc.model_risk.mean())
+                        + 0.2 * (1 - sc.quality_acceptance) * 10) * 100
+    sc = sc.sort_values("risk_index", ascending=False)
+
+    # ---- files
+    res.to_csv(OUT / "model_comparison.csv", index=False)
+    importance.to_csv(OUT / "feature_importance.csv", index=False)
+    lift.to_csv(OUT / "lift_by_decile.csv", index=False)
+    reg.to_csv(OUT / "po_risk_register.csv", index=False)
+    scen.to_csv(OUT / "decision_challenge_scenarios.csv", index=False)
+    inv.to_csv(OUT / "inventory_actions.csv", index=False)
+    sc.to_csv(OUT / "supplier_risk_ranking.csv", index=False)
+    (OUT / "model_card.json").write_text(json.dumps(card, indent=2))
+    esg.to_csv(RISK_OUT / "esg_indicators.csv", index=False)
+    rr.to_csv(RISK_OUT / "risk_register.csv", index=False)
+
+    chain = dict(
+        weekly_forecast_pairs=fc["weekly_forecast_pairs"],
+        denim_m_per_pair=r(inv.loc[inv.sku == "DM-DENIM", "gross_per_pair"].iloc[0], 3),
+        denim_weekly_m=r(inv.loc[inv.sku == "DM-DENIM", "fc_weekly_requirement"].iloc[0], 0),
+        m2_denim_daily_m=r(inv.loc[inv.sku == "DM-DENIM", "mean_daily"].iloc[0], 0),
+        materials_reorder=int((inv.status == "Reorder now").sum()),
+        reorder_value=r(inv.recommended_order_value.sum(), 0),
+        open_po_lines=kpi["open_lines"], high_risk=int(reg.band.isin(["Critical", "High"]).sum()),
+        ready_by_need_pct=r(kpi["ready_by_need_pct"]))
+
+    hl = lambda x: None if pd.isna(x) else x
+    data = dict(
+        disclosure=DISCLOSURE, as_of=AS_OF.strftime("%d %b %Y"), seed=SEED,
+        company="Nishat Mills Limited (PSX: NML)", sku="NML-MJ-IND-ST-W32L32",
+        product="Men's 100% cotton indigo denim jeans, straight fit, W32 x L32",
+        forecast=fc, chain=chain,
+        exec=dict(
+            committed_m=r(kpi["committed_PKR"] / 1e6), invoiced_m=r(kpi["invoiced_net_PKR"] / 1e6),
+            paid_m=r(kpi["paid_PKR"] / 1e6), ap_open_m=r(kpi["ap_open_PKR"] / 1e6),
+            overdue_m=r(kpi["overdue_PKR"] / 1e6), otif=r(kpi["otif_pct"]),
+            ready_by_need=r(kpi["ready_by_need_pct"]),
+            inventory_value_m=r(inv.inventory_value.sum() / 1e6, 2),
+            inventory_trend=[dict(week=k.strftime("%Y-%m-%d"), value=r(v / 1e6, 2)) for k, v in inv_trend.items()],
+            fill_rate_baseline=66.9, fill_rate_improved=98.7,
+            forecast_accuracy=fc["metrics"]["accuracy_pct"],
+            reorder_items=chain["materials_reorder"], high_risk_pos=chain["high_risk"],
+            open_lines=kpi["open_lines"], missed_discount_m=r(kpi["missed_discount_PKR"] / 1e6, 2),
+            leakage_m=r(kpi["leakage_PKR"] / 1e6, 2)),
+        procurement=dict(
+            kpi={k: (r(v, 2) if isinstance(v, float) else v) for k, v in kpi.items()},
+            monthly=[dict(month=m.issue_month, committed_m=r(m.committed / 1e6, 2), invoiced_m=r(m.invoiced / 1e6, 2),
+                          otif=r(m.otif_pct), ready=r(m.ready_pct), pr_to_po=r(m.pr_to_po), lines=int(m.lines))
+                     for m in monthly.itertuples()],
+            by_category=[dict(category=k, value_m=r(v / 1e6, 2)) for k, v in by_cat.items()],
+            suppliers=[dict(id=s.supplier_id, name=s.name, origin=s.origin, segment=s.segment, lines=int(s.lines),
+                            otif=r(s.otif * 100), quality=r(s.quality_acceptance * 100, 2),
+                            spend_share=r(s.spend_share * 100, 2), spend_m=r(s.external_commitment_PKR / 1e6, 2),
+                            overdue_m=r(s.overdue_PKR / 1e6, 2), open_ncr=int(s.open_ncr),
+                            model_risk=r(hl(s.model_risk) * 100 if not pd.isna(s.model_risk) else None),
+                            risk_index=r(s.risk_index)) for s in sc.itertuples()]),
+        inventory=[dict(sku=x.sku, name=x.name, cls=x.cls, uom=x.uom, abc=x.abc, xyz=x.xyz,
+                        on_hand=r(x.on_hand, 1), position=r(x.position, 1), rop=r(x.rop, 0),
+                        safety_stock=r(x.safety_stock, 0), lot=r(x.lot, 0), days_supply=r(x.days_supply, 1),
+                        mean_daily=r(x.mean_daily, 3), sd_daily=r(x.sd_daily, 3), lead_days=r(x.lead_days, 2),
+                        lead_sd=r(x.lead_sd, 2), z=r(x.z, 3), unit_cost=r(x.unit_cost, 2),
+                        status=x.status, order=r(x.recommended_order, 0),
+                        order_value=r(x.recommended_order_value, 0), value=r(x.inventory_value, 0),
+                        per_pair=r(x.gross_per_pair, 4) if not pd.isna(x.gross_per_pair) else None)
+                   for x in inv.itertuples(index=False)],
+        ml=dict(card=card,
+                comparison=[{k: (r(v, 3) if isinstance(v, float) else v) for k, v in row.items()}
+                            for row in res.to_dict("records")],
+                importance=[dict(feature=a, value=r(b, 4)) for a, b in importance.head(10).itertuples(index=False)],
+                lift=[dict(decile=int(i) + 1, lines=int(n), miss=r(m * 100), p=r(pp * 100))
+                      for i, (dd, n, m, pp) in enumerate(lift.itertuples(index=False))]),
+        register=[dict(line=x.po_line_id, po=x.po_id, material=x.material_id, category=x.category,
+                       supplier=x.supplier_id, origin=x.origin, criticality=x.criticality,
+                       promised=x.promised_date.strftime("%Y-%m-%d"), need=x.required_by.strftime("%Y-%m-%d"),
+                       days_to_need=int(x.days_to_need), open_qty=r(x.open_qty, 0), risk=r(x.risk * 100),
+                       band=x.band, action=x.action, consequence=x.consequence,
+                       cover=r(x.days_supply, 1) if not pd.isna(x.days_supply) else None)
+                  for x in reg.itertuples(index=False)],
+        early_warning=dict(summary=ew_sum, rows=[dict(
+            line=x.po_line_id, po=x.po_id, material=x.material_id, category=x.category, supplier=x.supplier_id,
+            origin=x.origin, criticality=x.criticality, promised=x.promised_date.strftime("%Y-%m-%d"),
+            need=x.required_by.strftime("%Y-%m-%d"), days_to_need=int(x.days_to_need), buffer=int(x.buffer_days),
+            qty=r(x.ordered_qty, 0), risk=r(x.risk * 100), band=x.band, action=x.action,
+            cover=r(x.days_supply, 1) if not pd.isna(x.days_supply) else None, outcome=x.actual_outcome)
+            for x in ew.itertuples(index=False)]),
+        scenarios=[{k: (r(v, 0) if isinstance(v, float) else v) for k, v in row.items()}
+                   for row in scen.to_dict("records")],
+        risk=[{k: (int(v) if isinstance(v, (np.integer,)) else str(v) if k == "rating" else v)
+               for k, v in row.items()} for row in rr.to_dict("records")],
+        esg=[{k: (None if (isinstance(v, float) and math.isnan(v)) else v) for k, v in row.items()}
+             for row in esg.to_dict("records")],
+    )
+    (OUT / "control_tower_data.json").write_text(json.dumps(clean(data), indent=1, default=str, allow_nan=False))
+    print("Forecast holdout:", fc["metrics"])
+    print(res.round(3).to_string(index=False))
+    print("Risk register bands:", reg.band.value_counts().to_dict())
+    print("Early warning:", ew_sum)
+    print(scen[["scenario", "materials_below_rop", "change_vs_base", "extra_rop_value_PKR"]].to_string(index=False))
+    print(rr[["id", "risk", "score", "rating"]].to_string(index=False))
+    return data
+
+
+if __name__ == "__main__":
+    main()

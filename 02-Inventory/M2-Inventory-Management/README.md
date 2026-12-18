@@ -3,7 +3,7 @@
 **Fatima Rehan · IBA Karachi**  
 MGT-353 Supply Chain Analytics | Portfolio Milestone 2  
 Selected SKU: men’s 100% cotton indigo denim jeans, NML-MJ-IND-ST-W32L32  
-**GitHub repository URL:** Add the public repository URL here and in the management recommendation before the LMS hand-in.
+**GitHub repository URL:** https://github.com/fatimarehan03/Supply-Chain-Analytics-portfolio-IBA
 
 Illustrative model built from public information and synthetic data. Not company internal data.
 
@@ -20,7 +20,7 @@ Illustrative model built from public information and synthetic data. Not company
 1. Extract the full folder. Open `02_Analysis/Inventory_Analytics.xlsx` for the Excel/Python comparison and `03_Dashboards/Inventory_Dashboard.html` in a browser. The dashboard uses embedded data and runs offline.
 2. Rebuild the approved BOM using `python 00_BOM/build_bom.py --output 00_BOM`. Keep `00_BOM/m1_forecast_input.csv` and `01_Data/m1_weekly_input.csv` in place.
 3. From this directory run `python 02_Analysis/generate_inventory.py` and `python 02_Analysis/build_dashboard.py`. Both scripts use Python 3.10+ and the standard library. For desktop Power Query, follow the guide. The Excel workbook contains audited extracts and formulas.
-4. If publishing on GitHub, use a public copy that omits student identifiers and retain the named copy for the LMS before copying its URL into the LMS. The course brief requests the same repository URL in the README and management recommendation. Data and workbook are small enough to include.
+4. This public copy omits the student ERP number. The same repository URL appears in this README and in the management recommendation, as the brief requires.
 
 ## Data model controls
 
