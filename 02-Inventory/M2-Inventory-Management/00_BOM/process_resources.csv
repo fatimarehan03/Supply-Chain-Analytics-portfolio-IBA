@@ -1,0 +1,7 @@
+﻿operation_id,resource_id,base_qty,uom,low_qty,high_qty,quantity_basis,class,scope_note
+OP-40,IC-DETERGENT,.012,kg,.009,.016,per sewn pair entering wash,Process consumable,Assumed stock allowance; verify approved recipe separately
+OP-40,IC-SOFTENER,.007,kg,.004,.010,per sewn pair entering wash,Process consumable,Assumed stock allowance; verify approved recipe separately
+OP-40,UT-WATER,25,L,15,40,per sewn pair entering wash,Utility,Scenario assumption; exclude from stock and direct material cost
+OP-50,UT-POWER,,kWh,,,per dryer batch,Utility,Meter required; exclude from stock and direct material cost
+OP-60,QA-REWORK,,pair,,,per recoverable defect,Rework,Track separately if introduced; 97.5% final first-pass assumption used without recovery
+OP-80,SV-FREIGHT,,shipment,,,per dispatch,Service,Assumed contracted freight service after packing

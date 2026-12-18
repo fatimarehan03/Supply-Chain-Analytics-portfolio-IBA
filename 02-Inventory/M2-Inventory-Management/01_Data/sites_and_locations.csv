@@ -1,0 +1,5 @@
+﻿location,site,site_name,warehouse,region,bin,storage_type,capacity_basis,provenance
+GAR-RM,NML-GAR-01,Assumed garment plant,Raw materials store,Sheikhupura area (assumed),RM,Racks and shade lots,Per SKU (stock UOM),ASSUMED
+GAR-CHEM,NML-GAR-01,Assumed garment plant,Wash inputs store,Sheikhupura area (assumed),CHEM,Chemical store,Per SKU (stock UOM),ASSUMED
+GAR-MRO,NML-GAR-01,Assumed garment plant,Maintenance store,Sheikhupura area (assumed),MRO,Controlled bins,Per SKU (stock UOM),ASSUMED
+EXP-FG,NML-EXP-01,Assumed export warehouse,Finished goods dispatch,Sheikhupura area (assumed),FG,Carton racking,Per SKU (stock UOM),ASSUMED

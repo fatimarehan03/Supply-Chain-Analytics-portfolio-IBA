@@ -1,0 +1,10 @@
+﻿equipment_id,equipment_class,site,public_context_url,provenance_tag
+ROPE,Rope dye line,N-Denim Bhikki,https://nishatmillsltd.com/denim/,ASSUMED
+LOOM,Picanol loom candidate,N-Denim Bhikki,https://nishatmillsltd.com/denim/,ASSUMED
+FINISH,Monforts finishing equipment candidate,N-Denim Bhikki,https://nishatmillsltd.com/denim/,ASSUMED
+CUT,Fabric spreading and cutting equipment,Lahore Apparel,,ASSUMED
+SEW,Juki sewing class candidate,Lahore Apparel,https://nishatmillsltd.com/garments/,ASSUMED
+PRESS,Trim attachment press,Lahore Apparel,,ASSUMED
+WASH,Tonello washer candidate,Lahore Apparel,https://nishatmillsltd.com/garments/,ASSUMED
+DRY,Maino dryer candidate,Lahore Apparel,https://nishatmillsltd.com/garments/,ASSUMED
+PACK,Manual packing station,Lahore Apparel,,ASSUMED

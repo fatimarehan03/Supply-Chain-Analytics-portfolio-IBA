@@ -1,0 +1,12 @@
+# Excel Power Query and reconciliation
+
+Open the included workbook for the calculated results. The file contains Excel tables, an interactive demand-month selector and three formula checks. Use the supplied HTML files for the multi-field dashboard slicers. The workbook contains a validated snapshot. Import the supplied M queries to establish live refresh connections in desktop Excel.
+
+1. Extract the ZIP. Create a blank query in **Data → Get Data → From Other Sources → Blank Query**. Name it `pDataFolder`. Paste its expression from `02_Analysis/Power_Query_M.txt` through Advanced Editor and replace the path with your absolute `01_Data` directory.
+2. Add the function query `LoadCsv` and the named queries you need. Paste one named block per query. The function parses UTF-8, promotes headers, converts empty strings to null and assigns explicit text/date/number types. Keep IDs and BOM version as text. Blank pending event dates are meaningful and remain blank.
+3. Load normalized queries as connections. Use `LineReconciliation` for a worked merge. It groups receipts by PO line and credits by invoice line before grouping net invoices by PO line. Its left joins preserve open PO lines and fill no-event quantity and billing values with zero.
+4. In the Data Model, use `po_lines.po_line_id` on the one side with `grn_lines` and `invoice_lines` on the many side. Use `supplier_master.supplier_id` and `materials_machines.material_id` as single-side dimensions against the fact. Avoid activating redundant paths when combining normalized areas in one model. For a pivot or new Excel slicer, select the Fact Excel table then **Insert → PivotTable** and use supplier, origin, demand month and category fields. Aggregate eligibility counts and divide sums for rates.
+5. Compare `LineReconciliation[actual_net]` with Excel vs Python's net-invoice check after refresh. `Excel vs Python` independently sums the normalized invoice/credit/payment tables. The external commitment formula pairs PO lines and headers in their supplied stable row order because both have exactly one row per unique PO. The SQL check explicitly joins their keys.
+6. Keep receipts, credits and payments at their original grains. For AP at PO-line grain, aggregate allocations by invoice first, join credits through invoice lines, then aggregate by PO line. Joining raw receipt and payment records before aggregation multiplies values.
+
+Power Query is a supplied import recipe and M code. The Windows Excel Data Model and Power Query refresh were not executable in the build environment.

@@ -1,0 +1,27 @@
+﻿material_id,material_name,material_class,stock_uom,unit_cost_PKR,unit_cost_low_PKR,unit_cost_high_PKR,MOQ,order_multiple,lead_time_calendar_days,lead_time_low_days,lead_time_high_days,criticality,supplier_category_id,controlled_substitute,provenance_tag,equipment_ids
+DM-DENIM,"Rigid dark-indigo 100% cotton denim, 1.50 m usable width",Direct material,m,930.000000,744.000000,1116.000000,500,50,12,10.0,16.0,High,S-DENIM,"Approved substitute with equivalent shade, width, weight and shrinkage",ASSUMED,
+DM-POCKET,Natural cotton pocketing,Direct material,m,250.000000,200.000000,300.000000,100,20,11,9.0,14.0,High,S-POCKET,"Approve equivalent composition, strength and width",ASSUMED,
+TR-ZIP,"Metal jeans zipper, nominal 18 cm",Direct trim,pc,110.000000,88.000000,132.000000,500,100,18,14.0,23.0,High,S-METAL,"Approve identical gauge, length and puller finish",ASSUMED,
+TR-BUTTON,Jeans tack-button assembly,Direct trim,set,24.000000,19.200000,28.800000,500,100,15,12.0,20.0,High,S-METAL,Approved equivalent tack-button and attachment die,ASSUMED,
+TR-RIVET,Jeans rivet assembly,Direct trim,set,9.000000,7.200000,10.800000,1000,100,15,12.0,20.0,Medium,S-METAL,Approved rivet finish and pull strength,ASSUMED,
+TR-THREAD,Polyester sewing thread,Direct trim,m,0.200000,0.160000,0.240000,5000,5000,9,7.0,12.0,High,S-THREAD,Approved shade and compatible thread ticket,ASSUMED,
+TR-CARE,Care and composition label,Direct trim,pc,11.000000,8.800000,13.200000,500,100,14,11.0,18.0,High,S-LABEL,Approved text and fibre labelling,ASSUMED,
+TR-BRAND,Buyer-approved brand label,Direct trim,pc,17.000000,13.600000,20.400000,500,100,14,11.0,18.0,Medium,S-LABEL,Approved artwork or authorized supply,ASSUMED,
+TR-SIZE,W32 × L32 size label,Direct trim,pc,6.000000,4.800000,7.200000,500,100,14,11.0,18.0,High,S-LABEL,Equivalent approved W32 × L32 label,ASSUMED,
+TR-PATCH,Waistband patch,Direct trim,pc,28.000000,22.400000,33.600000,500,100,17,14.0,22.0,Medium,S-LABEL,Approve wash durability and appearance,ASSUMED,
+PK-TAG,Hangtag and loop assembly,Packaging,set,16.000000,12.800000,19.200000,500,100,10,8.0,13.0,Medium,S-LABEL,Approve artwork and barcode,ASSUMED,
+PK-BAG,Individual garment bag,Packaging,pc,18.000000,14.400000,21.600000,500,100,8,6.0,10.0,Medium,S-PACK,Equivalent buyer-approved pack material,ASSUMED,
+PK-CTN,"Corrugated export carton, 20 pairs",Packaging,pc,280.000000,224.000000,336.000000,50,10,11,9.0,14.0,Medium,S-PACK,Approve dimensions and stacking strength,ASSUMED,
+PK-CASELBL,Carton label,Packaging,pc,12.000000,9.600000,14.400000,100,10,9,7.0,12.0,Medium,S-LABEL,Approved scannable carton label,ASSUMED,
+PK-TAPE,Carton sealing tape,Packaging,m,3.200000,2.560000,3.840000,300,100,7,6.0,9.0,Low,S-PACK,Equivalent strength and width,ASSUMED,
+IC-DETERGENT,Rinse-wash detergent stock allowance,Process consumable,kg,390.000000,312.000000,468.000000,25,25,10,8.0,13.0,Medium,S-CHEM,Approved wash-trial compliant detergent,ASSUMED,
+IC-SOFTENER,Finishing softener stock allowance,Process consumable,kg,485.000000,388.000000,582.000000,25,25,12,10.0,16.0,Medium,S-CHEM,Approved softener meeting buyer requirements,ASSUMED,
+MR-BLADE,Cutter blade,MRO spare,pc,450.000000,360.000000,540.000000,5,5,14,11.0,18.0,High,S-MRO,OEM-compatible equivalent,ASSUMED,EQ-02
+MR-NEEDLE,Sewing needle,MRO spare,pc,85.000000,68.000000,102.000000,20,10,9,7.0,12.0,High,S-MRO,OEM-compatible needle system,ASSUMED,EQ-03
+MR-LOOPER,Overlock looper,MRO spare,pc,3800.000000,3040.000000,4560.000000,2,1,21,17.0,27.0,Medium,S-MRO,OEM-compatible equivalent,ASSUMED,EQ-04
+MR-WSEAL,Washer seal kit,MRO spare,kit,9800.000000,7840.000000,11760.000000,1,1,28,22.0,36.0,High,S-MRO,OEM-approved compatible kit,ASSUMED,EQ-05
+MR-DBELT,Dryer drive belt,MRO spare,pc,6500.000000,5200.000000,7800.000000,2,1,23,18.0,30.0,High,S-MRO,OEM-compatible belt specification,ASSUMED,EQ-06
+MR-DIE,Button/rivet press die set,MRO spare,set,8000.000000,6400.000000,9600.000000,1,1,19,15.0,25.0,Medium,S-MRO,Supplier-approved matched die set,ASSUMED,EQ-07
+MR-OIL,Sewing machine service lubricant,MRO consumable,L,1550.000000,1240.000000,1860.000000,2,1,10,8.0,13.0,Low,S-MRO,OEM-compatible fluid,ASSUMED,EQ-03
+MR-FILTER,Wash-line strainer/filter,MRO spare,pc,4200.000000,3360.000000,5040.000000,2,1,17,14.0,22.0,Medium,S-MRO,Equivalent OEM-approved filter rating,ASSUMED,EQ-05
+SV-FREIGHT,Contracted domestic dispatch freight,Outsourced service,shipment,42000.000000,34000.000000,52000.000000,1,1,5,,,Medium,S-FREIGHT,,ASSUMED,

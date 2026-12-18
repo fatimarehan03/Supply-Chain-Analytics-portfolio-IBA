@@ -1,0 +1,19 @@
+driver,level,open_dcs,annualized_pkr,baseline_annualized_pkr,fill_rate,baseline_fill,annual_savings_like_for_like,status
+fixed,0.5,D1,79653233.03,80054922.74,1,1,401689.71,Optimal; full demand
+fixed,1,D1,79743233.03,80054922.74,1,1,311689.71,Optimal; full demand
+fixed,2,D1,79923233.03,80054922.74,1,1,131689.71,Optimal; full demand
+fixed,3,D0,80054922.74,80054922.74,1,1,0,Optimal; full demand
+fixed,4,D0,80054922.74,80054922.74,1,1,0,Optimal; full demand
+handling,0.5,D1,79445531.03,79657986.74,1,1,212455.71,Optimal; full demand
+handling,1,D1,79743233.03,80054922.74,1,1,311689.71,Optimal; full demand
+handling,1.5,D1,80040935.03,80451858.74,1,1,410923.71,Optimal; full demand
+fuel,0.7,D1,79483128.39,79790392.52,1,1,307264.1278,Optimal; full demand
+fuel,1,D1,79743233.03,80054922.74,1,1,311689.71,Optimal; full demand
+fuel,1.5,D1,80176740.77,80495806.45,1,1,319065.6803,Optimal; full demand
+demand,0.7,D1,55888609.34,56132712.91,1,1,244103.575,Optimal; full demand
+demand,1,D1,79743233.03,80054922.74,1,1,311689.71,Optimal; full demand
+demand,1.3,D1,103597754.6,103977024.7,1,1,379270.06,Optimal; full demand
+service,-2,,0,311020.5328,0,0,,Strict infeasible; maximum-service recovery; plant minimum waived
+service,-1,D2 D4,56136460.23,50487336.8,0.6950843461,0.625068021,,Strict infeasible; maximum-service recovery
+service,0,D1,79743233.03,80054922.74,1,1,311689.71,Optimal; full demand
+service,1,D1,79743233.03,80054922.74,1,1,311689.71,Optimal; full demand

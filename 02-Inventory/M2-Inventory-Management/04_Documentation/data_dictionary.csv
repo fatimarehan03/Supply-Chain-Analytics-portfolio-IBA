@@ -1,0 +1,262 @@
+﻿file,grain,field,unit_or_type,definition,provenance
+01_Data/demand_daily.csv,date + sku + location,date,Date,ISO calendar date.,SYNTHETIC
+01_Data/demand_daily.csv,date + sku + location,sku,Text,"Stable stocked-item identifier. Includes the finished SKU, materials, consumables and MRO.",SYNTHETIC
+01_Data/demand_daily.csv,date + sku + location,location,ID,Accountable stockpoint; join to sites_and_locations.,SYNTHETIC
+01_Data/demand_daily.csv,date + sku + location,site,ID,Parent site of stockpoint.,SYNTHETIC
+01_Data/demand_daily.csv,date + sku + location,uom,Text,Item stock unit. Do not sum unlike units.,SYNTHETIC
+01_Data/demand_daily.csv,date + sku + location,bom_version,Version text,Approved model version used as data provenance.,SYNTHETIC
+01_Data/demand_daily.csv,date + sku + location,provenance,Status,"ASSUMED, DERIVED, SYNTHETIC or REAL context.",SYNTHETIC
+01_Data/demand_daily.csv,date + sku + location,gross_demand,Stock UOM,Finished customer orders or internal material requirement before constraints.,SYNTHETIC
+01_Data/demand_daily.csv,date + sku + location,fulfilled_demand,Stock UOM,Units shipped or quantity issued to production or maintenance.,SYNTHETIC
+01_Data/demand_daily.csv,date + sku + location,lost_sales,Pairs,Unfilled customer demand; only for finished SKU.,SYNTHETIC
+01_Data/demand_daily.csv,date + sku + location,unfilled_internal_requirement,Stock UOM,Internal plan quantity not issued. May reflect a different limiting item.,SYNTHETIC
+01_Data/demand_daily.csv,date + sku + location,returns,Pairs,Prior shipments returned to sellable stock in the model.,SYNTHETIC
+01_Data/demand_daily.csv,date + sku + location,promotion,0/1,Weekly trade discount flag from the Milestone 1 benchmark.,SYNTHETIC
+01_Data/demand_daily.csv,date + sku + location,seasonality,Text,"Core, booking peak, reorder taper or maintenance.",SYNTHETIC
+01_Data/demand_daily.csv,date + sku + location,stockout_flag,0/1,"Finished or MRO unfilled need, or own BOM availability below planned quantity.",SYNTHETIC
+01_Data/demand_daily.csv,date + sku + location,m1_week_start,Date or blank,Original Milestone 1 benchmark Monday; opening bridge days blank.,SYNTHETIC
+01_Data/demand_daily.csv,date + sku + location,m1_booked_pairs,Pairs or blank,"Daily allocated portion of the original weekly bookings, only for finished SKU.",SYNTHETIC
+01_Data/demand_daily.csv,date + sku + location,latent_uplift_pairs,Pairs or blank,"Extra estimated unbooked demand in tagged weeks, only for finished SKU.",SYNTHETIC
+01_Data/inventory_daily.csv,date + sku + location,date,Date,ISO calendar date.,"SYNTHETIC, DERIVED"
+01_Data/inventory_daily.csv,date + sku + location,sku,Text,"Stable stocked-item identifier. Includes the finished SKU, materials, consumables and MRO.","SYNTHETIC, DERIVED"
+01_Data/inventory_daily.csv,date + sku + location,location,ID,Accountable stockpoint; join to sites_and_locations.,"SYNTHETIC, DERIVED"
+01_Data/inventory_daily.csv,date + sku + location,site,ID,Parent site of stockpoint.,"SYNTHETIC, DERIVED"
+01_Data/inventory_daily.csv,date + sku + location,uom,Text,Item stock unit. Do not sum unlike units.,"SYNTHETIC, DERIVED"
+01_Data/inventory_daily.csv,date + sku + location,bom_version,Version text,Approved model version used as data provenance.,"SYNTHETIC, DERIVED"
+01_Data/inventory_daily.csv,date + sku + location,provenance,Status,"ASSUMED, DERIVED, SYNTHETIC or REAL context.","SYNTHETIC, DERIVED"
+01_Data/inventory_daily.csv,date + sku + location,opening_stock,Stock UOM,Prior day closing physical stock.,"SYNTHETIC, DERIVED"
+01_Data/inventory_daily.csv,date + sku + location,receipts,Stock UOM,PO stock receipts or stamped good-pair production for FG.,"SYNTHETIC, DERIVED"
+01_Data/inventory_daily.csv,date + sku + location,issues,Stock UOM,"Customer, factory or maintenance withdrawal.","SYNTHETIC, DERIVED"
+01_Data/inventory_daily.csv,date + sku + location,adjustments,Stock UOM,"Signed returns, writeoffs or count corrections.","SYNTHETIC, DERIVED"
+01_Data/inventory_daily.csv,date + sku + location,closing_stock,Stock UOM,Opening + receipts − issues + adjustments.,"SYNTHETIC, DERIVED"
+01_Data/inventory_daily.csv,date + sku + location,inventory_position,Stock UOM,Closing stock + on order − backorders.,"SYNTHETIC, DERIVED"
+01_Data/inventory_daily.csv,date + sku + location,allocated_stock,Stock UOM,"Reserved stock, zero in this scenario.","SYNTHETIC, DERIVED"
+01_Data/inventory_daily.csv,date + sku + location,on_order,Stock UOM,Open confirmed PO quantity at day-end.,"SYNTHETIC, DERIVED"
+01_Data/inventory_daily.csv,date + sku + location,backorders,Stock UOM,Unfilled customer quantity retained for later delivery. Zero under lost-sales treatment.,"SYNTHETIC, DERIVED"
+01_Data/inventory_daily.csv,date + sku + location,aged_gt90,Stock UOM,Remaining FIFO lot quantity older than 90 calendar days.,"SYNTHETIC, DERIVED"
+01_Data/inventory_daily.csv,date + sku + location,inventory_value_PKR,PKR,Inventory value (pkr),"SYNTHETIC, DERIVED"
+01_Data/inventory_daily.csv,date + sku + location,holding_cost_PKR,PKR,Holding cost (pkr),"SYNTHETIC, DERIVED"
+01_Data/inventory_daily.csv,date + sku + location,ordering_cost_PKR,PKR,Ordering cost (pkr),"SYNTHETIC, DERIVED"
+01_Data/inventory_daily.csv,date + sku + location,policy_rop,Stock UOM,Reorder position threshold used by the transaction simulation.,"SYNTHETIC, DERIVED"
+01_Data/replenishment_orders.csv,po_id,po_id,ID,Unique synthetic purchase order reference.,SYNTHETIC
+01_Data/replenishment_orders.csv,po_id,pr_id,ID,Synthetic requisition tied one-to-one to a purchase order.,SYNTHETIC
+01_Data/replenishment_orders.csv,po_id,sku,Text,"Stable stocked-item identifier. Includes the finished SKU, materials, consumables and MRO.",SYNTHETIC
+01_Data/replenishment_orders.csv,po_id,location,ID,Accountable stockpoint; join to sites_and_locations.,SYNTHETIC
+01_Data/replenishment_orders.csv,po_id,supplier,ID,"Source-category code, not a real supplier identifier.",SYNTHETIC
+01_Data/replenishment_orders.csv,po_id,order_date,Date,Order date,SYNTHETIC
+01_Data/replenishment_orders.csv,po_id,approval_date,Date,Approval date,SYNTHETIC
+01_Data/replenishment_orders.csv,po_id,expected_date,Date,Expected date,SYNTHETIC
+01_Data/replenishment_orders.csv,po_id,ordered_qty,Stock UOM,Confirmed supplier order quantity.,SYNTHETIC
+01_Data/replenishment_orders.csv,po_id,partial_delivery,0/1,Order scheduled as multiple receipts.,SYNTHETIC
+01_Data/replenishment_orders.csv,po_id,first_receipt_date,Date or blank,First posted delivery; blank until any receipt posts.,SYNTHETIC
+01_Data/replenishment_orders.csv,po_id,actual_receipt_date,Date or blank,Date PO is fully received; blank if open at cutoff.,SYNTHETIC
+01_Data/replenishment_orders.csv,po_id,actual_lead_days,Calendar days or blank,Final receipt date minus order date for completed POs only.,SYNTHETIC
+01_Data/replenishment_orders.csv,po_id,received_qty,Stock UOM,Receipt-line amount or cumulative order receipts per table.,SYNTHETIC
+01_Data/replenishment_orders.csv,po_id,open_qty,Stock UOM,Ordered less received at cutoff.,SYNTHETIC
+01_Data/replenishment_orders.csv,po_id,bom_version,Version text,Approved model version used as data provenance.,SYNTHETIC
+01_Data/replenishment_orders.csv,po_id,uom,Text,Item stock unit. Do not sum unlike units.,SYNTHETIC
+01_Data/replenishment_orders.csv,po_id,emergency_flag,As named,Emergency flag,SYNTHETIC
+01_Data/replenishment_orders.csv,po_id,provenance,Status,"ASSUMED, DERIVED, SYNTHETIC or REAL context.",SYNTHETIC
+01_Data/replenishment_receipts.csv,po_id + receipt_sequence,po_id,ID,Unique synthetic purchase order reference.,SYNTHETIC
+01_Data/replenishment_receipts.csv,po_id + receipt_sequence,receipt_sequence,Integer,"Order-specific ordinal, can be 1 or 2.",SYNTHETIC
+01_Data/replenishment_receipts.csv,po_id + receipt_sequence,date,Date,ISO calendar date.,SYNTHETIC
+01_Data/replenishment_receipts.csv,po_id + receipt_sequence,sku,Text,"Stable stocked-item identifier. Includes the finished SKU, materials, consumables and MRO.",SYNTHETIC
+01_Data/replenishment_receipts.csv,po_id + receipt_sequence,location,ID,Accountable stockpoint; join to sites_and_locations.,SYNTHETIC
+01_Data/replenishment_receipts.csv,po_id + receipt_sequence,received_qty,Stock UOM,Receipt-line amount or cumulative order receipts per table.,SYNTHETIC
+01_Data/replenishment_receipts.csv,po_id + receipt_sequence,uom,Text,Item stock unit. Do not sum unlike units.,SYNTHETIC
+01_Data/replenishment_receipts.csv,po_id + receipt_sequence,bom_version,Version text,Approved model version used as data provenance.,SYNTHETIC
+01_Data/replenishment_receipts.csv,po_id + receipt_sequence,provenance,Status,"ASSUMED, DERIVED, SYNTHETIC or REAL context.",SYNTHETIC
+01_Data/costs_and_policy.csv,sku + location,sku,Text,"Stable stocked-item identifier. Includes the finished SKU, materials, consumables and MRO.",ASSUMED
+01_Data/costs_and_policy.csv,sku + location,location,ID,Accountable stockpoint; join to sites_and_locations.,ASSUMED
+01_Data/costs_and_policy.csv,sku + location,unit_value_PKR,PKR,Unit value (pkr),ASSUMED
+01_Data/costs_and_policy.csv,sku + location,order_cost_PKR,PKR,Order cost (pkr),ASSUMED
+01_Data/costs_and_policy.csv,sku + location,annual_holding_rate,Fraction/year,Assumed annual rate applied to unit value.,ASSUMED
+01_Data/costs_and_policy.csv,sku + location,annual_storage_PKR_per_unit,PKR,Annual storage (pkr) per unit,ASSUMED
+01_Data/costs_and_policy.csv,sku + location,unit_shortage_cost_PKR,PKR,Unit shortage cost (pkr),ASSUMED
+01_Data/costs_and_policy.csv,sku + location,MOQ,Stock UOM,Minimum order quantity per PO.,ASSUMED
+01_Data/costs_and_policy.csv,sku + location,lot_size,As named,Lot size,ASSUMED
+01_Data/costs_and_policy.csv,sku + location,order_multiple,Stock UOM,Required increment of purchased quantity.,ASSUMED
+01_Data/costs_and_policy.csv,sku + location,current_ROP,Stock UOM,Baseline reorder position trigger.,ASSUMED
+01_Data/costs_and_policy.csv,sku + location,capacity,As named,Capacity,ASSUMED
+01_Data/costs_and_policy.csv,sku + location,current_review_policy,As named,Current review policy,ASSUMED
+01_Data/costs_and_policy.csv,sku + location,provenance,Status,"ASSUMED, DERIVED, SYNTHETIC or REAL context.",ASSUMED
+01_Data/suppliers_and_lead_times.csv,supplier + material,supplier,ID,"Source-category code, not a real supplier identifier.","SYNTHETIC, DERIVED"
+01_Data/suppliers_and_lead_times.csv,supplier + material,material,As named,Material,"SYNTHETIC, DERIVED"
+01_Data/suppliers_and_lead_times.csv,supplier + material,promised_lead_days,As named,Promised lead days,"SYNTHETIC, DERIVED"
+01_Data/suppliers_and_lead_times.csv,supplier + material,historical_actual_lead_days,As named,Historical actual lead days,"SYNTHETIC, DERIVED"
+01_Data/suppliers_and_lead_times.csv,supplier + material,actual_lead_sd_days,As named,Actual lead sd days,"SYNTHETIC, DERIVED"
+01_Data/suppliers_and_lead_times.csv,supplier + material,completed_po_count,As named,Completed po count,"SYNTHETIC, DERIVED"
+01_Data/suppliers_and_lead_times.csv,supplier + material,on_time_completion_rate,Fraction,Completed on or before promised date divided by complete POs.,"SYNTHETIC, DERIVED"
+01_Data/suppliers_and_lead_times.csv,supplier + material,scope,As named,Scope,"SYNTHETIC, DERIVED"
+01_Data/suppliers_and_lead_times.csv,supplier + material,provenance,Status,"ASSUMED, DERIVED, SYNTHETIC or REAL context.","SYNTHETIC, DERIVED"
+01_Data/sites_and_locations.csv,location,location,ID,Accountable stockpoint; join to sites_and_locations.,ASSUMED
+01_Data/sites_and_locations.csv,location,site,ID,Parent site of stockpoint.,ASSUMED
+01_Data/sites_and_locations.csv,location,site_name,As named,Site name,ASSUMED
+01_Data/sites_and_locations.csv,location,warehouse,As named,Warehouse,ASSUMED
+01_Data/sites_and_locations.csv,location,region,As named,Region,ASSUMED
+01_Data/sites_and_locations.csv,location,bin,As named,Bin,ASSUMED
+01_Data/sites_and_locations.csv,location,storage_type,As named,Storage type,ASSUMED
+01_Data/sites_and_locations.csv,location,capacity_basis,As named,Capacity basis,ASSUMED
+01_Data/sites_and_locations.csv,location,provenance,Status,"ASSUMED, DERIVED, SYNTHETIC or REAL context.",ASSUMED
+01_Data/item_master.csv,sku,sku,Text,"Stable stocked-item identifier. Includes the finished SKU, materials, consumables and MRO.",ASSUMED
+01_Data/item_master.csv,sku,item_name,As named,Item name,ASSUMED
+01_Data/item_master.csv,sku,class,As named,Class,ASSUMED
+01_Data/item_master.csv,sku,location,ID,Accountable stockpoint; join to sites_and_locations.,ASSUMED
+01_Data/item_master.csv,sku,site,ID,Parent site of stockpoint.,ASSUMED
+01_Data/item_master.csv,sku,uom,Text,Item stock unit. Do not sum unlike units.,ASSUMED
+01_Data/item_master.csv,sku,criticality,As named,Criticality,ASSUMED
+01_Data/item_master.csv,sku,material_capacity,As named,Material capacity,ASSUMED
+01_Data/item_master.csv,sku,source_category,As named,Source category,ASSUMED
+01_Data/item_master.csv,sku,bom_version,Version text,Approved model version used as data provenance.,ASSUMED
+01_Data/item_master.csv,sku,provenance,Status,"ASSUMED, DERIVED, SYNTHETIC or REAL context.",ASSUMED
+01_Data/exceptions.csv,exception row at date + sku + location,date,Date,ISO calendar date.,SYNTHETIC
+01_Data/exceptions.csv,exception row at date + sku + location,sku,Text,"Stable stocked-item identifier. Includes the finished SKU, materials, consumables and MRO.",SYNTHETIC
+01_Data/exceptions.csv,exception row at date + sku + location,location,ID,Accountable stockpoint; join to sites_and_locations.,SYNTHETIC
+01_Data/exceptions.csv,exception row at date + sku + location,exception,As named,Exception,SYNTHETIC
+01_Data/exceptions.csv,exception row at date + sku + location,quantity,As named,Quantity,SYNTHETIC
+01_Data/exceptions.csv,exception row at date + sku + location,uom,Text,Item stock unit. Do not sum unlike units.,SYNTHETIC
+01_Data/exceptions.csv,exception row at date + sku + location,note,As named,Note,SYNTHETIC
+01_Data/exceptions.csv,exception row at date + sku + location,bom_version,Version text,Approved model version used as data provenance.,SYNTHETIC
+01_Data/exceptions.csv,exception row at date + sku + location,provenance,Status,"ASSUMED, DERIVED, SYNTHETIC or REAL context.",SYNTHETIC
+00_BOM/product_and_bom.csv,bom_id + bom_version + component_id,bom_id,As named,Bom id,"ASSUMED, DERIVED"
+00_BOM/product_and_bom.csv,bom_id + bom_version + component_id,bom_version,Version text,Approved model version used as data provenance.,"ASSUMED, DERIVED"
+00_BOM/product_and_bom.csv,bom_id + bom_version + component_id,approval_status,As named,Approval status,"ASSUMED, DERIVED"
+00_BOM/product_and_bom.csv,bom_id + bom_version + component_id,sku_id,As named,Sku id,"ASSUMED, DERIVED"
+00_BOM/product_and_bom.csv,bom_id + bom_version + component_id,product_family,As named,Product family,"ASSUMED, DERIVED"
+00_BOM/product_and_bom.csv,bom_id + bom_version + component_id,finished_uom,As named,Finished uom,"ASSUMED, DERIVED"
+00_BOM/product_and_bom.csv,bom_id + bom_version + component_id,pairs_per_carton,Pairs,Pairs per carton,"ASSUMED, DERIVED"
+00_BOM/product_and_bom.csv,bom_id + bom_version + component_id,component_id,ID,Child component or material identifier.,"ASSUMED, DERIVED"
+00_BOM/product_and_bom.csv,bom_id + bom_version + component_id,component_uom,As named,Component uom,"ASSUMED, DERIVED"
+00_BOM/product_and_bom.csv,bom_id + bom_version + component_id,gross_usage_per_pair,Component UOM/pair,"Exploded usage per good packed pair, with losses above and below parent.","ASSUMED, DERIVED"
+00_BOM/product_and_bom.csv,bom_id + bom_version + component_id,material_class,As named,Material class,"ASSUMED, DERIVED"
+00_BOM/product_and_bom.csv,bom_id + bom_version + component_id,criticality,As named,Criticality,"ASSUMED, DERIVED"
+00_BOM/product_and_bom.csv,bom_id + bom_version + component_id,provenance_tag,As named,Provenance tag,"ASSUMED, DERIVED"
+00_BOM/bom_lines.csv,bom_id + version + parent_sku + component_id,bom_id,As named,Bom id,"ASSUMED, DERIVED"
+00_BOM/bom_lines.csv,bom_id + version + parent_sku + component_id,version,Version text,"BOM revision string, preserve 1.0.","ASSUMED, DERIVED"
+00_BOM/bom_lines.csv,bom_id + version + parent_sku + component_id,effective_from,Date,First model date at which BOM revision applies.,"ASSUMED, DERIVED"
+00_BOM/bom_lines.csv,bom_id + version + parent_sku + component_id,parent_sku,ID,Immediate parent in product structure.,"ASSUMED, DERIVED"
+00_BOM/bom_lines.csv,bom_id + version + parent_sku + component_id,component_id,ID,Child component or material identifier.,"ASSUMED, DERIVED"
+00_BOM/bom_lines.csv,bom_id + version + parent_sku + component_id,component_name,As named,Component name,"ASSUMED, DERIVED"
+00_BOM/bom_lines.csv,bom_id + version + parent_sku + component_id,level,As named,Level,"ASSUMED, DERIVED"
+00_BOM/bom_lines.csv,bom_id + version + parent_sku + component_id,component_type,As named,Component type,"ASSUMED, DERIVED"
+00_BOM/bom_lines.csv,bom_id + version + parent_sku + component_id,quantity_per_parent,Input UOM,Net input per immediate parent before loss and after applying conversion.,"ASSUMED, DERIVED"
+00_BOM/bom_lines.csv,bom_id + version + parent_sku + component_id,parent_output_uom,As named,Parent output uom,"ASSUMED, DERIVED"
+00_BOM/bom_lines.csv,bom_id + version + parent_sku + component_id,component_uom,As named,Component uom,"ASSUMED, DERIVED"
+00_BOM/bom_lines.csv,bom_id + version + parent_sku + component_id,conversion_factor,As named,Conversion factor,"ASSUMED, DERIVED"
+00_BOM/bom_lines.csv,bom_id + version + parent_sku + component_id,gross_usage,Component UOM,Converted net usage divided by yield fraction.,"ASSUMED, DERIVED"
+00_BOM/bom_lines.csv,bom_id + version + parent_sku + component_id,scrap_yield_percent,Percent,"Usable fraction on 0–100 scale, not the scrap percentage.","ASSUMED, DERIVED"
+00_BOM/bom_lines.csv,bom_id + version + parent_sku + component_id,net_requirement,Component UOM,Quantity per immediate parent after unit conversion and before scrap.,"ASSUMED, DERIVED"
+00_BOM/bom_lines.csv,bom_id + version + parent_sku + component_id,sourcing_type,As named,Sourcing type,"ASSUMED, DERIVED"
+00_BOM/bom_lines.csv,bom_id + version + parent_sku + component_id,lead_time_days,As named,Lead time days,"ASSUMED, DERIVED"
+00_BOM/bom_lines.csv,bom_id + version + parent_sku + component_id,unit_cost_PKR,PKR,Unit cost (pkr),"ASSUMED, DERIVED"
+00_BOM/bom_lines.csv,bom_id + version + parent_sku + component_id,MOQ,Stock UOM,Minimum order quantity per PO.,"ASSUMED, DERIVED"
+00_BOM/bom_lines.csv,bom_id + version + parent_sku + component_id,criticality,As named,Criticality,"ASSUMED, DERIVED"
+00_BOM/bom_lines.csv,bom_id + version + parent_sku + component_id,provenance_tag,As named,Provenance tag,"ASSUMED, DERIVED"
+00_BOM/bom_lines.csv,bom_id + version + parent_sku + component_id,source_or_assumption,As named,Source or assumption,"ASSUMED, DERIVED"
+00_BOM/bom_lines.csv,bom_id + version + parent_sku + component_id,low_base_high_range,As named,Low base high range,"ASSUMED, DERIVED"
+02_Analysis/policy_calculations.csv,sku + location,sku,Text,"Stable stocked-item identifier. Includes the finished SKU, materials, consumables and MRO.","DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,location,ID,Accountable stockpoint; join to sites_and_locations.,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,class,As named,Class,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,uom,Text,Item stock unit. Do not sum unlike units.,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,mean_daily,Stock UOM/day,Training mean gross requirement per calendar day.,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,sd_daily,Stock UOM,Training sample standard deviation of daily requirement.,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,lead_days,Calendar days,Average completed PO lead time or documented fallback.,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,lead_sd,Calendar days,Sample SD of completed lead times or zero if insufficient.,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,lead_observations,As named,Lead observations,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,target_service,Fraction,Class-specific or uniform normal-cycle target.,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,z,Standard score,Normal inverse CDF of service target.,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,lead_demand,As named,Lead demand,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,sigma_dlt,As named,Sigma dlt,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,safety_stock,As named,Safety stock,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,normal_rop,Stock UOM,Normal rop,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,annual_demand,Stock UOM/year,Mean daily demand multiplied by 365 calendar days.,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,order_cost,PKR,Order cost,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,unit_cost,PKR,Unit cost,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,holding_rate,Fraction/year,Holding rate,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,storage,PKR,Storage,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,annual_holding_per_unit,As named,Annual holding per unit,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,eoq,Stock UOM,Unconstrained economic order quantity.,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,moq,As named,Moq,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,multiple,As named,Multiple,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,capacity,As named,Capacity,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,current_rop,Stock UOM,Current rop,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,current_lot,Stock UOM,Current lot,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,proposed_rop,Stock UOM,"Normal ROP, empirical MRO threshold or FG advisory.","DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,applied_rop,Stock UOM,Threshold actually used by simulation.,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,proposed_lot,Stock UOM,"EOQ rounded subject to MOQ, order multiple and capacity.","DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,empirical_rop,Stock UOM,Empirical rop,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,critical_spare_floor,As named,Critical spare floor,"DERIVED, ASSUMED"
+02_Analysis/policy_calculations.csv,sku + location,basis,As named,Basis,"DERIVED, ASSUMED"
+02_Analysis/scenario_results.csv,scenario + policy,scenario,As named,Scenario,"DERIVED, SYNTHETIC"
+02_Analysis/scenario_results.csv,scenario + policy,policy,As named,Policy,"DERIVED, SYNTHETIC"
+02_Analysis/scenario_results.csv,scenario + policy,demand_pairs,Pairs,Demand pairs,"DERIVED, SYNTHETIC"
+02_Analysis/scenario_results.csv,scenario + policy,fulfilled_pairs,Pairs,Fulfilled pairs,"DERIVED, SYNTHETIC"
+02_Analysis/scenario_results.csv,scenario + policy,lost_pairs,Pairs,Lost pairs,"DERIVED, SYNTHETIC"
+02_Analysis/scenario_results.csv,scenario + policy,fill_rate,Fraction,Fulfilled divided by gross demand at table grain.,"DERIVED, SYNTHETIC"
+02_Analysis/scenario_results.csv,scenario + policy,cycle_service_7day_proxy,Fraction,Share of full 7-day windows with no finished stockout.,"DERIVED, SYNTHETIC"
+02_Analysis/scenario_results.csv,scenario + policy,stockout_days,Days,Count of flagged dates within the horizon.,"DERIVED, SYNTHETIC"
+02_Analysis/scenario_results.csv,scenario + policy,avg_inventory_value_PKR,PKR,Avg inventory value (pkr),"DERIVED, SYNTHETIC"
+02_Analysis/scenario_results.csv,scenario + policy,holding_PKR,PKR,Holding (pkr),"DERIVED, SYNTHETIC"
+02_Analysis/scenario_results.csv,scenario + policy,ordering_PKR,PKR,Ordering (pkr),"DERIVED, SYNTHETIC"
+02_Analysis/scenario_results.csv,scenario + policy,shortage_exposure_PKR,PKR,Shortage exposure (pkr),"DERIVED, SYNTHETIC"
+02_Analysis/scenario_results.csv,scenario + policy,total_relevant_cost_PKR,PKR,Total relevant cost (pkr),"DERIVED, SYNTHETIC"
+02_Analysis/scenario_results.csv,scenario + policy,finished_issue_value_PKR,PKR,Finished issue value (pkr),"DERIVED, SYNTHETIC"
+02_Analysis/scenario_results.csv,scenario + policy,production_gap_pairs,Pairs,Total planned minus made good pairs.,"DERIVED, SYNTHETIC"
+02_Analysis/holdout_daily.csv,date + policy,policy,As named,Policy,DERIVED
+02_Analysis/holdout_daily.csv,date + policy,date,Date,ISO calendar date.,DERIVED
+02_Analysis/holdout_daily.csv,date + policy,orders,Pairs,Orders,DERIVED
+02_Analysis/holdout_daily.csv,date + policy,fulfilled,Pairs,Fulfilled,DERIVED
+02_Analysis/holdout_daily.csv,date + policy,lost,Pairs,Lost,DERIVED
+02_Analysis/holdout_daily.csv,date + policy,target_good_pairs,Pairs,Target good pairs,DERIVED
+02_Analysis/holdout_daily.csv,date + policy,made,Pairs,Made,DERIVED
+02_Analysis/holdout_daily.csv,date + policy,production_gap,Pairs,Daily planned minus made good pairs.,DERIVED
+02_Analysis/holdout_daily.csv,date + policy,blockers,As named,Blockers,DERIVED
+02_Analysis/holdout_daily.csv,date + policy,inventory_value_PKR,PKR,Inventory value (pkr),DERIVED
+02_Analysis/holdout_daily.csv,date + policy,holding_cost_PKR,PKR,Holding cost (pkr),DERIVED
+02_Analysis/holdout_daily.csv,date + policy,ordering_cost_PKR,PKR,Ordering cost (pkr),DERIVED
+02_Analysis/holdout_daily.csv,date + policy,finished_stockout,As named,Finished stockout,DERIVED
+02_Analysis/holdout_daily.csv,date + policy,sales_issue_value_PKR,PKR,Sales issue value (pkr),DERIVED
+02_Analysis/holdout_daily.csv,date + policy,orders_released,As named,Orders released,DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,sku,Text,"Stable stocked-item identifier. Includes the finished SKU, materials, consumables and MRO.",DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,name,As named,Name,DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,location,ID,Accountable stockpoint; join to sites_and_locations.,DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,site,ID,Parent site of stockpoint.,DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,class,As named,Class,DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,uom,Text,Item stock unit. Do not sum unlike units.,DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,abc,Class,Issue value rank class from annual cumulative share.,DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,xyz,Class,"X ≤0.5, Y ≤1.0, and Z above 1.0 or zero mean.",DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,cv,Ratio,Sample standard deviation divided by mean daily demand.,DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,on_hand,As named,On hand,DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,position,As named,Position,DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,rop,Stock UOM,Rop,DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,current_rop,Stock UOM,Current rop,DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,eoq,Stock UOM,Unconstrained economic order quantity.,DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,lot,As named,Lot,DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,safety_stock,As named,Safety stock,DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,stockout_days,Days,Count of flagged dates within the horizon.,DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,fill_rate,Fraction,Fulfilled divided by gross demand at table grain.,DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,aged_qty,Stock UOM,Aged qty,DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,aged_value,PKR,Aged value,DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,working_capital,PKR,Item closing stock valuation at stated date.,DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,turns,Times/year,Trailing issues divided by average inventory.,DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,days_supply,Calendar days,Closing stock divided by average trailing daily issues.,DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,slow_mover,0/1,Positive physical stock and no issue during prior 90 days.,DERIVED
+02_Analysis/sku_position.csv,sku + location at 2026-10-04,below_rop,Stock UOM,Below rop,DERIVED
+02_Analysis/holdout_site_values.csv,policy + date + site,policy,As named,Policy,DERIVED
+02_Analysis/holdout_site_values.csv,policy + date + site,date,Date,ISO calendar date.,DERIVED
+02_Analysis/holdout_site_values.csv,policy + date + site,site,ID,Parent site of stockpoint.,DERIVED
+02_Analysis/holdout_site_values.csv,policy + date + site,value_PKR,PKR,Value (pkr),DERIVED
+02_Analysis/production_daily.csv,date,date,Date,ISO calendar date.,DERIVED
+02_Analysis/production_daily.csv,date,orders,Pairs,Orders,DERIVED
+02_Analysis/production_daily.csv,date,fulfilled,Pairs,Fulfilled,DERIVED
+02_Analysis/production_daily.csv,date,lost,Pairs,Lost,DERIVED
+02_Analysis/production_daily.csv,date,target_good_pairs,Pairs,Target good pairs,DERIVED
+02_Analysis/production_daily.csv,date,made,Pairs,Made,DERIVED
+02_Analysis/production_daily.csv,date,production_gap,Pairs,Daily planned minus made good pairs.,DERIVED
+02_Analysis/production_daily.csv,date,blockers,As named,Blockers,DERIVED
+02_Analysis/production_daily.csv,date,inventory_value_PKR,PKR,Inventory value (pkr),DERIVED
+02_Analysis/production_daily.csv,date,holding_cost_PKR,PKR,Holding cost (pkr),DERIVED
+02_Analysis/production_daily.csv,date,ordering_cost_PKR,PKR,Ordering cost (pkr),DERIVED
+02_Analysis/production_daily.csv,date,finished_stockout,As named,Finished stockout,DERIVED
+02_Analysis/production_daily.csv,date,sales_issue_value_PKR,PKR,Sales issue value (pkr),DERIVED
+02_Analysis/production_daily.csv,date,orders_released,As named,Orders released,DERIVED

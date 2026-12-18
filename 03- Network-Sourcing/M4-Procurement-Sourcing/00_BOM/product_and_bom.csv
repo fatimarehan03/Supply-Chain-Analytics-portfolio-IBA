@@ -1,0 +1,18 @@
+﻿bom_id,bom_version,approval_status,sku_id,product_family,finished_uom,pairs_per_carton,component_id,component_uom,gross_usage_per_pair,material_class,criticality,provenance_tag
+NML-BOM-MJ-001,1.0,APPROVED_BY_STUDENT,NML-MJ-IND-ST-W32L32,Men's denim jeans,pair,20,DM-DENIM,m,1.465201,Direct material,High,DERIVED from assumed BOM
+NML-BOM-MJ-001,1.0,APPROVED_BY_STUDENT,NML-MJ-IND-ST-W32L32,Men's denim jeans,pair,20,DM-POCKET,m,0.242625,Direct material,High,DERIVED from assumed BOM
+NML-BOM-MJ-001,1.0,APPROVED_BY_STUDENT,NML-MJ-IND-ST-W32L32,Men's denim jeans,pair,20,TR-ZIP,pc,1.036001,Direct trim,High,DERIVED from assumed BOM
+NML-BOM-MJ-001,1.0,APPROVED_BY_STUDENT,NML-MJ-IND-ST-W32L32,Men's denim jeans,pair,20,TR-BUTTON,set,1.036001,Direct trim,High,DERIVED from assumed BOM
+NML-BOM-MJ-001,1.0,APPROVED_BY_STUDENT,NML-MJ-IND-ST-W32L32,Men's denim jeans,pair,20,TR-RIVET,set,6.216006,Direct trim,Medium,DERIVED from assumed BOM
+NML-BOM-MJ-001,1.0,APPROVED_BY_STUDENT,NML-MJ-IND-ST-W32L32,Men's denim jeans,pair,20,TR-THREAD,m,160.25641,Direct trim,High,DERIVED from assumed BOM
+NML-BOM-MJ-001,1.0,APPROVED_BY_STUDENT,NML-MJ-IND-ST-W32L32,Men's denim jeans,pair,20,TR-CARE,pc,1.036001,Direct trim,High,DERIVED from assumed BOM
+NML-BOM-MJ-001,1.0,APPROVED_BY_STUDENT,NML-MJ-IND-ST-W32L32,Men's denim jeans,pair,20,TR-BRAND,pc,1.036001,Direct trim,Medium,DERIVED from assumed BOM
+NML-BOM-MJ-001,1.0,APPROVED_BY_STUDENT,NML-MJ-IND-ST-W32L32,Men's denim jeans,pair,20,TR-SIZE,pc,1.036001,Direct trim,High,DERIVED from assumed BOM
+NML-BOM-MJ-001,1.0,APPROVED_BY_STUDENT,NML-MJ-IND-ST-W32L32,Men's denim jeans,pair,20,TR-PATCH,pc,1.036001,Direct trim,Medium,DERIVED from assumed BOM
+NML-BOM-MJ-001,1.0,APPROVED_BY_STUDENT,NML-MJ-IND-ST-W32L32,Men's denim jeans,pair,20,PK-TAG,set,1.010101,Packaging,Medium,DERIVED from assumed BOM
+NML-BOM-MJ-001,1.0,APPROVED_BY_STUDENT,NML-MJ-IND-ST-W32L32,Men's denim jeans,pair,20,PK-BAG,pc,1.010101,Packaging,Medium,DERIVED from assumed BOM
+NML-BOM-MJ-001,1.0,APPROVED_BY_STUDENT,NML-MJ-IND-ST-W32L32,Men's denim jeans,pair,20,PK-CTN,pc,0.05,Packaging,Medium,DERIVED from assumed BOM
+NML-BOM-MJ-001,1.0,APPROVED_BY_STUDENT,NML-MJ-IND-ST-W32L32,Men's denim jeans,pair,20,PK-CASELBL,pc,0.05,Packaging,Medium,DERIVED from assumed BOM
+NML-BOM-MJ-001,1.0,APPROVED_BY_STUDENT,NML-MJ-IND-ST-W32L32,Men's denim jeans,pair,20,PK-TAPE,m,0.06,Packaging,Low,DERIVED from assumed BOM
+NML-BOM-MJ-001,1.0,APPROVED_BY_STUDENT,NML-MJ-IND-ST-W32L32,Men's denim jeans,pair,20,IC-DETERGENT,kg,0.012308,Process consumable,Medium,DERIVED from assumed BOM
+NML-BOM-MJ-001,1.0,APPROVED_BY_STUDENT,NML-MJ-IND-ST-W32L32,Men's denim jeans,pair,20,IC-SOFTENER,kg,0.007179,Process consumable,Medium,DERIVED from assumed BOM

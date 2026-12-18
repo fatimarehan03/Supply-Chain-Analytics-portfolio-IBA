@@ -1,0 +1,2 @@
+# Reproduce BOM, transaction data, analysis and dashboard with Python 3.10+.
+# These scripts use only the Python standard library.

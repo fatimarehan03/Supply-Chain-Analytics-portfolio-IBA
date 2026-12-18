@@ -1,0 +1,3 @@
+plant,production_capacity_pairs,dispatch_capacity_pairs,fabric_allocation_m,gross_denim_m_pair,minimum_pairs_if_available,variable_pkr_pair,a1_bom_direct_pack_pkr_pair,conversion_and_calibration_residual_pkr_pair,provenance
+P1,5400,5400,8100,1.5,1500,2311.76,840.26,1471.5,ASSUMED + DERIVED
+P2,2200,2200,3300,1.5,0,2340.76,840.26,1500.5,ASSUMED + DERIVED

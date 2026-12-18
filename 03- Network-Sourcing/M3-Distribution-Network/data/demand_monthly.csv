@@ -1,0 +1,241 @@
+month,sku,zone,unconstrained_pairs,fulfilled_pairs,seasonality,event_flag,provenance
+2027-01,NML-JEAN-IND-3232,Z01,273,273,0.86,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-01,NML-JEAN-IND-3232,Z02,308,308,0.86,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-01,NML-JEAN-IND-3232,Z03,213,213,0.86,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-01,NML-JEAN-IND-3232,Z04,142,142,0.86,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-01,NML-JEAN-IND-3232,Z05,166,166,0.86,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-01,NML-JEAN-IND-3232,Z06,119,119,0.86,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-01,NML-JEAN-IND-3232,Z07,119,119,0.86,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-01,NML-JEAN-IND-3232,Z08,166,166,0.86,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-01,NML-JEAN-IND-3232,Z09,462,462,0.86,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-01,NML-JEAN-IND-3232,Z10,403,403,0.86,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-02,NML-JEAN-IND-3232,Z01,285,285,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-02,NML-JEAN-IND-3232,Z02,322,322,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-02,NML-JEAN-IND-3232,Z03,223,223,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-02,NML-JEAN-IND-3232,Z04,149,149,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-02,NML-JEAN-IND-3232,Z05,174,174,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-02,NML-JEAN-IND-3232,Z06,124,124,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-02,NML-JEAN-IND-3232,Z07,124,124,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-02,NML-JEAN-IND-3232,Z08,174,174,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-02,NML-JEAN-IND-3232,Z09,484,484,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-02,NML-JEAN-IND-3232,Z10,422,422,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-03,NML-JEAN-IND-3232,Z01,317,317,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-03,NML-JEAN-IND-3232,Z02,358,358,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-03,NML-JEAN-IND-3232,Z03,248,248,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-03,NML-JEAN-IND-3232,Z04,165,165,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-03,NML-JEAN-IND-3232,Z05,193,193,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-03,NML-JEAN-IND-3232,Z06,138,138,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-03,NML-JEAN-IND-3232,Z07,138,138,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-03,NML-JEAN-IND-3232,Z08,193,193,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-03,NML-JEAN-IND-3232,Z09,538,538,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-03,NML-JEAN-IND-3232,Z10,469,469,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-04,NML-JEAN-IND-3232,Z01,330,330,1.04,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-04,NML-JEAN-IND-3232,Z02,373,373,1.04,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-04,NML-JEAN-IND-3232,Z03,258,258,1.04,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-04,NML-JEAN-IND-3232,Z04,172,172,1.04,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-04,NML-JEAN-IND-3232,Z05,201,201,1.04,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-04,NML-JEAN-IND-3232,Z06,143,143,1.04,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-04,NML-JEAN-IND-3232,Z07,143,143,1.04,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-04,NML-JEAN-IND-3232,Z08,201,201,1.04,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-04,NML-JEAN-IND-3232,Z09,559,559,1.04,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-04,NML-JEAN-IND-3232,Z10,487,487,1.04,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-05,NML-JEAN-IND-3232,Z01,326,326,1.03,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-05,NML-JEAN-IND-3232,Z02,369,369,1.03,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-05,NML-JEAN-IND-3232,Z03,255,255,1.03,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-05,NML-JEAN-IND-3232,Z04,170,170,1.03,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-05,NML-JEAN-IND-3232,Z05,199,199,1.03,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-05,NML-JEAN-IND-3232,Z06,142,142,1.03,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-05,NML-JEAN-IND-3232,Z07,142,142,1.03,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-05,NML-JEAN-IND-3232,Z08,199,199,1.03,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-05,NML-JEAN-IND-3232,Z09,554,554,1.03,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-05,NML-JEAN-IND-3232,Z10,483,483,1.03,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-06,NML-JEAN-IND-3232,Z01,285,285,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-06,NML-JEAN-IND-3232,Z02,322,322,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-06,NML-JEAN-IND-3232,Z03,223,223,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-06,NML-JEAN-IND-3232,Z04,149,149,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-06,NML-JEAN-IND-3232,Z05,174,174,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-06,NML-JEAN-IND-3232,Z06,124,124,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-06,NML-JEAN-IND-3232,Z07,124,124,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-06,NML-JEAN-IND-3232,Z08,174,174,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-06,NML-JEAN-IND-3232,Z09,484,484,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-06,NML-JEAN-IND-3232,Z10,422,422,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-07,NML-JEAN-IND-3232,Z01,292,292,0.92,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-07,NML-JEAN-IND-3232,Z02,330,330,0.92,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-07,NML-JEAN-IND-3232,Z03,228,228,0.92,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-07,NML-JEAN-IND-3232,Z04,152,152,0.92,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-07,NML-JEAN-IND-3232,Z05,177,177,0.92,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-07,NML-JEAN-IND-3232,Z06,127,127,0.92,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-07,NML-JEAN-IND-3232,Z07,127,127,0.92,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-07,NML-JEAN-IND-3232,Z08,177,177,0.92,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-07,NML-JEAN-IND-3232,Z09,495,495,0.92,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-07,NML-JEAN-IND-3232,Z10,431,431,0.92,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-08,NML-JEAN-IND-3232,Z01,317,317,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-08,NML-JEAN-IND-3232,Z02,358,358,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-08,NML-JEAN-IND-3232,Z03,248,248,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-08,NML-JEAN-IND-3232,Z04,165,165,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-08,NML-JEAN-IND-3232,Z05,193,193,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-08,NML-JEAN-IND-3232,Z06,138,138,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-08,NML-JEAN-IND-3232,Z07,138,138,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-08,NML-JEAN-IND-3232,Z08,193,193,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-08,NML-JEAN-IND-3232,Z09,537,537,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-08,NML-JEAN-IND-3232,Z10,469,469,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-09,NML-JEAN-IND-3232,Z01,342,342,1.08,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-09,NML-JEAN-IND-3232,Z02,387,387,1.08,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-09,NML-JEAN-IND-3232,Z03,268,268,1.08,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-09,NML-JEAN-IND-3232,Z04,179,179,1.08,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-09,NML-JEAN-IND-3232,Z05,208,208,1.08,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-09,NML-JEAN-IND-3232,Z06,149,149,1.08,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-09,NML-JEAN-IND-3232,Z07,149,149,1.08,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-09,NML-JEAN-IND-3232,Z08,208,208,1.08,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-09,NML-JEAN-IND-3232,Z09,581,581,1.08,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-09,NML-JEAN-IND-3232,Z10,506,506,1.08,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-10,NML-JEAN-IND-3232,Z01,361,361,1.14,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-10,NML-JEAN-IND-3232,Z02,408,408,1.14,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-10,NML-JEAN-IND-3232,Z03,283,283,1.14,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-10,NML-JEAN-IND-3232,Z04,189,189,1.14,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-10,NML-JEAN-IND-3232,Z05,220,220,1.14,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-10,NML-JEAN-IND-3232,Z06,157,157,1.14,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-10,NML-JEAN-IND-3232,Z07,157,157,1.14,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-10,NML-JEAN-IND-3232,Z08,220,220,1.14,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-10,NML-JEAN-IND-3232,Z09,613,613,1.14,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-10,NML-JEAN-IND-3232,Z10,534,534,1.14,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-11,NML-JEAN-IND-3232,Z01,371,371,1.17,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-11,NML-JEAN-IND-3232,Z02,419,419,1.17,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-11,NML-JEAN-IND-3232,Z03,290,290,1.17,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-11,NML-JEAN-IND-3232,Z04,194,194,1.17,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-11,NML-JEAN-IND-3232,Z05,226,226,1.17,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-11,NML-JEAN-IND-3232,Z06,161,161,1.17,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-11,NML-JEAN-IND-3232,Z07,161,161,1.17,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-11,NML-JEAN-IND-3232,Z08,226,226,1.17,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-11,NML-JEAN-IND-3232,Z09,629,629,1.17,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-11,NML-JEAN-IND-3232,Z10,548,548,1.17,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-12,NML-JEAN-IND-3232,Z01,304,304,0.96,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-12,NML-JEAN-IND-3232,Z02,344,344,0.96,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-12,NML-JEAN-IND-3232,Z03,238,238,0.96,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-12,NML-JEAN-IND-3232,Z04,159,159,0.96,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-12,NML-JEAN-IND-3232,Z05,185,185,0.96,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-12,NML-JEAN-IND-3232,Z06,133,133,0.96,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-12,NML-JEAN-IND-3232,Z07,132,132,0.96,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-12,NML-JEAN-IND-3232,Z08,185,185,0.96,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-12,NML-JEAN-IND-3232,Z09,516,516,0.96,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2027-12,NML-JEAN-IND-3232,Z10,450,450,0.96,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-01,NML-JEAN-IND-3232,Z01,273,273,0.86,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-01,NML-JEAN-IND-3232,Z02,308,308,0.86,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-01,NML-JEAN-IND-3232,Z03,213,213,0.86,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-01,NML-JEAN-IND-3232,Z04,142,142,0.86,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-01,NML-JEAN-IND-3232,Z05,166,166,0.86,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-01,NML-JEAN-IND-3232,Z06,119,119,0.86,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-01,NML-JEAN-IND-3232,Z07,119,119,0.86,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-01,NML-JEAN-IND-3232,Z08,166,166,0.86,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-01,NML-JEAN-IND-3232,Z09,462,462,0.86,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-01,NML-JEAN-IND-3232,Z10,403,403,0.86,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-02,NML-JEAN-IND-3232,Z01,285,285,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-02,NML-JEAN-IND-3232,Z02,322,322,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-02,NML-JEAN-IND-3232,Z03,223,223,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-02,NML-JEAN-IND-3232,Z04,149,149,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-02,NML-JEAN-IND-3232,Z05,174,174,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-02,NML-JEAN-IND-3232,Z06,124,124,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-02,NML-JEAN-IND-3232,Z07,124,124,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-02,NML-JEAN-IND-3232,Z08,174,174,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-02,NML-JEAN-IND-3232,Z09,484,484,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-02,NML-JEAN-IND-3232,Z10,422,422,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-03,NML-JEAN-IND-3232,Z01,317,317,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-03,NML-JEAN-IND-3232,Z02,358,358,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-03,NML-JEAN-IND-3232,Z03,248,248,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-03,NML-JEAN-IND-3232,Z04,165,165,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-03,NML-JEAN-IND-3232,Z05,193,193,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-03,NML-JEAN-IND-3232,Z06,138,138,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-03,NML-JEAN-IND-3232,Z07,138,138,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-03,NML-JEAN-IND-3232,Z08,193,193,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-03,NML-JEAN-IND-3232,Z09,538,538,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-03,NML-JEAN-IND-3232,Z10,469,469,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-04,NML-JEAN-IND-3232,Z01,330,330,1.04,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-04,NML-JEAN-IND-3232,Z02,373,373,1.04,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-04,NML-JEAN-IND-3232,Z03,258,258,1.04,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-04,NML-JEAN-IND-3232,Z04,172,172,1.04,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-04,NML-JEAN-IND-3232,Z05,201,201,1.04,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-04,NML-JEAN-IND-3232,Z06,143,143,1.04,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-04,NML-JEAN-IND-3232,Z07,143,143,1.04,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-04,NML-JEAN-IND-3232,Z08,201,201,1.04,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-04,NML-JEAN-IND-3232,Z09,559,559,1.04,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-04,NML-JEAN-IND-3232,Z10,487,487,1.04,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-05,NML-JEAN-IND-3232,Z01,326,326,1.03,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-05,NML-JEAN-IND-3232,Z02,369,369,1.03,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-05,NML-JEAN-IND-3232,Z03,255,255,1.03,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-05,NML-JEAN-IND-3232,Z04,170,170,1.03,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-05,NML-JEAN-IND-3232,Z05,199,199,1.03,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-05,NML-JEAN-IND-3232,Z06,142,142,1.03,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-05,NML-JEAN-IND-3232,Z07,142,142,1.03,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-05,NML-JEAN-IND-3232,Z08,199,199,1.03,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-05,NML-JEAN-IND-3232,Z09,554,554,1.03,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-05,NML-JEAN-IND-3232,Z10,483,483,1.03,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-06,NML-JEAN-IND-3232,Z01,285,285,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-06,NML-JEAN-IND-3232,Z02,322,322,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-06,NML-JEAN-IND-3232,Z03,223,223,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-06,NML-JEAN-IND-3232,Z04,149,149,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-06,NML-JEAN-IND-3232,Z05,174,174,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-06,NML-JEAN-IND-3232,Z06,124,124,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-06,NML-JEAN-IND-3232,Z07,124,124,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-06,NML-JEAN-IND-3232,Z08,174,174,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-06,NML-JEAN-IND-3232,Z09,484,484,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-06,NML-JEAN-IND-3232,Z10,422,422,0.9,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-07,NML-JEAN-IND-3232,Z01,292,292,0.92,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-07,NML-JEAN-IND-3232,Z02,330,330,0.92,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-07,NML-JEAN-IND-3232,Z03,228,228,0.92,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-07,NML-JEAN-IND-3232,Z04,152,152,0.92,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-07,NML-JEAN-IND-3232,Z05,177,177,0.92,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-07,NML-JEAN-IND-3232,Z06,127,127,0.92,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-07,NML-JEAN-IND-3232,Z07,127,127,0.92,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-07,NML-JEAN-IND-3232,Z08,177,177,0.92,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-07,NML-JEAN-IND-3232,Z09,495,495,0.92,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-07,NML-JEAN-IND-3232,Z10,431,431,0.92,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-08,NML-JEAN-IND-3232,Z01,317,317,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-08,NML-JEAN-IND-3232,Z02,358,358,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-08,NML-JEAN-IND-3232,Z03,248,248,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-08,NML-JEAN-IND-3232,Z04,165,165,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-08,NML-JEAN-IND-3232,Z05,193,193,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-08,NML-JEAN-IND-3232,Z06,138,138,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-08,NML-JEAN-IND-3232,Z07,138,138,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-08,NML-JEAN-IND-3232,Z08,193,193,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-08,NML-JEAN-IND-3232,Z09,537,537,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-08,NML-JEAN-IND-3232,Z10,469,469,1,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-09,NML-JEAN-IND-3232,Z01,342,342,1.08,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-09,NML-JEAN-IND-3232,Z02,387,387,1.08,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-09,NML-JEAN-IND-3232,Z03,268,268,1.08,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-09,NML-JEAN-IND-3232,Z04,179,179,1.08,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-09,NML-JEAN-IND-3232,Z05,208,208,1.08,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-09,NML-JEAN-IND-3232,Z06,149,149,1.08,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-09,NML-JEAN-IND-3232,Z07,149,149,1.08,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-09,NML-JEAN-IND-3232,Z08,208,208,1.08,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-09,NML-JEAN-IND-3232,Z09,581,581,1.08,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-09,NML-JEAN-IND-3232,Z10,506,506,1.08,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-10,NML-JEAN-IND-3232,Z01,361,361,1.14,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-10,NML-JEAN-IND-3232,Z02,408,408,1.14,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-10,NML-JEAN-IND-3232,Z03,283,283,1.14,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-10,NML-JEAN-IND-3232,Z04,189,189,1.14,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-10,NML-JEAN-IND-3232,Z05,220,220,1.14,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-10,NML-JEAN-IND-3232,Z06,157,157,1.14,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-10,NML-JEAN-IND-3232,Z07,157,157,1.14,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-10,NML-JEAN-IND-3232,Z08,220,220,1.14,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-10,NML-JEAN-IND-3232,Z09,613,613,1.14,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-10,NML-JEAN-IND-3232,Z10,534,534,1.14,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-11,NML-JEAN-IND-3232,Z01,371,371,1.17,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-11,NML-JEAN-IND-3232,Z02,419,419,1.17,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-11,NML-JEAN-IND-3232,Z03,290,290,1.17,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-11,NML-JEAN-IND-3232,Z04,194,194,1.17,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-11,NML-JEAN-IND-3232,Z05,226,226,1.17,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-11,NML-JEAN-IND-3232,Z06,161,161,1.17,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-11,NML-JEAN-IND-3232,Z07,161,161,1.17,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-11,NML-JEAN-IND-3232,Z08,226,226,1.17,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-11,NML-JEAN-IND-3232,Z09,629,629,1.17,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-11,NML-JEAN-IND-3232,Z10,548,548,1.17,Peak booking,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-12,NML-JEAN-IND-3232,Z01,304,304,0.96,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-12,NML-JEAN-IND-3232,Z02,344,344,0.96,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-12,NML-JEAN-IND-3232,Z03,238,238,0.96,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-12,NML-JEAN-IND-3232,Z04,159,159,0.96,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-12,NML-JEAN-IND-3232,Z05,185,185,0.96,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-12,NML-JEAN-IND-3232,Z06,133,133,0.96,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-12,NML-JEAN-IND-3232,Z07,132,132,0.96,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-12,NML-JEAN-IND-3232,Z08,185,185,0.96,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-12,NML-JEAN-IND-3232,Z09,516,516,0.96,Routine,SYNTHETIC; annual M1 scale and assumed zone mix
+2028-12,NML-JEAN-IND-3232,Z10,450,450,0.96,Routine,SYNTHETIC; annual M1 scale and assumed zone mix

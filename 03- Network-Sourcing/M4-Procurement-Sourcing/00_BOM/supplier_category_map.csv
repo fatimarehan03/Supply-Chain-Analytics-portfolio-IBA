@@ -1,0 +1,9 @@
+﻿supplier_category_id,description,sourcing_type,qualification_rule,provenance_tag
+S-DENIM,Illustrative internal denim supply channel,Internal transfer,"Shade, width and shrinkage approved per lot",ASSUMED
+S-POCKET,Illustrative pocketing source,External,"Composition, width and strength approval",ASSUMED
+S-METAL,Illustrative hardware source,External,Finish and attachment compatibility,ASSUMED
+S-THREAD,Illustrative thread source,External,Thread performance and shade,ASSUMED
+S-LABEL,Illustrative label and artwork source,External,Buyer approval and readability,ASSUMED
+S-PACK,Illustrative pack materials source,External,Pack strength and buyer specification,ASSUMED
+S-CHEM,Illustrative process consumables source,External,Approved chemical product and process fit,ASSUMED
+S-MRO,Illustrative OEM or authorized spares source,External,Equipment compatibility and service response,ASSUMED
