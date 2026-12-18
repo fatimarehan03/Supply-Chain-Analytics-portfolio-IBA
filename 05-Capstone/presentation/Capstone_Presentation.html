@@ -48,7 +48,7 @@ body.deck { background: #0a1220; overflow: hidden; }
 .chip { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; font: 700 13px/1 var(--font-body); padding: 6px 10px; border-radius: 999px; background: var(--surface-2); color: var(--ink); }
 .chip::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--dotc, var(--good)); }
 .chip.good { --dotc: var(--good); } .chip.warn { --dotc: #d69e2e; } .chip.crit { --dotc: var(--crit); }
-.question { margin-top: 30px; display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; background: #0b1f3a; color: #fff; border-radius: 16px; padding: 24px 30px; }
+.question { margin-top: 24px; display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; background: #0b1f3a; color: #fff; border-radius: 16px; padding: 20px 30px; }
 .question .q { font: 700 27px/1.3 var(--font-head); letter-spacing: -.015em; }
 .question .tag { font: 700 12px/1.3 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: #ffb48a; writing-mode: horizontal-tb; }
 .question small { display: block; margin-top: 6px; font: 400 16px/1.5 var(--font-body); color: #b9c8de; }
@@ -172,8 +172,12 @@ table.rec td .why { display: block; font-size: 14.5px; color: var(--ink-2); marg
 .controls .count { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; color: #fff; }
 .controls kbd { font: 600 11px/1 var(--font-body); border: 1px solid rgba(255,255,255,.3); border-radius: 4px; padding: 2px 4px; color: #a9bbd6; }
 .notes-panel { position: fixed; left: 0; right: 0; bottom: var(--bar); height: var(--notes-h); overflow: auto; background: #0d1a2e; color: #dfe7f2; border-top: 1px solid rgba(255,255,255,.1); padding: 14px 24px; font-size: 16px; line-height: 1.55; display: none; }
-body.show-notes { --notes-h: 170px; }
+body.show-notes { --notes-h: 200px; }
 body.show-notes .notes-panel { display: block; }
+.notes-panel p, .notes-panel ul { margin: 0 0 8px; max-width: 1100px; }
+.notes-panel ul { padding-left: 20px; }
+.notes-panel li { margin-bottom: 4px; }
+.notes-panel em { font-style: normal; color: #ffb48a; }
 .notes-panel h4 { margin: 0 0 4px; font: 700 12px/1.3 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: #ffb48a; }
 .slide .notes { display: none; }
 @media (max-width: 640px) { .controls .hide-sm { display: none; } }
@@ -213,7 +217,7 @@ body.show-notes .notes-panel { display: block; }
   </a>
  </div>
  <footer class="sf"><span><b>Supply Chain Control Tower</b> · Nishat Mills denim jeans</span><span class="pg"></span></footer>
- <aside class="notes">Open with the conclusion, not company history. One SKU, one problem: materials reach the garment unit after production needs them. Everything that follows explains how we know, and what to do this week. (About 20 seconds.)</aside>
+ <aside class="notes"><p>“Good morning. I'm Fatima Rehan. My capstone is a control tower for one Nishat Mills export product, a pair of men's indigo denim jeans. The conclusion first: the forecast holds, the prices hold, but supply arrives late. Everything after this explains how I know that, and what management should do this week.”</p><p><em>[About 20 seconds.]</em></p></aside>
 </section>
 
 <!-- 2 · Problem -->
@@ -233,7 +237,7 @@ body.show-notes .notes-panel { display: block; }
   <small>Why it matters: each lost day of output is about 90 pairs, roughly PKR 0.2m of finished-goods value at the Milestone 2 standard cost of PKR 2,312 a pair.</small></div>
  </div>
  <footer class="sf"><span><b>Business problem</b> · from M1, M4 and the capstone integration</span><span class="pg"></span></footer>
- <aside class="notes">Read the row left to right. Demand is forecastable and prices are close to contract, so neither is the problem. Supplier OTIF is half the illustrative target, and only 48.5% of lines are ready when production needs them. That is the decision the capstone supports.</aside>
+ <aside class="notes"><p>“Read this row from left to right. Demand: the forecast was 82.6% accurate on a 12-week holdout, so demand is predictable. Price: PKR 1,501 million invoiced against 1,517 million committed, so prices stay close to contract. Supplier: on-time-in-full against the supplier's own promise is 51.2%, far below an illustrative 95% target. Production: only 48.5% of purchase-order lines are ready by the date production needs them. That is the break. So my decision question is: which purchase orders will miss production, and what should management do this week? It matters because each lost day of output is about 90 pairs, roughly PKR 0.2 million of finished goods at Milestone 2's standard cost of PKR 2,312 a pair.”</p><p><em>[About 1 minute 40 seconds. Slides 1 and 2 together: 2 minutes.]</em></p></aside>
 </section>
 
 <!-- 3 · Supply chain map -->
@@ -297,7 +301,7 @@ body.show-notes .notes-panel { display: block; }
   </g>
  </svg>
  <footer class="sf"><span><b>Company context</b> is public and cited in each milestone's evidence file; operational records are synthetic</span><span class="pg"></span></footer>
- <aside class="notes">Spend under 30 seconds here. Point at the three red dashed arrows: that is where the plan breaks. M1 sizes demand at the buyer end, M2 sets the reorder points for the inputs, M3 places the DC, M4 reconstructs the purchase orders, and the capstone predicts which of those orders will be late.</aside>
+ <aside class="notes"><p>“Nishat Mills is a vertically integrated textile group listed on the Pakistan Stock Exchange. The jeans are cut, sewn, washed and packed from its own denim plus bought-in trims, packaging, chemicals and spares. The red dashed arrows are where the plan breaks: inputs arriving after the need date.”</p><p><em>[Under 30 seconds.]</em></p></aside>
 </section>
 
 <!-- 4 · Framework -->
@@ -317,7 +321,7 @@ body.show-notes .notes-panel { display: block; }
  </div>
  <p class="note-line">Descriptive (what is happening), predictive (what will happen) and prescriptive (what to do) layers each have their own tab in the dashboard.</p>
  <footer class="sf"><span><b>Framework</b> · Capstone guidelines, section 1</span><span class="pg"></span></footer>
- <aside class="notes">Walk the chain in one breath, stopping on the two dark boxes: the decision question and the action. Say that the prescriptions are documented business rules, not optimisation; optimisation was used in Milestone 3.</aside>
+ <aside class="notes"><p>“This is the course framework filled in for this product. The two dark boxes matter most. The decision question: which orders will miss the need date. The action: three owners, this week. In between: the forecast, the bill of materials, reorder points, then a rule plus a logistic regression. The insight is that only the buffer between the promised date and the need date predicts a miss. These prescriptions are documented business rules, not optimisation. I used optimisation in Milestones 3 and 4.”</p><p><em>[About 45 seconds.]</em></p></aside>
 </section>
 
 <!-- 5 · Integration -->
@@ -343,9 +347,9 @@ body.show-notes .notes-panel { display: block; }
    <tr><td><span class="mod m4"></span>M4 PO line fact</td><td>PO line</td><td class="n">10,000</td><td>Procurement KPIs, supplier ranking, the PO risk model</td></tr>
   </tbody>
  </table>
- <p class="note-line">Joins use the material ID shared by the BOM, M2 and M4. All randomness uses seed 42. M4 volumes use an 18× throughput teaching scale, so modules are compared on rates, not raw quantities.</p>
+ <p class="note-line">Joins use the material ID shared by the BOM, M2 and M4. Milestone 1's demand history uses seed 353; everything after it uses seed 42. M4 volumes use an 18× throughput teaching scale, so modules are compared on rates, not raw quantities.</p>
  <footer class="sf"><span><b>Integrated data</b> · Capstone_Report.md, section 3</span><span class="pg"></span></footer>
- <aside class="notes">The strip is the whole story in six numbers. Mention the 18× scale before anyone asks: it is disclosed and only rates cross module boundaries.</aside>
+ <aside class="notes"><p>“The strip at the top is the whole story in six numbers. 636 pairs a week. 1.465 metres of denim a pair, about 932 metres a week. 19 of 26 stock positions at or below reorder point. 48.5% of lines ready by the need date. 26 lines to expedite now. Three owners this week. The table shows where each number comes from. One thing before anyone asks: Milestone 4 runs at an 18 times throughput scale. It is disclosed, and only rates cross between modules, never raw quantities.”</p><p><em>[About 45 seconds. Slides 3 to 5 together: 2 minutes.]</em></p></aside>
 </section>
 
 <!-- 6 · Live demo -->
@@ -365,7 +369,7 @@ body.show-notes .notes-panel { display: block; }
   <a class="shot" href="../dashboard/Control_Tower.html#scn"><img src="../../assets/thumbs/ct-scn.jpg" alt="Decision challenge tab" width="1280" height="800" loading="lazy"><div class="cap"><div><b>Decision challenge</b><br><span>sliders, after the ML slides</span></div><span class="t">later</span></div></a>
  </div>
  <footer class="sf"><span><b>Live demo</b> · Demo_Script.md, 4:00–9:00</span><span class="pg"></span></footer>
- <aside class="notes">Switch to the browser. CEO overview: read the three actions. Procurement: filter Origin = Import; price is fine, time is not. Inventory: filter Status = Reorder now; 19 lots. Risk &amp; ESG: R1 late supply is the only Critical risk. Then open Predictive risk and come back to the deck for the model slides.</aside>
+ <aside class="notes"><p><em>[Switch to the browser with the Control Tower open on the CEO overview. 5 minutes in total.]</em></p><ul><li><em>0:00 CEO overview.</em> “Eight numbers, read left to right: demand, stock, supply, risk. At the bottom are three actions. One: expedite 26 open lines already past their need date; 11 of them can stop the line. Owner, Procurement. Two: release 19 replenishment lots worth PKR 1.37 million and switch to a daily inventory trigger. Owner, Inventory Planning. Three: fix supply readiness with the risk model and a local backup source. Owner, the COO.”</li><li><em>1:00 Procurement, filter Origin = Import.</em> “For imported materials the price is close to contract. The problem is time, not money.”</li><li><em>2:00 Inventory and demand, filter Status = Reorder now.</em> “These items are at or below their reorder point. Position is stock on hand plus stock on order; when it falls to the reorder point, a lot is released.”</li><li><em>3:00 Risk and ESG.</em> “Ten risks. Only one is Critical: R1, late supplier deliveries, scored 5 for likelihood and 5 for impact. Carbon is about 62 grams a pair for outbound road transport; water and energy are left blank because there is no metered data.”</li><li><em>4:00 Predictive risk.</em> “This is the early-warning register. Each open line has a risk band, the reason, and the action. I'll explain the model on the next two slides.” <em>[Return to the deck.]</em></li></ul></aside>
 </section>
 
 <!-- 7 · ML results -->
@@ -396,7 +400,7 @@ body.show-notes .notes-panel { display: block; }
   </div>
  </div>
  <footer class="sf"><span><b>PO risk model</b> · outputs/model_card.json, model_comparison.csv</span><span class="pg"></span></footer>
- <aside class="notes">Target first: not ready by need date, because that is what stops the line. OTIF to promise was tested first and scored ROC-AUC about 0.52, no better than chance. The rule alone catches 61% of misses; the model only scores the lines the rule calls safe and lifts recall to 82% at 77% precision. Accuracy is not shown on purpose: with a base rate near 50% it hides the cost of a miss.</aside>
+ <aside class="notes"><p>“The target is a line not ready by the production need date, because that is what stops the line. I first tried predicting on-time-in-full against the supplier's promise. It scored an AUC of about 0.52, no better than a coin, so I dropped it. Stage one is a rule: if the supplier promised a date after the need date, flag it. 87.5% of those lines missed in training. Stage two is a logistic regression that only scores the lines the rule calls safe. On 2,327 lines from months the model never saw, the rule catches 736 late lines and the model adds 254. That is 990 of 1,208, a recall of 82%, at 77% precision. Nothing recorded after the order was placed is used, and the threshold was frozen before testing. I don't show accuracy, because with half the lines late it hides the cost of a miss.”</p><p><em>[About 1 minute 30 seconds.]</em></p></aside>
 </section>
 
 <!-- 8 · ML limits -->
@@ -421,7 +425,7 @@ body.show-notes .notes-panel { display: block; }
   <div><b>Back-test, 30 Sep 2026</b>Lines banded High went on to miss 84.2% of the time, against 21.7% for Low.</div>
  </div>
  <footer class="sf"><span><b>Model limits</b> · outputs/lift_by_decile.csv, ml_signal_ablation.csv, early_warning_register_2026-09-30.csv</span><span class="pg"></span></footer>
- <aside class="notes">Left: on the lines the rule calls safe, the top decile misses 69% of the time and the bottom 14%, so the ranking is useful. Right: take out the date cushion and AUC falls to 0.52. That is a property of the synthetic data, and the slide says so. To validate: ERP PO history with need dates, receipt and QA timestamps.</aside>
+ <aside class="notes"><p>“Left chart: on the lines the rule calls safe, the riskiest tenth missed 69% of the time and the safest tenth 14%, so the ranking is useful. Right chart: take out the date cushion and the AUC falls to 0.52. Supplier and material history add nothing here, because the generator draws rejections and delays at random. Real ERP history may differ, and that is the first thing I would test. Two more facts: 218 late lines, 18%, were still missed, and the threshold favours recall because a miss stops the line while a false alarm costs a phone call. In a back-test at 30 September, lines banded High went on to miss 84.2% of the time, against 21.7% for Low.”</p><p><em>[About 1 minute 30 seconds. Slides 7 and 8 together: 3 minutes.]</em></p></aside>
 </section>
 
 <!-- 9 · Decision challenge -->
@@ -442,7 +446,7 @@ body.show-notes .notes-panel { display: block; }
   </tbody>
  </table>
  <footer class="sf"><span><b>Scenarios</b> · outputs/decision_challenge_scenarios.csv · ROP changes use the normal approximation; MRO spares are approximate</span><span class="pg"></span></footer>
- <aside class="notes">If the panel sets its own challenge, switch to the Decision challenge tab and move the sliders live. These rows are the pre-computed answers in case the browser fails.</aside>
+ <aside class="notes"><p><em>[If the panel sets its own challenge, switch to the Decision challenge tab and move the sliders live. These rows are the fallback if the browser fails.]</em></p><p>“The base is 18 of 25 raw materials at or below their Milestone 2 reorder point. Demand up 20%: 19, one more, and the item that tips is denim, so release its lot now. Supplier lead time up 7 days: 20, two more, denim and thread. Lead time hurts more than demand, because safety stock grows with the lead time. Both together: 21, PKR 2.83 million more reorder-point stock. A 10% inventory cut is a bad idea: the target is PKR 0.11 million, but only about PKR 15,000 sits above reorder point, so trim the slow movers instead. And denim has 6 days of cover against a 13.5-day lead time, with 11 critical open lines, so expedite the transfer and pull the backup source forward.”</p><p><em>[About 1 minute 30 seconds.]</em></p></aside>
 </section>
 
 <!-- 10 · Recommendations -->
@@ -462,7 +466,7 @@ body.show-notes .notes-panel { display: block; }
   </tbody>
  </table>
  <footer class="sf"><span><b>Recommendations</b> · Capstone_Report.md, section 6</span><span class="pg"></span></footer>
- <aside class="notes">Lead with action 1 and 3: they address the break point directly. Action 2 is the cheapest win because it is a policy switch, already tested in Milestone 2. Say the caveat line out loud; the brief warns against unsupported savings claims.</aside>
+ <aside class="notes"><p>“Actions one and three hit the break point directly: expedite the 26 late lines, and gate every new order on its risk band. Action two is the cheapest win, because it is a policy switch already tested in Milestone 2: fill rate went from 66.9% to 98.7%, at PKR 3.56 million lower cost for PKR 1.91 million more stock. Four is a local backup source, judged on readiness, not price. Five clears the PKR 31.5 million of invoices held more than 61 days, because a supplier who is paid late has little reason to deliver early. One caveat, out loud: these figures come from synthetic data and need re-estimating with ERP history.”</p><p><em>[About 1 minute 15 seconds. Slides 9 and 10 together: 3 minutes.]</em></p></aside>
 </section>
 
 <!-- 11 · Integrity -->
@@ -471,7 +475,7 @@ body.show-notes .notes-panel { display: block; }
  <h2>What to trust, what to check, and how AI was used</h2>
  <div class="three">
   <div class="tile m2"><h3>Data integrity</h3><ul>
-   <li>Every transaction is synthetic (seed 42) and tagged REAL, DERIVED, ASSUMED or SYNTHETIC.</li>
+   <li>Every transaction is synthetic (seed 353 in Milestone 1, 42 elsewhere); Milestones 2 to 4 tag their data REAL, DERIVED, ASSUMED or SYNTHETIC.</li>
    <li>Public company facts are cited in each milestone's evidence file.</li>
    <li>One SKU and one BOM v1.0 across M2, M3 and M4.</li>
    <li>Every dashboard number is produced by code from repository files.</li></ul></div>
@@ -482,13 +486,13 @@ body.show-notes .notes-panel { display: block; }
    <li>To validate: ERP PO history, receipt and QA timestamps, real stock positions.</li></ul></div>
   <div class="tile mcap"><h3>AI use, disclosed</h3><ul>
    <li>Claude (Anthropic) drafted code, joins and layouts.</li>
-   <li>Checked by hand: leakage, targets, the 18× scale, the M3 BOM mismatch.</li>
+   <li>Caught in review: leakage, targets, the 18× scale, the M3 BOM mismatch.</li>
    <li>Rejected: planting supplier signal in the synthetic data.</li>
    <li>Logged per milestone and in AI_Use_Log.md.</li></ul></div>
  </div>
- <div class="repro"><b>Rebuild it</b><span><code>python 05-Capstone/src/capstone.py</code> → <code>build_control_tower.py</code> → <code>tools/build_site.py</code>. The last step redraws this deck's charts and stops if any figure on these slides no longer matches the data.</span></div>
+ <div class="repro"><b>Rebuild it</b><span><code>python 05-Capstone/src/capstone.py</code> → <code>build_control_tower.py</code> → <code>tools/build_site.py</code>. The last step redraws this deck's charts and stops if a key figure on these slides no longer matches the data.</span></div>
  <footer class="sf"><span><b>Integrity</b> · README, Capstone_Report.md section 8, AI_Use_Log.md</span><span class="pg"></span></footer>
- <aside class="notes">Keep this short. The point is that every limitation is written down before the panel finds it.</aside>
+ <aside class="notes"><p>“Every limit is written down before you find it: synthetic data, one product, rule-based prescriptions, and a model that only sees the date cushion. AI drafted the code, and the logs say exactly where. The decision not to plant a supplier signal was mine.”</p><p><em>[About 15 seconds. If the panel asks how it was built, open How_It_Was_Built.html.]</em></p></aside>
 </section>
 
 <!-- 12 · Q&A -->
@@ -500,13 +504,14 @@ body.show-notes .notes-panel { display: block; }
    <ul class="links">
     <li><a href="../dashboard/Control_Tower.html">Control Tower<span>05-Capstone/dashboard/Control_Tower.html</span></a></li>
     <li><a href="../../index.html">Portfolio site<span>fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA</span></a></li>
+    <li><a href="How_It_Was_Built.html">How it was built<span>05-Capstone/presentation/How_It_Was_Built.html</span></a></li>
     <li><a href="https://github.com/fatimarehan03/Supply-Chain-Analytics-portfolio-IBA">Repository and code<span>github.com/fatimarehan03/Supply-Chain-Analytics-portfolio-IBA</span></a></li>
    </ul>
   </div>
   <div class="qrbox"><svg class="qr" viewBox="-2 -2 41 41" role="img" aria-label="QR code that opens the portfolio site" shape-rendering="crispEdges"><rect x="-2" y="-2" width="41" height="41" fill="#fff"/><path fill="#0b1f3a" d="M0 0h7v1h-7zM10 0h5v1h-5zM16 0h1v1h-1zM18 0h1v1h-1zM20 0h2v1h-2zM26 0h1v1h-1zM28 0h1v1h-1zM30 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h2v1h-2zM14 1h3v1h-3zM19 1h1v1h-1zM21 1h2v1h-2zM24 1h1v1h-1zM26 1h2v1h-2zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM11 2h2v1h-2zM19 2h3v1h-3zM23 2h2v1h-2zM26 2h1v1h-1zM30 2h1v1h-1zM32 2h3v1h-3zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM14 3h2v1h-2zM17 3h1v1h-1zM19 3h2v1h-2zM22 3h1v1h-1zM25 3h3v1h-3zM30 3h1v1h-1zM32 3h3v1h-3zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h2v1h-2zM13 4h1v1h-1zM15 4h2v1h-2zM19 4h3v1h-3zM23 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM32 4h3v1h-3zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM15 5h2v1h-2zM18 5h1v1h-1zM20 5h2v1h-2zM26 5h2v1h-2zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h7v1h-7zM8 7h1v1h-1zM12 7h3v1h-3zM16 7h1v1h-1zM19 7h1v1h-1zM21 7h2v1h-2zM24 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM11 8h1v1h-1zM14 8h2v1h-2zM18 8h1v1h-1zM20 8h1v1h-1zM23 8h6v1h-6zM30 8h5v1h-5zM0 9h1v1h-1zM2 9h4v1h-4zM7 9h1v1h-1zM10 9h2v1h-2zM13 9h1v1h-1zM15 9h2v1h-2zM25 9h1v1h-1zM28 9h1v1h-1zM31 9h1v1h-1zM34 9h2v1h-2zM0 10h7v1h-7zM8 10h4v1h-4zM14 10h1v1h-1zM18 10h1v1h-1zM20 10h2v1h-2zM27 10h4v1h-4zM35 10h2v1h-2zM3 11h2v1h-2zM14 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM21 11h1v1h-1zM24 11h1v1h-1zM28 11h1v1h-1zM31 11h1v1h-1zM36 11h1v1h-1zM3 12h4v1h-4zM8 12h1v1h-1zM10 12h3v1h-3zM17 12h1v1h-1zM20 12h1v1h-1zM22 12h5v1h-5zM28 12h3v1h-3zM32 12h2v1h-2zM35 12h2v1h-2zM7 13h1v1h-1zM10 13h3v1h-3zM14 13h1v1h-1zM16 13h2v1h-2zM20 13h1v1h-1zM22 13h2v1h-2zM28 13h1v1h-1zM31 13h1v1h-1zM0 14h1v1h-1zM2 14h3v1h-3zM6 14h1v1h-1zM8 14h2v1h-2zM11 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM25 14h4v1h-4zM31 14h3v1h-3zM36 14h1v1h-1zM1 15h2v1h-2zM5 15h1v1h-1zM7 15h2v1h-2zM10 15h1v1h-1zM13 15h3v1h-3zM17 15h7v1h-7zM27 15h1v1h-1zM29 15h4v1h-4zM6 16h2v1h-2zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM24 16h4v1h-4zM29 16h4v1h-4zM34 16h2v1h-2zM0 17h2v1h-2zM3 17h2v1h-2zM8 17h1v1h-1zM10 17h1v1h-1zM12 17h2v1h-2zM15 17h1v1h-1zM18 17h1v1h-1zM20 17h2v1h-2zM28 17h1v1h-1zM31 17h1v1h-1zM33 17h1v1h-1zM35 17h1v1h-1zM4 18h1v1h-1zM6 18h2v1h-2zM11 18h2v1h-2zM15 18h2v1h-2zM18 18h2v1h-2zM21 18h2v1h-2zM27 18h1v1h-1zM30 18h2v1h-2zM35 18h2v1h-2zM2 19h3v1h-3zM10 19h2v1h-2zM14 19h2v1h-2zM18 19h5v1h-5zM26 19h2v1h-2zM29 19h2v1h-2zM32 19h1v1h-1zM36 19h1v1h-1zM1 20h1v1h-1zM6 20h2v1h-2zM9 20h2v1h-2zM12 20h2v1h-2zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM22 20h6v1h-6zM29 20h2v1h-2zM32 20h3v1h-3zM0 21h4v1h-4zM7 21h3v1h-3zM13 21h2v1h-2zM16 21h1v1h-1zM18 21h2v1h-2zM23 21h1v1h-1zM25 21h1v1h-1zM28 21h2v1h-2zM33 21h1v1h-1zM0 22h2v1h-2zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h2v1h-2zM15 22h2v1h-2zM18 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h5v1h-5zM30 22h4v1h-4zM35 22h2v1h-2zM0 23h1v1h-1zM10 23h1v1h-1zM13 23h2v1h-2zM19 23h2v1h-2zM23 23h1v1h-1zM26 23h4v1h-4zM31 23h2v1h-2zM35 23h2v1h-2zM0 24h2v1h-2zM3 24h1v1h-1zM6 24h1v1h-1zM8 24h3v1h-3zM12 24h1v1h-1zM14 24h2v1h-2zM18 24h9v1h-9zM28 24h5v1h-5zM34 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM4 25h1v1h-1zM8 25h1v1h-1zM10 25h2v1h-2zM15 25h3v1h-3zM21 25h1v1h-1zM23 25h3v1h-3zM28 25h2v1h-2zM31 25h1v1h-1zM34 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM14 26h1v1h-1zM20 26h1v1h-1zM25 26h6v1h-6zM33 26h4v1h-4zM0 27h1v1h-1zM4 27h1v1h-1zM7 27h3v1h-3zM12 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM27 27h2v1h-2zM30 27h3v1h-3zM35 27h2v1h-2zM0 28h1v1h-1zM6 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM17 28h1v1h-1zM23 28h3v1h-3zM28 28h9v1h-9zM8 29h5v1h-5zM15 29h3v1h-3zM19 29h3v1h-3zM23 29h6v1h-6zM32 29h2v1h-2zM0 30h7v1h-7zM9 30h1v1h-1zM14 30h4v1h-4zM20 30h2v1h-2zM26 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h3v1h-3zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM15 31h4v1h-4zM21 31h4v1h-4zM28 31h1v1h-1zM32 31h2v1h-2zM35 31h2v1h-2zM0 32h1v1h-1zM2 32h3v1h-3zM6 32h1v1h-1zM8 32h1v1h-1zM10 32h2v1h-2zM16 32h1v1h-1zM19 32h1v1h-1zM21 32h1v1h-1zM24 32h9v1h-9zM34 32h1v1h-1zM36 32h1v1h-1zM0 33h1v1h-1zM2 33h3v1h-3zM6 33h1v1h-1zM8 33h1v1h-1zM12 33h2v1h-2zM15 33h1v1h-1zM17 33h2v1h-2zM20 33h1v1h-1zM22 33h2v1h-2zM29 33h2v1h-2zM32 33h2v1h-2zM36 33h1v1h-1zM0 34h1v1h-1zM2 34h3v1h-3zM6 34h1v1h-1zM8 34h3v1h-3zM14 34h3v1h-3zM18 34h2v1h-2zM22 34h1v1h-1zM27 34h2v1h-2zM35 34h2v1h-2zM0 35h1v1h-1zM6 35h1v1h-1zM9 35h5v1h-5zM15 35h1v1h-1zM19 35h3v1h-3zM24 35h1v1h-1zM27 35h2v1h-2zM30 35h1v1h-1zM32 35h1v1h-1zM36 35h1v1h-1zM0 36h7v1h-7zM8 36h1v1h-1zM10 36h1v1h-1zM13 36h1v1h-1zM15 36h1v1h-1zM17 36h3v1h-3zM22 36h2v1h-2zM25 36h1v1h-1zM27 36h1v1h-1zM29 36h1v1h-1zM32 36h5v1h-5z"/></svg>Scan to open the portfolio</div>
  </div>
  <footer class="sf"><span><b>Prepared by Fatima Rehan</b> · MGT-353 Supply Chain Analytics · IBA Karachi</span><span class="pg"></span></footer>
- <aside class="notes">Prepared answers. Why not predict OTIF? Tested: AUC about 0.52. Isn't the model just the rule? It only scores lines the rule calls safe, and there it ranks risk (AUC 0.729 against 0.5). Why no accuracy? It hides the false-negative cost at a 50% base rate. Is this optimisation? No; documented rules, optimisation only in Milestone 3.</aside>
+ <aside class="notes"><p><em>[5 minutes. Keep each answer under 30 seconds and point at the tab or file that proves it. The full list is in the outline doc, section 10.]</em></p><ul><li><em>Why not predict on-time-in-full?</em> “I tried it first: an AUC of about 0.52, no better than chance. And the need date is what stops production.”</li><li><em>Isn't the model just the rule?</em> “The model only scores the lines the rule calls safe. There it ranks risk with an AUC of 0.729 against 0.5, and lifts recall from 61% to 82%.”</li><li><em>Why no accuracy?</em> “About half the test lines were late, 51.9%, so accuracy hides the cost of a miss.”</li><li><em>Is this optimisation?</em> “The control tower's prescriptions are documented rules. Optimisation is in Milestone 3's location model and Milestone 4's sourcing mix.”</li><li><em>Which parts did AI write?</em> “Most of the code and the first drafts. Every folder has a log of what AI produced and what was corrected, and I can explain and rerun each step.”</li></ul></aside>
 </section>
 
 </main>
@@ -523,6 +528,7 @@ body.show-notes .notes-panel { display: block; }
  </div>
  <button id="btn-notes" type="button" aria-pressed="false" class="hide-sm">Notes <kbd>N</kbd></button>
  <a href="Capstone_Presentation.pdf" class="hide-sm">PDF</a>
+ <a href="Capstone_Presentation_Notes.pdf" class="hide-sm">Notes PDF</a>
  <button id="btn-fs" type="button" class="hide-sm">Full screen <kbd>F</kbd></button>
 </nav>
 
@@ -538,7 +544,7 @@ body.show-notes .notes-panel { display: block; }
   slides.forEach((s, k) => { const pg = s.querySelector(".pg"); if (pg) pg.textContent = (k + 1) + " / " + N; });
 
   function fit() {
-    const bar = 56, notesH = document.body.classList.contains("show-notes") ? 170 : 0;
+    const bar = 56, notesH = document.body.classList.contains("show-notes") ? 200 : 0;
     const W = window.innerWidth, H = window.innerHeight - bar - notesH;
     const s = Math.min(W / 1280, H / 720) * 0.97;
     stage.style.transform = `translate(-50%, -50%) scale(${s})`;

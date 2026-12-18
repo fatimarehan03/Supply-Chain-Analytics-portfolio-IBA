@@ -80,7 +80,8 @@ Walk-through with charts: [`notebooks/PO_Delay_Risk_Model.ipynb`](notebooks/PO_D
 | [`src/make_notebook.py`](src/make_notebook.py) | Rebuilds and executes the ML notebook from the same code |
 | [`outputs/`](outputs/) | Risk registers, model comparison and card, signal ablation, feature importance, lift, inventory actions, supplier ranking, scenarios |
 | [`docs/Capstone_Report.md`](docs/Capstone_Report.md) | Company overview, supply chain map, data integrity, KPI definitions, recommendations and value |
-| [`presentation/Capstone_Presentation.html`](presentation/Capstone_Presentation.html) · [`.pdf`](presentation/Capstone_Presentation.pdf) | Final presentation: 12 slides with speaker notes (press N), keyboard controls, links into each Control Tower tab, and a PDF offline backup |
+| [`presentation/Capstone_Presentation.html`](presentation/Capstone_Presentation.html) · [`.pdf`](presentation/Capstone_Presentation.pdf) · [notes PDF](presentation/Capstone_Presentation_Notes.pdf) | Final presentation: 12 slides with word-for-word speaker notes (press N, or print the notes PDF), keyboard controls, links into each Control Tower tab, and a PDF offline backup |
+| [`presentation/How_It_Was_Built.html`](presentation/How_It_Was_Built.html) · [`.pdf`](presentation/How_It_Was_Built.pdf) · [notes PDF](presentation/How_It_Was_Built_Notes.pdf) | Companion deck on method: the data spine, the build pipeline and its checks, how AI was used in each milestone, the errors the logs record and how each was caught, and three numbers to recompute live. 13 slides with speaker notes |
 | [`docs/Demo_Script.md`](docs/Demo_Script.md) | 20-minute live demo plan and prepared answers for the decision challenge |
 | [`docs/AI_Use_Log.md`](docs/AI_Use_Log.md) | AI assistance disclosure and what was checked |
 

@@ -1,12 +1,15 @@
 """Writes the data the landing page (index.html) and the capstone deck draw their charts from.
 
 Both snapshots come from 05-Capstone/outputs/control_tower_data.json, the same file that feeds the
-Control Tower, so the site, the deck and the dashboard always show the same numbers. The deck's
-headline figures are typed into its slides, so this script also checks that each one still matches
-the data and stops with an error if it does not.
+Control Tower, so the site, the deck and the dashboard always show the same numbers. The figures on
+the two decks (the capstone deck and "How it was built") are typed into their slides, so this script
+also recomputes each one from the data and stops with an error if any slide no longer matches.
 Run from the repository root after 05-Capstone/src/capstone.py:  python tools/build_site.py
 """
+import csv
+import html
 import json
+import math
 import re
 from pathlib import Path
 
@@ -14,6 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "05-Capstone" / "outputs" / "control_tower_data.json"
 PAGE = ROOT / "index.html"
 DECK = ROOT / "05-Capstone" / "presentation" / "Capstone_Presentation.html"
+BUILD = ROOT / "05-Capstone" / "presentation" / "How_It_Was_Built.html"
+M3_SCENARIOS = ROOT / "03- Network-Sourcing" / "M3-Distribution-Network" / "outputs" / "scenario_results.csv"
 
 
 def snapshot(d: dict) -> dict:
@@ -74,6 +79,70 @@ def deck_facts(d: dict) -> list[str]:
     return facts
 
 
+def build_facts(d: dict) -> list[str]:
+    """Strings the "How it was built" deck must show, recomputed here rather than copied.
+
+    These are the deck's hand checks (recall and precision, the denim reorder point, the Milestone 3
+    saving), so a change in any module's data that is not carried onto the slides stops the build.
+    """
+    e, card, ch = d["exec"], d["ml"]["card"], d["chain"]
+    c = card["confusion"]
+    late, flagged = c["tp"] + c["fn"], c["tp"] + c["fp"]
+    facts = [
+        f"{e['forecast_accuracy']}%", f"{e['otif']}%", f"{e['ready_by_need']}%",
+        f"About {ch['weekly_forecast_pairs']:,.0f} pairs a week", f"{ch['denim_m_per_pair']:.3f} m of denim a pair",
+        f"About {ch['weekly_forecast_pairs'] * ch['denim_m_per_pair']:,.0f} m a week",
+        f"Recall = {c['tp']:,} ÷ {late:,} = {c['tp'] / late * 100:.1f}%",
+        f"Precision = {c['tp']:,} ÷ {flagged:,} = {c['tp'] / flagged * 100:.1f}%",
+        f"Rule alone = {card['caught_by_rule']:,} ÷ {late:,} = {card['caught_by_rule'] / late * 100:.1f}%",
+        f"adds {card['caught_by_model']} late lines",
+        f"{card['train_rows']:,} lines issued before", f"{card['test_rows']:,} lines issued after",
+        f"The {card['threshold']} threshold",
+        f"AUC {card['segment_auc_buffer_only']:.3f} with it, {card['segment_auc_without_cushion']:.3f} without",
+    ]
+    # Milestone 2 reorder point for denim, recomputed from its inputs
+    m = next(i for i in d["inventory"] if i["sku"] == "DM-DENIM")
+    d_l = m["mean_daily"] * m["lead_days"]
+    v_demand, v_lead = m["lead_days"] * m["sd_daily"] ** 2, m["mean_daily"] ** 2 * m["lead_sd"] ** 2
+    sigma = math.sqrt(v_demand + v_lead)
+    ss = m["z"] * sigma
+    facts += [
+        f"d = {m['mean_daily']:g} m a day, σd = {m['sd_daily']:g} m, L = {m['lead_days']:g} days, "
+        f"σL = {m['lead_sd']:g} days, z = {m['z']:g}",
+        f"d × L = {m['mean_daily']:g} × {m['lead_days']:g} = {d_l:,.1f} m",
+        f"√({v_demand:,.0f} + {v_lead:,.0f}) = {sigma:,.1f}",
+        f"Safety stock = {m['z']:g} × {sigma:,.1f} = {ss:,.0f} m",
+        f"ROP = {d_l + ss:,.0f} m", f"Milestone 2 publishes {m['rop']:,.0f} m",
+        f"About {v_lead / (v_demand + v_lead) * 100:.0f}% of the variance",
+    ]
+    # Milestone 3 base-case saving: As-is vs the network MILP, annualised
+    with M3_SCENARIOS.open(newline="", encoding="utf-8") as f:
+        base = {r["plan"]: r for r in csv.DictReader(f) if r["scenario"] == "Base"}
+    asis, milp = float(base["As-is"]["annualized_pkr"]), float(base["Network MILP"]["annualized_pkr"])
+    setup = float(base["Network MILP"]["setup_cash_pkr"])
+    saving = asis - milp
+    facts += [
+        f"{saving:,.0f} ÷ {round(asis, -3):,.0f} = {saving / asis * 100:.2f}%",
+        f"{saving:,.0f} − {setup:,.0f} = PKR {saving - setup:,.0f}",
+        f"{setup:,.0f} ÷ {saving:,.0f} × 12 = {setup / saving * 12:.1f} months",
+    ]
+    return facts
+
+
+def slide_text(page: str) -> str:
+    """The text on a deck's slides, without its speaker notes, tags or entities."""
+    page = re.sub(r'<aside class="notes">.*?</aside>|<script.*?</script>|<style.*?</style>', "", page, flags=re.S)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", page)))
+
+
+def check(name: str, page: str, facts: list[str]) -> None:
+    text = slide_text(page)
+    missing = [f for f in facts if f not in text]
+    if missing:
+        raise SystemExit(f"{name} no longer matches the data. Update these figures on the slides: " + "; ".join(missing))
+    print(f"{name}: figures match the data ({len(facts)} checked)")
+
+
 def inject(path: Path, block_id: str, payload: dict) -> str:
     data = json.dumps(payload, separators=(",", ":"))
     html = path.read_text(encoding="utf-8")
@@ -89,11 +158,8 @@ def main():
     d = json.loads(DATA.read_text())
     inject(PAGE, "snapshot", snapshot(d))
     deck = inject(DECK, "deck-data", deck_data(d))
-    text = re.sub(r"<[^>]+>", "", deck)
-    missing = [f for f in deck_facts(d) if f not in text]
-    if missing:
-        raise SystemExit("The deck no longer matches the data. Update these figures on the slides: " + "; ".join(missing))
-    print(f"deck figures match the data ({len(deck_facts(d))} checked)")
+    check("Capstone deck", deck, deck_facts(d))
+    check("How it was built deck", BUILD.read_text(encoding="utf-8"), build_facts(d))
 
 
 if __name__ == "__main__":

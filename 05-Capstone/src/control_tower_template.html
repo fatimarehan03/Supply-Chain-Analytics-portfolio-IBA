@@ -238,7 +238,7 @@ const statusOf = s => ({"Reorder now": "crit", "Approaching ROP": "warn", "Exces
 
 /* ---------- header ---------- */
 $("#subtitle").textContent = `${D.company} · ${D.product} · SKU ${D.sku} · MGT-353 Capstone`;
-$("#asof").textContent = `Data as of ${D.as_of}. Fixed seed ${D.seed}.`;
+$("#asof").textContent = `Data as of ${D.as_of}. Fixed seed ${D.seed} (Milestone 1 demand: 353).`;
 $("#foot").innerHTML = `Built from the repository's Milestone 1–4 outputs by <code>05-Capstone/src/capstone.py</code>. ${esc(D.disclosure)} Works offline; no external libraries.`;
 
 /* ---------- theme ---------- */
@@ -528,7 +528,7 @@ table("#kpidefs", [{k: "k", h: "KPI"}, {k: "f", h: "Formula"}, {k: "s", h: "Sour
   {k: "Fill rate", f: "Fulfilled pairs ÷ requested pairs, 182-day holdout", s: "M2"},
   {k: "HHI", f: "Σ (supplier share of external spend in %)²; > 2,500 = concentrated", s: "M4"},
   {k: "Model risk", f: "Predicted probability a PO line misses its need date", s: "Capstone ML"}], {caption: "KPI catalogue"});
-$("#limits").innerHTML = ["All transactions are synthetic, generated with seed 42 and calibrated to public context; no Nishat Mills internal data is used.",
+$("#limits").innerHTML = ["All transactions are synthetic, generated with fixed seeds (353 for the Milestone 1 demand history, 42 for the rest) and calibrated to public context; no Nishat Mills internal data is used.",
   "The PO model is trained on synthetic delays. Only the date cushion carries signal: the generator draws QA rejections and delivery noise at random, so the 18 other tested signals add nothing. Real ERP history is needed to test supplier-specific drivers.",
   "Every open PO line in the dataset is already past its need date, so today's register is rule-based; the model's value is shown with a back-test at 30 Sep 2026.",
   "Scenario ROPs use the normal approximation, which is weak for intermittent MRO spares.",
