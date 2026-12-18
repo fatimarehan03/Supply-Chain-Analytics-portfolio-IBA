@@ -1,0 +1,9 @@
+﻿bucket,match_status,invoices,balance_PKR
+Current,Matched,579,81981730.960000
+Current,On hold,34,4520863.580000
+Current,Resolved,40,8110933.810000
+1–30,Matched,107,19480832.640000
+1–30,On hold,11,1514562.590000
+1–30,Resolved,13,2254223.030000
+31–60,On hold,13,5549686.330000
+61+,On hold,244,31491835.090000

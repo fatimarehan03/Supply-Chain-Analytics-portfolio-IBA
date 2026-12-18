@@ -1,0 +1,119 @@
+// Paste each named query into its own blank query. Set pDataFolder first.
+// pDataFolder
+"C:\Users\YourName\Downloads\M4\01_Data"
+
+// LoadCsv
+(name as text, fields as list) as table =>
+let
+    Source = Csv.Document(File.Contents(pDataFolder & "\" & name & ".csv"),
+        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Promoted = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+    Blanks = Table.ReplaceValue(Promoted,"",null,Replacer.ReplaceValue,Table.ColumnNames(Promoted)),
+    Typed = Table.TransformColumnTypes(Blanks,fields,"en-US")
+in
+    Typed
+
+// bid_evaluations
+LoadCsv("bid_evaluations", {{"bid_id", type text}, {"technical_score", type number}, {"commercial_score", type number}, {"technical_weight", type number}, {"commercial_weight", type number}, {"weighted_score", type number}, {"selected", Int64.Type}})
+
+// company_sites_departments
+LoadCsv("company_sites_departments", {{"site_department_id", type text}, {"site_id", type text}, {"company", type text}, {"ticker", type text}, {"department", type text}, {"location", type text}, {"provenance_tag", type text}})
+
+// contracts_price_agreements
+LoadCsv("contracts_price_agreements", {{"contract_id", type text}, {"material_id", type text}, {"supplier_id", type text}, {"effective_from", type date}, {"effective_to", type text}, {"currency", type text}, {"agreement_unit_price", type number}, {"payment_term_days", Int64.Type}, {"volume_threshold_qty", Int64.Type}, {"volume_discount_rate", type number}, {"minimum_blanket_qty", Int64.Type}, {"contract_lead_days", Int64.Type}, {"provenance_tag", type text}})
+
+// credit_debit_notes
+LoadCsv("credit_debit_notes", {{"note_id", type text}, {"invoice_line_id", type text}, {"note_type", type text}, {"posting_date", type date}, {"net_reduction_PKR", type number}, {"tax_reduction_PKR", type number}, {"reason", type text}})
+
+// grn_headers
+LoadCsv("grn_headers", {{"grn_id", type text}, {"asn_id", type text}, {"received_date", type date}, {"receiving_site", type text}, {"posting_type", type text}})
+
+// grn_lines
+LoadCsv("grn_lines", {{"grn_line_id", type text}, {"grn_id", type text}, {"po_line_id", type text}, {"received_qty", Int64.Type}, {"uom", type text}, {"accepted_qty", Int64.Type}, {"rejected_qty", Int64.Type}, {"pending_qty", Int64.Type}})
+
+// invoice_headers
+LoadCsv("invoice_headers", {{"invoice_id", type text}, {"supplier_id", type text}, {"invoice_date", type date}, {"payment_terms_days", Int64.Type}, {"due_date", type date}, {"invoice_currency", type text}, {"tax_amount_PKR", type number}, {"invoice_gross_PKR", type number}})
+
+// invoice_lines
+LoadCsv("invoice_lines", {{"invoice_line_id", type text}, {"invoice_id", type text}, {"po_line_id", type text}, {"grn_line_id", type text}, {"billed_qty", Int64.Type}, {"uom", type text}, {"billed_unit_price_PKR", type number}, {"invoice_discount_rate", type number}, {"billed_discount_PKR", type number}, {"net_invoice_PKR", type number}, {"expected_match_net_PKR", type number}, {"tax_rate", type number}})
+
+// material_requirements
+LoadCsv("material_requirements", {{"month", type text}, {"material_id", type text}, {"m2_plan_pairs", Int64.Type}, {"scale", Int64.Type}, {"modeled_good_pairs", Int64.Type}, {"gross_requirement", type number}, {"opening_planned_stock", type number}, {"net_requirement", type number}, {"count", Int64.Type}, {"planned_purchase_qty", Int64.Type}, {"closing_planned_stock", type number}, {"bom_version", type text}, {"sku_id", type text}, {"uom", type text}, {"provenance_tag", type text}})
+
+// materials_machines
+LoadCsv("materials_machines", {{"material_id", type text}, {"material_name", type text}, {"material_class", type text}, {"stock_uom", type text}, {"unit_cost_PKR", type number}, {"unit_cost_low_PKR", type number}, {"unit_cost_high_PKR", type number}, {"MOQ", Int64.Type}, {"order_multiple", Int64.Type}, {"lead_time_calendar_days", Int64.Type}, {"lead_time_low_days", type number}, {"lead_time_high_days", type number}, {"criticality", type text}, {"supplier_category_id", type text}, {"controlled_substitute", type text}, {"provenance_tag", type text}, {"equipment_ids", type text}})
+
+// ncr_cases
+LoadCsv("ncr_cases", {{"ncr_id", type text}, {"inspection_id", type text}, {"opened_date", type date}, {"defect_narrative", type text}, {"defect_qty", Int64.Type}, {"status", type text}, {"resolution_date", type date}, {"resolution", type text}})
+
+// p2p_po_line_fact
+LoadCsv("p2p_po_line_fact", {{"po_line_id", type text}, {"po_id", type text}, {"sku_id", type text}, {"bom_version", type text}, {"material_id", type text}, {"category", type text}, {"sourcing_category", type text}, {"supplier_id", type text}, {"origin", type text}, {"demand_month", type text}, {"issue_month", type text}, {"issue_date", type date}, {"required_by", type date}, {"promised_date", type date}, {"last_receipt_date", type date}, {"criticality", type text}, {"uom", type text}, {"ordered_qty", Int64.Type}, {"open_qty", Int64.Type}, {"pr_approval_days", Int64.Type}, {"pr_to_po_days", Int64.Type}, {"rfq_to_award_days", Int64.Type}, {"po_approval_days", Int64.Type}, {"sourcing_method", type text}, {"bid_count", Int64.Type}, {"competitive_flag", Int64.Type}, {"contract_applied", Int64.Type}, {"promise_due", Int64.Type}, {"otif_pass", Int64.Type}, {"required_due", Int64.Type}, {"ready_by_need", Int64.Type}, {"ready_by_need_qty", Int64.Type}, {"lead_stress_ready", Int64.Type}, {"critical_at_risk", Int64.Type}, {"lead_variance_days", type number}, {"delay_driver", type text}, {"open_line", Int64.Type}, {"ordered_transfer_value_PKR", type number}, {"external_commitment_PKR", type number}, {"price_variance_PKR", type number}, {"negotiated_savings_PKR", type number}, {"realized_savings_PKR", type number}, {"leakage_PKR", type number}, {"external_actual_net_PKR", type number}, {"ap_balance_PKR", type number}, {"provenance_tag", type text}, {"received_qty", type number}, {"accepted_qty", type number}, {"rejected_qty", type number}, {"pending_qty", type number}, {"on_promise_accepted_qty", type number}, {"ncr_count", type number}, {"open_ncr_count", type number}, {"closed_ncr_days", type number}, {"invoiced_net_PKR", type number}, {"credit_net_PKR", type number}, {"ap_gross_PKR", type number}, {"paid_PKR", type number}, {"overdue_PKR", type number}, {"invoiced_reference_PKR", type number}, {"expected_invoice_net_PKR", type number}, {"agreed_invoice_discount_PKR", type number}, {"realized_invoice_discount_PKR", type number}, {"invoice_mismatch_count", type number}, {"open_mismatch_count", type number}})
+
+// payment_allocations
+LoadCsv("payment_allocations", {{"allocation_id", type text}, {"payment_id", type text}, {"invoice_id", type text}, {"allocated_PKR", type number}})
+
+// payment_headers
+LoadCsv("payment_headers", {{"payment_id", type text}, {"supplier_id", type text}, {"payment_date", type date}, {"payment_method", type text}, {"currency", type text}, {"payment_PKR", type number}})
+
+// po_approval_history
+LoadCsv("po_approval_history", {{"po_approval_id", type text}, {"po_id", type text}, {"approval_date", type date}, {"approval_role", type text}, {"decision", type text}})
+
+// po_headers
+LoadCsv("po_headers", {{"po_id", type text}, {"supplier_id", type text}, {"award_id", type text}, {"issue_date", type date}, {"currency", type text}, {"fx_PKR_per_currency", type number}, {"payment_term_days", Int64.Type}, {"document_type", type text}})
+
+// po_lines
+LoadCsv("po_lines", {{"po_line_id", type text}, {"po_id", type text}, {"pr_line_id", type text}, {"material_id", type text}, {"sku_id", type text}, {"bom_version", type text}, {"ordered_qty", Int64.Type}, {"uom", type text}, {"unit_price_currency", type number}, {"PO_unit_price_PKR", type number}, {"contract_reference_id", type text}, {"contract_applied", Int64.Type}, {"reference_unit_price_PKR", type number}, {"agreed_discount_rate", type number}, {"promised_date", type date}, {"criticality", type text}, {"equipment_ids", type text}})
+
+// pr_approvals
+LoadCsv("pr_approvals", {{"pr_approval_id", type text}, {"pr_id", type text}, {"approval_date", type date}, {"approver_role", type text}, {"decision", type text}, {"budget_code", type text}})
+
+// pr_headers
+LoadCsv("pr_headers", {{"pr_id", type text}, {"created_date", type date}, {"site_department_id", type text}, {"requester_role", type text}, {"request_type", type text}})
+
+// pr_lines
+LoadCsv("pr_lines", {{"pr_line_id", type text}, {"pr_id", type text}, {"sku_id", type text}, {"bom_version", type text}, {"material_id", type text}, {"required_by", type date}, {"requested_qty", Int64.Type}, {"uom", type text}, {"demand_month", type text}, {"blanket_id", type text}})
+
+// product_bom
+LoadCsv("product_bom", {{"bom_id", type text}, {"version", type text}, {"effective_from", type date}, {"parent_sku", type text}, {"component_id", type text}, {"component_name", type text}, {"level", Int64.Type}, {"component_type", type text}, {"quantity_per_parent", type number}, {"parent_output_uom", type text}, {"component_uom", type text}, {"conversion_factor", Int64.Type}, {"gross_usage", type number}, {"scrap_yield_percent", type number}, {"net_requirement", type number}, {"sourcing_type", type text}, {"lead_time_days", type number}, {"unit_cost_PKR", type number}, {"MOQ", type number}, {"criticality", type text}, {"provenance_tag", type text}, {"source_or_assumption", type text}, {"low_base_high_range", type text}})
+
+// quality_inspections
+LoadCsv("quality_inspections", {{"inspection_id", type text}, {"grn_line_id", type text}, {"inspection_date", type date}, {"accepted_qty", Int64.Type}, {"rejected_qty", Int64.Type}, {"pending_qty", Int64.Type}, {"disposition", type text}})
+
+// rfq_events
+LoadCsv("rfq_events", {{"rfq_id", type text}, {"pr_line_id", type text}, {"sourcing_method", type text}, {"open_date", type date}, {"close_date", type date}, {"invited_suppliers", Int64.Type}, {"scope", type text}})
+
+// shipments_asn
+LoadCsv("shipments_asn", {{"asn_id", type text}, {"po_line_id", type text}, {"dispatch_date", type date}, {"dispatched_qty", Int64.Type}, {"mode", type text}, {"scheduled_arrival", type text}})
+
+// sourcing_awards
+LoadCsv("sourcing_awards", {{"award_id", type text}, {"bid_id", type text}, {"rfq_id", type text}, {"award_date", type date}, {"reason", type text}})
+
+// supplier_bids
+LoadCsv("supplier_bids", {{"bid_id", type text}, {"rfq_id", type text}, {"supplier_id", type text}, {"bid_date", type date}, {"quoted_unit_price", type number}, {"currency", type text}, {"fx_PKR_per_currency", type number}, {"quoted_lead_days", Int64.Type}, {"technical_document", type text}})
+
+// supplier_communications
+LoadCsv("supplier_communications", {{"communication_id", type text}, {"ncr_id", type text}, {"event_type", type text}, {"event_date", type date}, {"message", type text}})
+
+// supplier_master
+LoadCsv("supplier_master", {{"supplier_id", type text}, {"supplier_label", type text}, {"sourcing_category", type text}, {"origin", type text}, {"currency", type text}, {"payment_term_days", Int64.Type}, {"price_multiplier", type number}, {"approval_status", type text}, {"provenance_tag", type text}})
+
+// three_way_match_exceptions
+LoadCsv("three_way_match_exceptions", {{"exception_id", type text}, {"invoice_line_id", type text}, {"exception_type", type text}, {"detected_date", type date}, {"expected_net_PKR", type number}, {"variance_PKR", type number}, {"status", type text}, {"resolved_date", type date}})
+
+// LineReconciliation
+let
+    Receipt = Table.Group(grn_lines, {"po_line_id"}, {{"grn_qty", each List.Sum([received_qty]), type number},
+        {"accepted", each List.Sum([accepted_qty]), type number}}),
+    Credit = Table.Group(credit_debit_notes, {"invoice_line_id"}, {{"credit", each List.Sum([net_reduction_PKR]), type number}}),
+    CreditJoin = Table.NestedJoin(invoice_lines,{"invoice_line_id"},Credit,{"invoice_line_id"},"notes",JoinKind.LeftOuter),
+    CreditExpand = Table.ExpandTableColumn(CreditJoin,"notes",{"credit"}),
+    Net = Table.AddColumn(CreditExpand,"actual",each [net_invoice_PKR] - (if [credit] = null then 0 else [credit]),type number),
+    Billing = Table.Group(Net,{"po_line_id"},{{"actual_net", each List.Sum([actual]),type number}}),
+    JoinReceipt = Table.NestedJoin(po_lines,{"po_line_id"},Receipt,{"po_line_id"},"rcv",JoinKind.LeftOuter),
+    ExpandReceipt = Table.ExpandTableColumn(JoinReceipt,"rcv",{"grn_qty","accepted"}),
+    JoinBilling = Table.NestedJoin(ExpandReceipt,{"po_line_id"},Billing,{"po_line_id"},"bill",JoinKind.LeftOuter),
+    ExpandBilling = Table.ExpandTableColumn(JoinBilling,"bill",{"actual_net"}),
+    Zeros = Table.ReplaceValue(ExpandBilling,null,0,Replacer.ReplaceValue,{"grn_qty","accepted","actual_net"}),
+    Open = Table.AddColumn(Zeros,"open_quantity",each [ordered_qty]-[grn_qty],type number)
+in
+    Open

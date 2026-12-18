@@ -1,0 +1,29 @@
+{
+  "student": "Fatima Rehan",
+  "erp": "29142",
+  "disclosure": "Illustrative model built from public information and synthetic data. Not company internal data.",
+  "seed": 42,
+  "status": "PASS",
+  "demand_rows": 18980,
+  "inventory_rows": 18980,
+  "series": 26,
+  "from": "2024-10-05",
+  "through": "2026-10-04",
+  "train_through": "2026-04-05",
+  "test_from": "2026-04-06",
+  "test_days": 182,
+  "purchase_orders": 529,
+  "receipt_lines": 611,
+  "open_purchase_orders": 8,
+  "partial_purchase_orders": 91,
+  "checks": [
+    "BOM approved version and SKU",
+    "unique daily grain and exact joins",
+    "nonnegative stock, capacity, stocks and flows reconcile",
+    "order receipts and open quantity reconcile",
+    "SKU and unit consistency",
+    "weekly M1 booked totals",
+    "holdout demand parity and training-only calibration",
+    "independent ROP, EOQ and fill spot-checks"
+  ]
+}

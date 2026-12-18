@@ -1,0 +1,28 @@
+input,provenance,low,base,high,rationale_or_limit
+SKU and engineering BOM,ASSUMED,See BOM,Approved v1.0,See BOM,Student-approved teaching specification
+Cutting yield,ASSUMED,85%,87.5%,90%,Inherited engineering comparator and M2 approval
+Final first-pass yield,ASSUMED,96%,97.5%,99%,Inherited model only
+Modeled demand scale,ASSUMED,12x,18x,24x,Scale the M2 plan for commercial call-off volume while keeping BOM usage fixed
+MOQ and order multiples,ASSUMED,See material_master,See material_master,See material_master,Applied to monthly item framework after carryover then split into call-offs
+Currency reference USD/PKR,ASSUMED,265,278 plus 3 per year and daily variation,320,Synthetic conversion input for USD suppliers
+Invoice GST rate,ASSUMED,0%,18%,20%,Uniform illustrative tax rate for gross-AP bridge
+Freight cost per shipment PKR,ASSUMED,34000,42000,52000,Commercial placeholder for existing routing service
+Freight consolidation,ASSUMED,1800,2400,3000,Pairs per modeled domestic release
+MRO demand per month,ASSUMED,4,4–11 or 16–31,31,Separate condition-based input for selected high-wear parts
+Bid weights technical/commercial,ASSUMED,35/65,45/55,60/40,Winner is max weighted score within invited qualified set
+Discount rate for eligible call-offs,ASSUMED,0%,3%,5%,Each reference agreement has item-level eligibility threshold
+Direct emergency PO premium,ASSUMED,4%,4–16%,16%,Off-contract price variation
+Probability of a secondary receipt,ASSUMED,15%,23%,35%,Only quantities of at least 4 can split
+Invoice errors,ASSUMED,8%,13% before discount eligibility,18%,Quantity or price or missing eligible discount
+Correction chance by cutoff,ASSUMED,60%,79% when closure can post,95%,Unresolved amounts are held
+Standard Supplier B price index,ASSUMED,1.00,1.035,1.15,Pilot reversal tested separately
+Outage planning weight,ASSUMED,0%,15%,30%,Used in LP objective and reported two-state economic threshold
+Service loss cost PKR per PKR of basis,ASSUMED,1.0,1.5,2.0,Stress valuation of lost readiness including schedule disruption
+Primary outage volume replacement,ASSUMED,15%,35%,50%,Emergency release via backup of affected A share
+Emergency replacement price index,ASSUMED,1.15,1.28,1.45,Indexed same basis as regular modeled supply
+Emergency replacement service readiness haircut,ASSUMED,0%,20%,40%,Haircut applies to replacement readiness relative to regular B
+FX and material stress,ASSUMED,0%,+15% FX and +12% material separately,25%,FX applies only to imported exposure
+Defect stress,ASSUMED,1x,2x,3x,Apply one more observed defect-line incidence to baseline readiness as approximation
+Promised lead stress,ASSUMED,+10%,+25%,+40%,Shift lot receipt and inspection availability by ceiling of 25% of promised lead
+Qualified backup capacity,ASSUMED,22%,45%,50%,Confirm vendor and line-specific volume before award
+Primary allocation policy,ASSUMED,45%,55% maximum,65%,Candidate diversification guardrail in the LP

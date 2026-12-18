@@ -1,0 +1,9 @@
+﻿check_id,test,result
+V01,"Unique item IDs, all parent-child keys, complete reachable graph and no cycles",PASS
+V02,"Positive quantities, ordered ranges, valid yield percentages and net-gross reconciliation",PASS
+V03,Unit compatibility and exact one-carton-per-20-pair conversion,PASS
+V04,Independent shell calculation: 1.25 / .875 / .975,PASS
+V05,"Supplier, equipment, process and MRO links; no MRO or wash chemicals in direct BOM",PASS
+V06,MOQ and order multiple validity,PASS
+V07,"Forecast key, date and horizon alignment; 7,383 good production pairs net of opening stock",PASS
+V08,Procurement rounding demonstrated separately from consumption valuation,PASS

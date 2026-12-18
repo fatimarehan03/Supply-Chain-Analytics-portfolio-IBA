@@ -1,0 +1,23 @@
+driver,tag,low,base,high,unit,source_or_rationale
+Annual pair demand,DERIVED,23155,33078,43001,pairs/year,M2 weekly forecast × 52 and tested multiplier
+Zone split,ASSUMED,0.05,0.10,0.195,share by zone,Forwarder geography weight; model.py contains all zone weights
+Fabric input per finished pair,DERIVED,1.375,1.50,1.625,m per pair,A1 panel allowance 1.10 to 1.30 m at 80% cutting yield
+Shipping mass,ASSUMED,0.75,0.85,0.95,kg per packed pair,Add transit packaging allocation and validate against weighed cartons
+Carton quantity,DERIVED,20,20,20,pairs/carton,Assignment 1 product master
+Production P1,ASSUMED,4200,5400,6500,pairs/month,Reserved SKU allocation assumptions
+Toll P2,ASSUMED,1200,2200,3000,pairs/month,Surge subcontracting capacity to verify with carrier and toll plant
+Production P1 minimum,ASSUMED,1000,1500,1800,pairs/month,Illustrative minimum when available
+Distance circuity,ASSUMED,1.15,1.27,1.45,factor,Great-circle × circuity plus 12 km floor
+Effective driving throughput,ASSUMED,360,460,550,road km per day,Planning estimate including normal road operating delays
+DC timeline,ASSUMED,0,1,2,service clock days,One processing day inside delivery promise
+Service windows,ASSUMED,2,3-6,7,days,Zone-specific base and global +/- day sensitivity
+DC cycle stock dwell,ASSUMED,2,3,5,days,Stock residence planning proxy independent of service clock
+DC fixed cost,ASSUMED,15000,15000-22200,72000,PKR/month,SKU-level space allocation; candidate costs stressed independently
+Candidate one-off setup,ASSUMED,80000,110000-145000,180000,PKR,Illustrative 3PL transition and slot setup
+Handling cost,ASSUMED,8.50,17-24,36,PKR/pair,Assumed 3PL handling; sensitivity scales all DCs
+Fuel index,ASSUMED,0.70,1.00,1.50,multiplier,55% of variable-km charge is fuel-exposed
+Trunk commitment,ASSUMED,1000,1300,1600,pairs/month,12% discount only with binding lane volume commitment
+Carrier slot payload,ASSUMED,100,120,140,pairs/slot,Shared carrier booking capacity
+Holding policy,DERIVED,0.16,0.20,0.25,annual carrying-rate fraction,Base is M2 20% plus PKR 92.47 per pair-year storage allowance
+DC safety stock,DERIVED,60,80.423,105,pairs,Full inherited 98% buffer per active DC; movement across DCs not netted
+Damage probability,ASSUMED,0.008,0.017,0.03,fraction of order lines,One damaged pair when Bernoulli event triggers

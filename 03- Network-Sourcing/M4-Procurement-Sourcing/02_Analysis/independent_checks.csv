@@ -1,0 +1,4 @@
+﻿metric,normalized_SQL_PKR,python_fact_PKR,delta_PKR,tolerance_PKR,SQL
+External commitment PKR,1516950925.450000,1516950925.450000,0.000000,0.100000,"SELECT SUM(ROUND(ordered_qty*PO_unit_price_PKR*(1-agreed_discount_rate),2)) FROM po_lines JOIN po_headers USING(po_id) WHERE document_type='Purchase order'"
+Net invoiced PKR,1495793321.960000,1495793321.960000,0.000000,0.010000,SELECT (SELECT SUM(net_invoice_PKR) FROM invoice_lines)-(SELECT SUM(net_reduction_PKR) FROM credit_debit_notes)
+Closing AP PKR,154904668.030000,154904668.030000,-0.000000,0.010000,SELECT (SELECT SUM(invoice_gross_PKR) FROM invoice_headers)-(SELECT SUM(net_reduction_PKR+tax_reduction_PKR) FROM credit_debit_notes)-(SELECT SUM(allocated_PKR) FROM payment_allocations)

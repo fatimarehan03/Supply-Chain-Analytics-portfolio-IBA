@@ -1,0 +1,6 @@
+﻿site_department_id,site_id,company,ticker,department,location,provenance_tag
+GAR-CUT,NML-GAR-01,Nishat Mills Limited,NML,Cutting,"Assumed garment site, Sheikhupura area",ASSUMED
+GAR-SEW,NML-GAR-01,Nishat Mills Limited,NML,Sewing,"Assumed garment site, Sheikhupura area",ASSUMED
+GAR-WASH,NML-GAR-01,Nishat Mills Limited,NML,Wet processing,"Assumed garment site, Sheikhupura area",ASSUMED
+GAR-PACK,NML-GAR-01,Nishat Mills Limited,NML,Packing and dispatch,"Assumed garment site, Sheikhupura area",ASSUMED
+GAR-ENG,NML-GAR-01,Nishat Mills Limited,NML,Maintenance,"Assumed garment site, Sheikhupura area",ASSUMED

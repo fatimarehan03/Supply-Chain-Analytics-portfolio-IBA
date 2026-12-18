@@ -1,0 +1,6 @@
+﻿item_id,item_name,output_uom,provenance_tag
+NML-MJ-IND-ST-W32L32,Packed finished jeans,pair,ASSUMED
+SA-WASH,Washed and quality-cleared garment,pair,ASSUMED
+SA-PACK,Packing allocation per good pair,pair allocation,ASSUMED
+SA-SEWN,Sewn and trimmed unwashed garment,pair,ASSUMED
+SA-CUT,Cut shell panels and pocketing kit,kit,ASSUMED

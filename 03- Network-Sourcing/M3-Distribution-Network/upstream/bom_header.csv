@@ -1,0 +1,6 @@
+﻿bom_id,version,parent_sku,effective_from,effective_to,basis_quantity,parent_output_uom,approval_status,provenance_tag
+BOM-NML-JEAN-IND-3232,1.0,NML-JEAN-IND-3232,2027-01-01,,1,ea,Student approved,ASSUMED
+BOM-WASHED,1.0,WASHED,2027-01-01,,1,ea,Student approved,ASSUMED
+BOM-SEWN,1.0,SEWN,2027-01-01,,1,ea,Student approved,ASSUMED
+BOM-PANELS,1.0,PANELS,2027-01-01,,1,set,Student approved,ASSUMED
+BOM-DENIM,1.0,DENIM,2027-01-01,,1,m,Student approved,ASSUMED

@@ -1,0 +1,26 @@
+﻿supplier,material,promised_lead_days,historical_actual_lead_days,actual_lead_sd_days,completed_po_count,on_time_completion_rate,scope,provenance
+S-DENIM,DM-DENIM,12,13.55,2.982,20,0.4,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC
+S-POCKET,DM-POCKET,11,12.056,2.518,36,0.38889,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC
+S-METAL,TR-ZIP,18,21.571,4.265,35,0.25714,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC
+S-METAL,TR-BUTTON,15,17,3.403,20,0.3,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC
+S-METAL,TR-RIVET,15,16.973,3.27,37,0.27027,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC
+S-THREAD,TR-THREAD,9,10.405,2.179,37,0.32432,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC
+S-LABEL,TR-CARE,14,16.6,2.664,20,0.15,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC
+S-LABEL,TR-BRAND,14,16.333,2.898,36,0.27778,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC
+S-LABEL,TR-SIZE,14,15.4,2.953,35,0.37143,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC
+S-LABEL,TR-PATCH,17,19.15,2.834,20,0.15,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC
+S-LABEL,PK-TAG,10,11.543,2.049,35,0.4,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC
+S-PACK,PK-BAG,8,9.4,1.943,35,0.28571,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC
+S-PACK,PK-CTN,11,12.75,1.86,20,0.15,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC
+S-LABEL,PK-CASELBL,9,10.792,2.449,24,0.33333,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC
+S-PACK,PK-TAPE,7,7.889,1.453,9,0.44444,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC
+S-CHEM,IC-DETERGENT,10,11.083,1.782,12,0.41667,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC
+S-CHEM,IC-SOFTENER,12,12.5,2.066,14,0.42857,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC
+S-MRO,MR-BLADE,14,15.5,2.559,22,0.31818,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC
+S-MRO,MR-NEEDLE,9,11,0.632,6,0.0,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC
+S-MRO,MR-LOOPER,21,24,3.225,6,0.33333,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC
+S-MRO,MR-WSEAL,28,27.909,4.346,11,0.54545,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC
+S-MRO,MR-DBELT,23,27.222,2.167,9,0.11111,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC
+S-MRO,MR-DIE,19,23,3.742,7,0.14286,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC
+S-MRO,MR-OIL,10,12.375,2.774,8,0.375,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC
+S-MRO,MR-FILTER,17,18.857,4.1,7,0.42857,All completed baseline POs. Blank means no observed estimate.,SYNTHETIC

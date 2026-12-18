@@ -1,0 +1,223 @@
+table,grain,field,dtype,unit,definition
+nodes,node,node,object,see field definition,Node
+nodes,node,name,object,see field definition,Name
+nodes,node,type,object,see field definition,Type
+nodes,node,latitude,float64,see field definition,Latitude
+nodes,node,longitude,float64,see field definition,Longitude
+nodes,node,monthly_capacity_pairs,float64,pairs,Monthly capacity pairs
+nodes,node,status,object,see field definition,Status
+nodes,node,provenance,object,see field definition,Provenance
+supply,plant × one SKU,plant,object,see field definition,Plant
+supply,plant × one SKU,production_capacity_pairs,int64,pairs,Production capacity pairs
+supply,plant × one SKU,dispatch_capacity_pairs,int64,pairs,Dispatch capacity pairs
+supply,plant × one SKU,fabric_allocation_m,float64,see field definition,Fabric allocation m
+supply,plant × one SKU,gross_denim_m_pair,float64,see field definition,Gross denim m pair
+supply,plant × one SKU,minimum_pairs_if_available,int64,pairs,Minimum pairs if available
+supply,plant × one SKU,variable_pkr_pair,float64,PKR,Variable pkr pair
+supply,plant × one SKU,a1_bom_direct_pack_pkr_pair,float64,PKR,A1 bom direct pack pkr pair
+supply,plant × one SKU,conversion_and_calibration_residual_pkr_pair,float64,PKR,Conversion and calibration residual pkr pair
+supply,plant × one SKU,provenance,object,see field definition,Provenance
+dc_costs,DC,dc,object,see field definition,Dc
+dc_costs,DC,throughput_pairs,int64,pairs,Throughput pairs
+dc_costs,DC,storage_pairs,int64,pairs,Storage pairs
+dc_costs,DC,handling_pkr_pair,int64,PKR,Handling pkr pair
+dc_costs,DC,fixed_month_pkr,int64,PKR,Fixed month pkr
+dc_costs,DC,setup_cash_pkr,int64,PKR,Setup cash pkr
+dc_costs,DC,as_is_open,int64,see field definition,As is open
+dc_costs,DC,dwell_days,int64,days,Dwell days
+dc_costs,DC,holding_rate,float64,see field definition,Holding rate
+dc_costs,DC,provenance,object,see field definition,Provenance
+inventory_params,SKU × DC,sku,object,see field definition,Sku
+inventory_params,SKU × DC,location,object,see field definition,Location
+inventory_params,SKU × DC,source_sku,object,see field definition,Source sku
+inventory_params,SKU × DC,source_location,object,see field definition,Source location
+inventory_params,SKU × DC,service_level,float64,see field definition,Service level
+inventory_params,SKU × DC,lead_days,int64,days,Lead days
+inventory_params,SKU × DC,baseline_safety_stock_pairs,float64,pairs,Baseline safety stock pairs
+inventory_params,SKU × DC,baseline_reorder_point_pairs,int64,pairs,Baseline reorder point pairs
+inventory_params,SKU × DC,legacy_applied_rop_pairs,int64,pairs,Legacy applied rop pairs
+inventory_params,SKU × DC,mean_daily,float64,see field definition,Mean daily
+inventory_params,SKU × DC,sd_daily,float64,see field definition,Sd daily
+inventory_params,SKU × DC,z,float64,see field definition,Z
+inventory_params,SKU × DC,holding_rate,float64,see field definition,Holding rate
+inventory_params,SKU × DC,unit_value_pkr,float64,PKR,Unit value pkr
+inventory_params,SKU × DC,annual_holding_pkr_pair,float64,PKR,Annual holding pkr pair
+inventory_params,SKU × DC,provenance,object,see field definition,Provenance
+lanes_and_distances,directed lane,lane,object,see field definition,Lane
+lanes_and_distances,directed lane,origin,object,see field definition,Origin
+lanes_and_distances,directed lane,destination,object,see field definition,Destination
+lanes_and_distances,directed lane,mode,object,see field definition,Mode
+lanes_and_distances,directed lane,road_km,int64,km,Road km
+lanes_and_distances,directed lane,feasible,int64,see field definition,Feasible
+lanes_and_distances,directed lane,lead_days,int64,days,Lead days
+lanes_and_distances,directed lane,service_restriction,object,see field definition,Service restriction
+lanes_and_distances,directed lane,monthly_fleet_pairs,int64,pairs,Monthly fleet pairs
+lanes_and_distances,directed lane,leg,object,see field definition,Leg
+lanes_and_distances,directed lane,provenance,object,see field definition,Provenance
+freight_rates,directed lane,lane,object,see field definition,Lane
+freight_rates,directed lane,currency,object,see field definition,Currency
+freight_rates,directed lane,pkr_pair,int64,PKR,Pkr pair
+freight_rates,directed lane,pkr_pair_km,float64,PKR,Pkr pair km
+freight_rates,directed lane,fuel_index,int64,see field definition,Fuel index
+freight_rates,directed lane,truck_slot_pairs,int64,pairs,Truck slot pairs
+freight_rates,directed lane,minimum_charge_slot,int64,see field definition,Minimum charge slot
+freight_rates,directed lane,discount_rate,float64,see field definition,Discount rate
+freight_rates,directed lane,commit_min_pairs,int64,pairs,Commit min pairs
+freight_rates,directed lane,fuel_share,float64,see field definition,Fuel share
+freight_rates,directed lane,provenance,object,see field definition,Provenance
+scenarios,scenario,scenario,object,see field definition,Scenario
+scenarios,scenario,fuel_index,float64,see field definition,Fuel index
+scenarios,scenario,demand_multiplier,float64,see field definition,Demand multiplier
+scenarios,scenario,plant_outage,object,see field definition,Plant outage
+scenarios,scenario,dc_unavailable,object,see field definition,Dc unavailable
+scenarios,scenario,commitment,int64,see field definition,Commitment
+scenarios,scenario,provenance,object,see field definition,Provenance
+constraints,constraint × scope,rule,object,see field definition,Rule
+constraints,constraint × scope,scope,object,see field definition,Scope
+constraints,constraint × scope,value,object,see field definition,Value
+constraints,constraint × scope,unit,object,see field definition,Unit
+constraints,constraint × scope,basis,object,see field definition,Basis
+plan_flows,scenario × plan × month × plant × DC/direct × zone,scenario,object,see field definition,Scenario
+plan_flows,scenario × plan × month × plant × DC/direct × zone,plan,object,see field definition,Plan
+plan_flows,scenario × plan × month × plant × DC/direct × zone,month,object,see field definition,Month
+plan_flows,scenario × plan × month × plant × DC/direct × zone,plant,object,see field definition,Plant
+plan_flows,scenario × plan × month × plant × DC/direct × zone,dc,object,see field definition,Dc
+plan_flows,scenario × plan × month × plant × DC/direct × zone,zone,object,see field definition,Zone
+plan_flows,scenario × plan × month × plant × DC/direct × zone,pairs,float64,pairs,Pairs
+plan_flows,scenario × plan × month × plant × DC/direct × zone,trunk_lane,object,see field definition,Trunk lane
+plan_flows,scenario × plan × month × plant × DC/direct × zone,delivery_lane,object,see field definition,Delivery lane
+plan_flows,scenario × plan × month × plant × DC/direct × zone,transit_days,int64,days,Transit days
+plan_flows,scenario × plan × month × plant × DC/direct × zone,zone_limit_days,int64,days,Zone limit days
+plan_flows,scenario × plan × month × plant × DC/direct × zone,road_km,int64,km,Road km
+plan_flows,scenario × plan × month × plant × DC/direct × zone,production_rate,float64,see field definition,Production rate
+plan_flows,scenario × plan × month × plant × DC/direct × zone,freight_rate,float64,see field definition,Freight rate
+plan_flows,scenario × plan × month × plant × DC/direct × zone,handling_rate,float64,see field definition,Handling rate
+plan_flows,scenario × plan × month × plant × DC/direct × zone,cycle_rate,float64,see field definition,Cycle rate
+plan_flows,scenario × plan × month × plant × DC/direct × zone,production_pkr,float64,PKR,Production pkr
+plan_flows,scenario × plan × month × plant × DC/direct × zone,freight_pkr,float64,PKR,Freight pkr
+plan_flows,scenario × plan × month × plant × DC/direct × zone,handling_pkr,float64,PKR,Handling pkr
+plan_flows,scenario × plan × month × plant × DC/direct × zone,cycle_hold_pkr,float64,PKR,Cycle hold pkr
+monthly_results,scenario × plan × month,scenario,object,see field definition,Scenario
+monthly_results,scenario × plan × month,plan,object,see field definition,Plan
+monthly_results,scenario × plan × month,month,object,see field definition,Month
+monthly_results,scenario × plan × month,status,object,see field definition,Status
+monthly_results,scenario × plan × month,demand,int64,pairs,Demand
+monthly_results,scenario × plan × month,fulfilled,float64,pairs,Fulfilled
+monthly_results,scenario × plan × month,production_pkr,float64,PKR,Production pkr
+monthly_results,scenario × plan × month,freight_pkr,float64,PKR,Freight pkr
+monthly_results,scenario × plan × month,handling_pkr,float64,PKR,Handling pkr
+monthly_results,scenario × plan × month,fixed_pkr,int64,PKR,Fixed pkr
+monthly_results,scenario × plan × month,cycle_hold_pkr,float64,PKR,Cycle hold pkr
+monthly_results,scenario × plan × month,safety_hold_pkr,float64,PKR,Safety hold pkr
+monthly_results,scenario × plan × month,total_pkr,float64,PKR,Total pkr
+monthly_results,scenario × plan × month,open_dcs,object,see field definition,Open dcs
+utilization,scenario × plan × month × plant/DC,scenario,object,see field definition,Scenario
+utilization,scenario × plan × month × plant/DC,plan,object,see field definition,Plan
+utilization,scenario × plan × month × plant/DC,month,object,see field definition,Month
+utilization,scenario × plan × month × plant/DC,node,object,see field definition,Node
+utilization,scenario × plan × month × plant/DC,kind,object,see field definition,Kind
+utilization,scenario × plan × month × plant/DC,pairs,float64,pairs,Pairs
+utilization,scenario × plan × month × plant/DC,capacity,int64,pairs,Capacity
+utilization,scenario × plan × month × plant/DC,utilization,float64,see field definition,Utilization
+utilization,scenario × plan × month × plant/DC,stock_pairs,float64,pairs,Stock pairs
+utilization,scenario × plan × month × plant/DC,stock_capacity,int64,see field definition,Stock capacity
+zone_plan,scenario × plan × month × zone,scenario,object,see field definition,Scenario
+zone_plan,scenario × plan × month × zone,plan,object,see field definition,Plan
+zone_plan,scenario × plan × month × zone,month,object,see field definition,Month
+zone_plan,scenario × plan × month × zone,zone,object,see field definition,Zone
+zone_plan,scenario × plan × month × zone,demand,int64,pairs,Demand
+zone_plan,scenario × plan × month × zone,fulfilled,float64,pairs,Fulfilled
+zone_plan,scenario × plan × month × zone,shortage,float64,pairs,Shortage
+scenario_results,scenario × plan,scenario,object,see field definition,Scenario
+scenario_results,scenario × plan,plan,object,see field definition,Plan
+scenario_results,scenario × plan,demand,float64,pairs,Demand
+scenario_results,scenario × plan,fulfilled,float64,pairs,Fulfilled
+scenario_results,scenario × plan,production_pkr,float64,PKR,Production pkr
+scenario_results,scenario × plan,freight_pkr,float64,PKR,Freight pkr
+scenario_results,scenario × plan,handling_pkr,float64,PKR,Handling pkr
+scenario_results,scenario × plan,fixed_pkr,float64,PKR,Fixed pkr
+scenario_results,scenario × plan,cycle_hold_pkr,float64,PKR,Cycle hold pkr
+scenario_results,scenario × plan,safety_hold_pkr,float64,PKR,Safety hold pkr
+scenario_results,scenario × plan,total_pkr,float64,PKR,Total pkr
+scenario_results,scenario × plan,fill_rate,float64,see field definition,Fill rate
+scenario_results,scenario × plan,pkr_per_pair,float64,PKR,Pkr per pair
+scenario_results,scenario × plan,annualized_pkr,float64,PKR,Annualized pkr
+scenario_results,scenario × plan,open_dcs,object,see field definition,Open dcs
+scenario_results,scenario × plan,setup_cash_pkr,int64,PKR,Setup cash pkr
+scenario_results,scenario × plan,status,object,see field definition,Status
+sensitivity,driver × level,driver,object,see field definition,Driver
+sensitivity,driver × level,level,float64,see field definition,Level
+sensitivity,driver × level,open_dcs,object,see field definition,Open dcs
+sensitivity,driver × level,annualized_pkr,float64,PKR,Annualized pkr
+sensitivity,driver × level,baseline_annualized_pkr,float64,PKR,Baseline annualized pkr
+sensitivity,driver × level,fill_rate,float64,see field definition,Fill rate
+sensitivity,driver × level,baseline_fill,float64,see field definition,Baseline fill
+sensitivity,driver × level,annual_savings_like_for_like,float64,see field definition,Annual savings like for like
+sensitivity,driver × level,status,object,see field definition,Status
+shipments,delivered order line,shipment_id,object,see field definition,Shipment id
+shipments,delivered order line,order_id,object,see field definition,Order id
+shipments,delivered order line,batch,object,see field definition,Batch
+shipments,delivered order line,lane,object,see field definition,Lane
+shipments,delivered order line,sku,object,see field definition,Sku
+shipments,delivered order line,zone,object,see field definition,Zone
+shipments,delivered order line,month,object,see field definition,Month
+shipments,delivered order line,dispatch,object,see field definition,Dispatch
+shipments,delivered order line,promised,object,see field definition,Promised
+shipments,delivered order line,delivered,object,see field definition,Delivered
+shipments,delivered order line,quantity_pairs,int64,pairs,Quantity pairs
+shipments,delivered order line,gross_tonne,float64,metric tonne,Gross tonne
+shipments,delivered order line,freight_pkr,float64,PKR,Freight pkr
+shipments,delivered order line,damage_pairs,int64,pairs,Damage pairs
+shipments,delivered order line,on_time,int64,see field definition,On time
+shipments,delivered order line,otif,int64,see field definition,Otif
+shipments,delivered order line,provenance,object,see field definition,Provenance
+shipment_batches,consolidated delivery batch,batch,object,see field definition,Batch
+shipment_batches,consolidated delivery batch,month,object,see field definition,Month
+shipment_batches,consolidated delivery batch,lane,object,see field definition,Lane
+shipment_batches,consolidated delivery batch,pairs,int64,pairs,Pairs
+shipment_batches,consolidated delivery batch,slot_count,int64,see field definition,Slot count
+shipment_batches,consolidated delivery batch,slot_capacity_pairs,int64,pairs,Slot capacity pairs
+shipment_batches,consolidated delivery batch,freight_pkr,float64,PKR,Freight pkr
+demand_monthly,month × SKU × zone,month,object,see field definition,Month
+demand_monthly,month × SKU × zone,sku,object,see field definition,Sku
+demand_monthly,month × SKU × zone,zone,object,see field definition,Zone
+demand_monthly,month × SKU × zone,unconstrained_pairs,int64,pairs,Unconstrained pairs
+demand_monthly,month × SKU × zone,fulfilled_pairs,int64,pairs,Fulfilled pairs
+demand_monthly,month × SKU × zone,seasonality,float64,see field definition,Seasonality
+demand_monthly,month × SKU × zone,event_flag,object,see field definition,Event flag
+demand_monthly,month × SKU × zone,provenance,object,see field definition,Provenance
+shipment_fact,delivered order line,shipment_id,object,see field definition,Shipment id
+shipment_fact,delivered order line,order_id,object,see field definition,Order id
+shipment_fact,delivered order line,batch,object,see field definition,Batch
+shipment_fact,delivered order line,lane,object,see field definition,Lane
+shipment_fact,delivered order line,sku,object,see field definition,Sku
+shipment_fact,delivered order line,zone,object,see field definition,Zone
+shipment_fact,delivered order line,month,object,see field definition,Month
+shipment_fact,delivered order line,dispatch,object,see field definition,Dispatch
+shipment_fact,delivered order line,promised,object,see field definition,Promised
+shipment_fact,delivered order line,delivered,object,see field definition,Delivered
+shipment_fact,delivered order line,quantity_pairs,int64,pairs,Quantity pairs
+shipment_fact,delivered order line,gross_tonne,float64,metric tonne,Gross tonne
+shipment_fact,delivered order line,freight_pkr,float64,PKR,Freight pkr
+shipment_fact,delivered order line,damage_pairs,int64,pairs,Damage pairs
+shipment_fact,delivered order line,on_time,int64,see field definition,On time
+shipment_fact,delivered order line,otif,int64,see field definition,Otif
+shipment_fact,delivered order line,provenance,object,see field definition,Provenance
+shipment_fact,delivered order line,origin,object,see field definition,Origin
+shipment_fact,delivered order line,destination,object,see field definition,Destination
+shipment_fact,delivered order line,mode,object,see field definition,Mode
+shipment_fact,delivered order line,road_km,int64,km,Road km
+shipment_fact,delivered order line,feasible,int64,see field definition,Feasible
+shipment_fact,delivered order line,lead_days,int64,days,Lead days
+shipment_fact,delivered order line,service_restriction,object,see field definition,Service restriction
+shipment_fact,delivered order line,monthly_fleet_pairs,int64,pairs,Monthly fleet pairs
+shipment_fact,delivered order line,leg,object,see field definition,Leg
+shipment_fact,delivered order line,provenance_lane,object,see field definition,Provenance lane
+shipment_fact,delivered order line,seasonality,float64,see field definition,Seasonality
+shipment_fact,delivered order line,event_flag,object,see field definition,Event flag
+shipment_fact,delivered order line,tonne_km,float64,tonne-km,Tonne km
+independent_checks,independent check,check,object,see field definition,Check
+independent_checks,independent check,expected,float64,see field definition,Expected
+independent_checks,independent check,observed,float64,see field definition,Observed
+independent_checks,independent check,delta,float64,see field definition,Delta
+independent_checks,independent check,result,object,see field definition,Result

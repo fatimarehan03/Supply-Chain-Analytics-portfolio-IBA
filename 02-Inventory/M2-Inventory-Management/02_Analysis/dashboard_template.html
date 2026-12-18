@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nishat Mills inventory decisions | Fatima Rehan</title>
+<style>
+:root{--navy:#142f48;--ink:#203749;--muted:#52697b;--floor:#edf3f7;--rule:#d8e3ec;--green:#146957;--blue:#235e97;--orange:#a34c1f;--mint:#e6f4ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--floor);color:var(--ink);font:14px/1.49 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,.head{max-width:1440px;margin:auto}
+header{background:var(--navy);color:white;padding:25px clamp(17px,4vw,54px)}
+.strap{color:#bcd9e9;font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:750}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,4vw,45px);letter-spacing:-.04em;line-height:1.13;margin:6px 0}
+h2{font-size:19px;letter-spacing:-.018em;margin-bottom:4px}
+h3{font-size:14px;margin-bottom:5px}
+.scope{color:#dcecf7;font-size:13px}
+.disclose{color:#d5e7f5;font-size:11px;margin-top:10px}
+main{padding:19px clamp(12px,3vw,36px) 38px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+button,select{font:inherit;max-width:100%;border-radius:6px;border:1px solid #b7cbd9;background:white;color:var(--navy);padding:6px 10px}
+button{cursor:pointer}
+button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy);font-weight:730}
+button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #31a58c;outline-offset:2px}
+.toolbar{margin-bottom:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.control{display:grid;gap:4px}
+label,.sub,.caption{color:var(--muted);font-size:12px}
+.readout,.kpis,.dual{display:grid;gap:13px;margin-bottom:14px}
+.kpis{grid-template-columns:repeat(4,1fr)}
+.dual{grid-template-columns:1.1fr 1fr}
+.card,.metric{background:white;border-radius:9px;border:1px solid var(--rule);min-width:0}
+.card{padding:14px 16px;margin-bottom:14px}
+.dual .card{margin-bottom:0}
+.metric{padding:13px}
+.metric .val{font-weight:740;font-size:clamp(20px,2.5vw,31px);letter-spacing:-.035em;line-height:1.24}
+.action{background:var(--mint);border-color:#b8dccc;margin-bottom:14px}
+.action h2{color:var(--green)}
+.scroll{overflow:auto;max-height:398px}
+table{border-collapse:collapse;width:100%;font-size:12px;line-height:1.38}
+th,td{padding:6px 8px;text-align:left;border-bottom:1px solid #e3eaf1;vertical-align:top}
+th{background:var(--pale,#f0f5fa);color:var(--muted);font-size:11px;position:sticky;top:0;font-weight:720}
+.numeric{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.mark{background:#e9f5ef}
+.chart{position:relative;margin-top:5px}
+canvas{display:block;width:100%;height:215px}
+.tooltip{position:absolute;top:8px;background:var(--navy);color:white;border-radius:6px;padding:7px 10px;pointer-events:none;font-size:11px}
+.leg{display:flex;gap:12px;flex-wrap:wrap;margin:5px 0 3px;color:var(--muted);font-size:11px}
+.key{display:inline-block;width:11px;height:7px;border-radius:2px;margin-right:4px}
+.empty{color:var(--muted);padding:8px 0}
+.alert{color:#862d19}
+small{font-size:11px}
+footer{color:var(--muted);font-size:12px}
+@media(max-width:830px){.dual{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:450px){.card{padding:10px}.metric{padding:9px}canvas{height:170px}}
+@media print{nav,.toolbar{display:none}.card,.metric{break-inside:avoid}header,.action{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="head">
+<p class="strap">IBA Karachi · MGT-353 · Portfolio Milestone 2</p>
+<h1>Denim inventory and replenishment</h1>
+<p class="scope">Nishat Mills Limited (NML) · W32 × L32 dark-indigo jeans · Fatima Rehan · ERP 29142</p>
+<p class="disclose" id="disclose"></p>
+</div></header>
+<main>
+<nav aria-label="Management views">
+<button data-role="manager" aria-pressed="true">Inventory Manager</button>
+<button data-role="coo" aria-pressed="false">COO</button>
+<button data-role="ceo" aria-pressed="false">CEO</button>
+</nav>
+<div class="toolbar" id="tools"></div>
+<section id="kpis" class="kpis" aria-label="Key indicators"></section>
+<section class="card action"><h2 id="actionTitle"></h2><p id="actionText"></p></section>
+<div class="dual">
+<section class="card"><h2 id="trendTitle"></h2><p class="caption" id="trendInfo"></p><div class="chart"><canvas tabindex="0" id="trend" aria-label="Selected inventory trend" role="img"></canvas><div class="tooltip" hidden></div></div><div id="legend" class="leg"></div></section>
+<section class="card"><h2 id="rightTitle"></h2><p class="caption" id="rightInfo"></p><div class="scroll"><table id="right"></table></div></section>
+</div>
+<section class="card"><h2 id="lowerTitle"></h2><p class="caption" id="lowerInfo"></p><div class="scroll"><table id="lower"></table></div></section>
+<footer>Dates use calendar days. Inventory position = on hand + on order − backorders. Financial values are in PKR.</footer>
+</main>
+<script type="application/json" id="data">__EXTRA_DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("data").textContent);
+const $=id=>document.getElementById(id);
+const fg=data.items.find(r=>r.abc==="FG").sku;
+const c={blue:"#235e97",green:"#146957",brown:"#a34c1f",gray:"#52697b",grid:"#d8e3ec"};
+const num=(x,d=0)=>x===null||x===undefined?"—":Number(x).toLocaleString("en-GB",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=x=>x===null||x===undefined?"—":num(x*100,1)+"%";
+const mil=x=>"PKR "+num(x/1e6,2)+"m";
+const sum=(a,k)=>a.reduce((x,o)=>x+o[k],0);
+const day=s=>new Date(s+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+const titleCase=s=>s.replaceAll("_"," ").toLowerCase().replace(/^./,v=>v.toUpperCase());
+const inputs={manager:{site:"All",tier:"All",item:"DM-DENIM"},coo:{period:"84",policy:"Both"},ceo:{scenario:"Base",measure:"Inventory value"}};
+let role="manager",draw;
+$("disclose").textContent=data.validation.disclosure;
+const set=(id,txt)=>{$(id).textContent=txt;};
+function select(label,k,options){
+ const wrap=document.createElement("div");wrap.className="control";
+ const s=document.createElement("select");s.id="choice-"+k;
+ const l=document.createElement("label");l.htmlFor=s.id;l.textContent=label;
+ for(const [key,name] of options)s.add(new Option(name,key));
+ s.value=inputs[role][k];
+ s.addEventListener("change",()=>{inputs[role][k]=s.value;render();$("choice-"+k)?.focus();});
+ wrap.append(l,s);$("tools").append(wrap);
+}
+function choices(xs){return xs.map(v=>[v,v]);}
+function metrics(rows){
+ $("kpis").replaceChildren();
+ for(const [a,b,d] of rows){
+  const box=document.createElement("div");box.className="metric";
+  for(const [i,v] of [a,b,d].entries()){const x=document.createElement("div");x.className=i===1?"val":"sub";x.textContent=v;box.append(x);}
+  $("kpis").append(box);
+ }
+}
+function table(id,columns,rows,marked=-1){
+ const t=$(id);t.replaceChildren();
+ const h=t.createTHead().insertRow();
+ columns.forEach(([label,n])=>{const x=document.createElement("th");x.scope="col";x.textContent=label;if(n)x.className="numeric";h.append(x);});
+ const b=t.createTBody();
+ if(!rows.length){const row=b.insertRow();const x=row.insertCell();x.colSpan=columns.length;x.textContent="No records for this selection.";return;}
+ rows.forEach((arr,i)=>{const r=b.insertRow();if(i===marked)r.className="mark";
+  arr.forEach((val,j)=>{const el=r.insertCell();el.textContent=val;if(columns[j][1])el.className="numeric";});
+ });
+}
+function lines(rows,series,yformat){
+ const el=$("trend"), tip=el.nextElementSibling, ctx=el.getContext("2d");
+ const width=Math.round(el.getBoundingClientRect().width),height=Math.round(el.getBoundingClientRect().height);
+ if(!width||!height)return;
+ const ratio=window.devicePixelRatio||1;
+ el.width=width*ratio;el.height=height*ratio;ctx.scale(ratio,ratio);
+ if(!rows.length){$("legend").replaceChildren();el.onpointermove=null;el.onkeydown=null;return;}
+ const L=56,R=width-13,T=11,B=height-28;
+ const mx=Math.max(1,...rows.flatMap(r=>series.map(s=>r[s.k])))*1.07;
+ const x=i=>L+(R-L)*i/Math.max(1,rows.length-1), y=v=>B-(B-T)*v/mx;
+ ctx.font="11px system-ui";
+ for(let i=0;i<=4;i++){
+   const v=mx*i/4;
+   ctx.lineWidth=1;ctx.strokeStyle=c.grid;ctx.beginPath();ctx.moveTo(L,y(v));ctx.lineTo(R,y(v));ctx.stroke();
+   ctx.fillStyle=c.gray;ctx.textAlign="right";ctx.fillText(yformat(v),L-6,y(v)+4);
+ }
+ series.forEach(s=>{
+  ctx.strokeStyle=s.color;ctx.lineWidth=2;ctx.beginPath();
+  rows.forEach((r,i)=>i?ctx.lineTo(x(i),y(r[s.k])):ctx.moveTo(x(i),y(r[s.k])));
+  ctx.stroke();
+ });
+ const xs=[0,1/3,2/3,1].map(r=>Math.round((rows.length-1)*r));
+ for(const [index,i] of xs.entries()){ctx.textAlign=index===0?"left":index===3?"right":"center";ctx.fillText(day(rows[i].date),x(i),height-7);}
+ $("legend").replaceChildren();for(const s of series){const e=document.createElement("span"),sw=document.createElement("span");sw.className="key";sw.style.background=s.color;e.append(sw,s.name);$("legend").append(e);}
+ const reveal=i=>{
+  tip.replaceChildren();
+  let xline=document.createElement("strong");xline.textContent=rows[i].date;tip.append(xline);
+  for(const s of series){let l=document.createElement("div");l.textContent=s.name+" "+yformat(rows[i][s.k]);tip.append(l);}
+  tip.hidden=false;tip.style.left=Math.max(0,Math.min(x(i)+8,width-tip.offsetWidth))+"px";
+ };
+ let i=0;
+ el.onpointermove=e=>{i=Math.max(0,Math.min(rows.length-1,Math.round((e.offsetX-L)/(R-L)*(rows.length-1))));reveal(i);};
+ el.onpointerleave=()=>{tip.hidden=true;};
+ el.onblur=()=>{tip.hidden=true;};
+ el.onkeydown=e=>{if(e.key==="Escape"){tip.hidden=true;return;}if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();i=Math.max(0,Math.min(rows.length-1,i+(e.key==="ArrowLeft"?-1:1)));reveal(i);}};
+}
+function manager(p){
+ select("Stock location","site",[["All","All sites"],["NML-GAR-01","Garment stores"],["NML-EXP-01","Export warehouse"]]);
+ select("ABC class","tier",choices(["All","A","B","C","FG"]));
+ const scoped=data.items.filter(r=>(p.site==="All"||r.site===p.site)&&(p.tier==="All"||r.abc===p.tier));
+ if(!scoped.some(r=>r.sku===p.item))p.item=scoped[0]?.sku||"";
+ if(scoped.length)select("Item trend","item",scoped.map(r=>[r.sku,r.sku]));
+ metrics([["SKU/location records",num(scoped.length),"Latest position, 4 Oct 2026"],
+ ["At or below proposed ROP",num(scoped.filter(r=>r.below_rop).length),"Rank using criticality and age"],
+ ["Closing inventory value",mil(sum(scoped,"working_capital")),"Matched SKU/site filters"],
+ ["Aged stock >90 days",mil(sum(scoped,"aged_value")),"FIFO estimate at 4 Oct"]]);
+ set("actionTitle","Protect shade-lot availability before releasing the next cut");
+ set("actionText","Pilot the denim trigger at 3,743 m with a 1,600 m lot. Release against inventory position. Check shade approval and weekday capacity before committing supply; use a spare floor for intermittent MRO.");
+ const current=scoped.find(r=>r.sku===p.item);
+ set("trendTitle",current?current.sku+" inventory position":"Inventory position");
+ set("trendInfo",current?current.name+" · "+current.uom+" · weekly baseline snapshots":"Select a site and class with matching items.");
+ const plot=(data.item_trends[p.item]||[]).map(r=>({...r,target:current.rop}));
+ draw=()=>lines(plot,[{k:"balance",name:"Position",color:c.blue},{k:"target",name:"Proposed ROP",color:c.green}],v=>num(v));
+ set("rightTitle","Aging and replenishment alerts");set("rightInfo","Stock as of 4 October · ordered by aged value.");
+ table("right",[["SKU"],["Alert"],["Aged PKR",1],["Stockout days",1]],scoped.filter(r=>r.below_rop||r.aged_value||r.slow_mover)
+  .sort((a,b)=>b.aged_value-a.aged_value).map(r=>[r.sku,[r.below_rop?"ROP":null,r.slow_mover?"Slow mover":null,r.aged_value?"Aged":null].filter(Boolean).join(" · "),num(r.aged_value),num(r.stockout_days)]));
+ set("lowerTitle","SKU inventory, risk and order action");set("lowerInfo","Turnover and days of supply use the last 365 days. FG ROP is advisory.");
+ table("lower",[["SKU"],["UOM"],["ABC/XYZ"],["Volatility CV",1],["Position",1],["ROP now",1],["ROP proposed",1],["Safety stock",1],
+  ["EOQ",1],["Feasible lot",1],["Turns",1],["Days supply",1]],scoped.map(r=>[r.sku,r.uom,r.abc+"/"+r.xyz,num(r.cv,2),
+    num(r.position,1),num(r.current_rop),num(r.rop),num(r.safety_stock),num(r.eoq),num(r.lot),num(r.turns,1),num(r.days_supply,0)]));
+}
+function coo(p){
+ select("Holdout window","period",[["28","Last 28 days"],["84","Last 84 days"],["182","Full 182 days"]]);
+ select("Policy view","policy",choices(["Both","Baseline","Improved"]));
+ const n=Number(p.period),base=data.baseline_daily.slice(-n),next=data.improved_daily.slice(-n),focus=p.policy==="Baseline"?base:next;
+ metrics([["Customer unit fill",pct(sum(focus,"fulfilled")/sum(focus,"orders")),p.policy==="Baseline"?"Baseline":"Improved"],
+ ["Finished stockout days",num(sum(focus,"finished_stockout")),n+" calendar days"],
+ ["Production gap",num(sum(focus,"production_gap"))+" pairs","Shortfall against same-day plan"],
+ ["Line load",pct(sum(focus,"made")/(155*n)),"155 pairs/day illustrative max"]]);
+ set("actionTitle","Escalate material bottlenecks before the buyer cut-off");
+ set("actionText","Review shade lots and critical trims at the daily production meeting. If lead times rise by 30%, the improved modeled fill falls to 97.0%. Ask Procurement for a recovery date when the next cut is exposed.");
+ set("trendTitle","Production interrupted by material shortages");
+ set("trendInfo","Pairs per day blocked against scheduled line output.");
+ const plot=base.map((r,i)=>({date:r.date,baseline:r.production_gap,improved:next[i].production_gap}));
+ const ss=[{k:"baseline",name:"Baseline gap",color:c.brown},{k:"improved",name:"Improved gap",color:c.green}]
+  .filter((r,i)=>p.policy==="Both"||i===(p.policy==="Baseline"?0:1));
+ draw=()=>lines(plot,ss,v=>num(v));
+ set("rightTitle","Material constraints");set("rightInfo","Days where material could not cover its own requirement. One day can have multiple bottlenecks.");
+ const count={};for(const r of focus)for(const m of r.blockers.split(",").filter(Boolean))count[m]=(count[m]||0)+1;
+ table("right",[["Material"],["Constraint days",1],["Lead days",1],["On-time POs",1]],
+  Object.entries(count).sort((a,b)=>b[1]-a[1]).map(([m,n])=>{let s=data.suppliers.find(x=>x.material===m);return[m,num(n),num(s?.historical_actual_lead_days||null,1),pct(s?.on_time_completion_rate===""?null:s?.on_time_completion_rate)];}));
+ set("lowerTitle","Escalation log");set("lowerInfo","Most recent affected days in the selected policy and time window. Site values are end-of-day snapshots.");
+ table("lower",[["Date"],["Order pairs",1],["Lost pairs",1],["Production gap",1],["Garment store PKR",1],["Export DC PKR",1],["Materials to check"]],
+  focus.filter(r=>r.lost||r.production_gap).slice(-15).reverse().map(r=>[r.date,num(r.orders),num(r.lost),num(r.production_gap),num(r.garment_value??null),num(r.export_value??null),r.blockers||"Line capacity / available finished stock"]));
+}
+function ceo(p){
+ select("Scenario","scenario",choices([...new Set(data.cases.map(r=>r.scenario))]));
+ select("Trend view","measure",choices(["Inventory value","Cumulative relevant cost"]));
+ const cases=data.cases.filter(r=>r.scenario===p.scenario);
+ const [b,i]=cases;
+ const turns=i.finished_issue_value_PKR/i.avg_inventory_value_PKR*365/182;
+ metrics([["Improved fill rate",pct(i.fill_rate),"Baseline "+pct(b.fill_rate)],["Improved working capital",mil(i.avg_inventory_value_PKR),"Average stock at cost"],
+  ["Avoided stockout exposure",mil(b.shortage_exposure_PKR-i.shortage_exposure_PKR),"At PKR 650 / lost pair"],
+  ["Annualized system turns",num(turns,1)+"×",num(365/turns,0)+" days of inventory"]]);
+ set("actionTitle","Stage the additional working capital against service gains");
+ set("actionText","Pilot critical-component replenishment with a PKR 1.91m average-stock increase at base. The 90% target used less cash with the same realized base fill, so test it on later weeks before relaxing the critical-component targets.");
+ const isCash=p.measure==="Inventory value";
+ set("trendTitle",isCash?"Working capital through the holdout":"Base case relevant cost through the holdout");
+ set("trendInfo","Daily base-case comparison · scenario-specific totals appear in the table.");
+ let totalB=0,totalI=0;
+ const plot=data.baseline_daily.map((x,j)=>{let z=data.improved_daily[j];
+  totalB+=x.holding_cost_PKR+x.ordering_cost_PKR+650*x.lost;
+  totalI+=z.holding_cost_PKR+z.ordering_cost_PKR+650*z.lost;
+  return {date:x.date,base:isCash?x.inventory_value_PKR:totalB,improved:isCash?z.inventory_value_PKR:totalI};
+ });
+ draw=()=>lines(plot,[{k:"base",name:"Baseline",color:c.brown},{k:"improved",name:"Improved",color:c.green}],v=>num(v/1e6,1)+"m");
+ set("rightTitle",p.scenario+" decision comparison");set("rightInfo","182-day comparison, same demand path between policies.");
+ table("right",[["Measure"],["Baseline",1],["Improved",1]],
+  [["Fill rate",pct(b.fill_rate),pct(i.fill_rate)],["Stockout days",num(b.stockout_days),num(i.stockout_days)],["Average stock PKR",num(b.avg_inventory_value_PKR),num(i.avg_inventory_value_PKR)],["Relevant cost PKR",num(b.total_relevant_cost_PKR),num(i.total_relevant_cost_PKR)],["Lost pairs",num(b.lost_pairs),num(i.lost_pairs)]]);
+ set("lowerTitle","Scenario sensitivity");set("lowerInfo","Pilot thresholds can reverse with lower lost-sale contribution or a tighter working capital limit.");
+ const list=[...new Set(data.cases.map(r=>r.scenario))];
+ table("lower",[["Scenario"],["Baseline fill",1],["Improved fill",1],["Baseline cost PKR",1],["Improved cost PKR",1],["Incremental cash PKR",1]],
+  list.map(n=>{const [b,i]=data.cases.filter(r=>r.scenario===n);return[n,pct(b.fill_rate),pct(i.fill_rate),num(b.total_relevant_cost_PKR),num(i.total_relevant_cost_PKR),num(i.avg_inventory_value_PKR-b.avg_inventory_value_PKR)]}),list.indexOf(p.scenario));
+}
+function render(){
+ $("tools").replaceChildren();
+ $("trend").nextElementSibling.hidden=true;
+ document.querySelectorAll("[data-role]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.role===role)));
+ ({manager,coo,ceo})[role](inputs[role]);
+ draw();
+}
+document.querySelectorAll("[data-role]").forEach(b=>b.addEventListener("click",()=>{role=b.dataset.role;render();}));
+window.addEventListener("resize",()=>draw());
+render();
+</script>
+</body>
+</html>

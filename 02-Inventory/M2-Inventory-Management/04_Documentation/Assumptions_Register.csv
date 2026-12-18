@@ -1,0 +1,15 @@
+assumption_id,input,low,base,high,unit,scope_and_provenance
+AS-01,Net denim marker length,1.15,1.25,1.38,m per cut garment,ASSUMED from width and selected one-size marker
+AS-02,Denim cutting yield,85,87.5,90,percent,ASSUMED midpoint informed by the Pakistani comparator in E-07
+AS-03,Final first-pass yield,96,97.5,99,percent,ASSUMED at wash and final quality gate
+AS-04,Affordable service target,90,98,98,percent,ASSUMED risk tier; medium uses 95 and low uses 90 at base
+AS-05,Operating line capacity,125,155,185,pairs per calendar day,ASSUMED base held constant in all delivered runs
+AS-06,Buyer carton pack,16,20,25,pairs per carton,ASSUMED base 20; verify loading guideline and pack dimensions
+AS-07,Base holding charge,16,20,24,percent of stock value per year,ASSUMED storage separately adds 4 percentage points
+AS-08,Lost sale exposure,40,650,1000,PKR per unfilled finished pair,ASSUMED and sensitivity threshold; financial scenarios use 650
+AS-09,FG conversion value add,400,540,700,PKR per finished pair,ASSUMED stock valuation increment over stocked inputs
+AS-10,Denim disruption severity,7,11,15,extra calendar days,ASSUMED add 11 days to denim and metal supplier orders during shock window
+AS-11,Latent demand uplift for tagged weeks,0,15,25,percent of weekly bookings,ASSUMED 15 percent for inventory generation
+AS-12,Opening finished stock,150,250,350,pairs,ASSUMED consistent with Milestone 1 planning premise
+AS-13,Late lead-time multiplier,1,1.3,1.5,ratio,ASSUMED stress setting; first 30 percent increase modelled
+AS-14,Heterogeneous unit cost lead time and pack,Material master,Material master,Material master,varies by material,ASSUMED row-specific stock limits and parameters are in 00_BOM/material_master.csv and 01_Data/costs_and_policy.csv

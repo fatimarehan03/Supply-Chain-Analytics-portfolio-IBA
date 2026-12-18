@@ -1,0 +1,5 @@
+﻿check,inputs,independent_result,model_result,status
+Denim reorder point,"d=180.45768448, L=13.46666667, sigma d=55.30776703, sigma L=3.35658557, z=2.05374891",3743,3743,PASS
+Denim EOQ,"D=65867.05483384, S=4200, H=223.2000",1574.442014,1574.442014,PASS
+Baseline holdout fill,12264 / 18341,0.6686658306526362,0.6686658306526362,PASS
+Denim coefficient,1.25 / 0.875 / 0.975,1.465201,1.465201,PASS

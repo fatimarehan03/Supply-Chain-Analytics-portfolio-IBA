@@ -1,0 +1,7 @@
+﻿bucket,PKR_per_finished_pair,PKR_per_1000_pairs,in_direct_material_cost,scope
+Direct material,1423.29,1423293.55,Yes,Consumption-based estimate
+Direct trim,291.05,291051.54,Yes,Consumption-based estimate
+Packaging,49.14,49135.43,Yes,Consumption-based estimate
+Process consumable,8.28,8282.05,No,Consumption-based estimate
+Direct materials and packaging,1763.48,1763480.53,Total,"Excludes process consumables, MRO and conversion costs"
+Stocked planned inputs,1771.76,1771762.58,Combined,Direct plus wash consumables; excludes conversion

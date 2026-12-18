@@ -1,0 +1,18 @@
+﻿bom_id,version,finished_pairs,material_id,name,class,uom,gross_per_pair,gross_qty,purchase_qty_if_zero_on_hand,unit_cost_PKR,consumed_cost_PKR
+NML-BOM-MJ-001,1.0,1000,DM-DENIM,"Rigid dark-indigo 100% cotton denim, 1.50 m usable width",Direct material,m,1.465201,1465.201,1500,930,1362637.36
+NML-BOM-MJ-001,1.0,1000,DM-POCKET,Natural cotton pocketing,Direct material,m,0.242625,242.625,260,250,60656.19
+NML-BOM-MJ-001,1.0,1000,TR-ZIP,"Metal jeans zipper, nominal 18 cm",Direct trim,pc,1.036001,1036.001,1100,110,113960.11
+NML-BOM-MJ-001,1.0,1000,TR-BUTTON,Jeans tack-button assembly,Direct trim,set,1.036001,1036.001,1100,24,24864.02
+NML-BOM-MJ-001,1.0,1000,TR-RIVET,Jeans rivet assembly,Direct trim,set,6.216006,6216.006,6300,9,55944.06
+NML-BOM-MJ-001,1.0,1000,TR-THREAD,Polyester sewing thread,Direct trim,m,160.25641,160256.41,165000,0.2,32051.28
+NML-BOM-MJ-001,1.0,1000,TR-CARE,Care and composition label,Direct trim,pc,1.036001,1036.001,1100,11,11396.01
+NML-BOM-MJ-001,1.0,1000,TR-BRAND,Buyer-approved brand label,Direct trim,pc,1.036001,1036.001,1100,17,17612.02
+NML-BOM-MJ-001,1.0,1000,TR-SIZE,W32 × L32 size label,Direct trim,pc,1.036001,1036.001,1100,6,6216.01
+NML-BOM-MJ-001,1.0,1000,TR-PATCH,Waistband patch,Direct trim,pc,1.036001,1036.001,1100,28,29008.03
+NML-BOM-MJ-001,1.0,1000,PK-TAG,Hangtag and loop assembly,Packaging,set,1.010101,1010.101,1100,16,16161.62
+NML-BOM-MJ-001,1.0,1000,PK-BAG,Individual garment bag,Packaging,pc,1.010101,1010.101,1100,18,18181.82
+NML-BOM-MJ-001,1.0,1000,PK-CTN,"Corrugated export carton, 20 pairs",Packaging,pc,0.05,50,50,280,14000
+NML-BOM-MJ-001,1.0,1000,PK-CASELBL,Carton label,Packaging,pc,0.05,50,100,12,600
+NML-BOM-MJ-001,1.0,1000,PK-TAPE,Carton sealing tape,Packaging,m,0.06,60,300,3.2,192
+NML-BOM-MJ-001,1.0,1000,IC-DETERGENT,Rinse-wash detergent stock allowance,Process consumable,kg,0.012308,12.308,25,390,4800
+NML-BOM-MJ-001,1.0,1000,IC-SOFTENER,Finishing softener stock allowance,Process consumable,kg,0.007179,7.179,25,485,3482.05

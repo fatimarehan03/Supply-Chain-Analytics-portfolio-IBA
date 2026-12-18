@@ -1,0 +1,32 @@
+﻿component_id,supplier_category,sourcing_type,lead_time_days,MOQ,criticality,status,provenance_tag
+WARP,Cotton yarn,Buy,14,500,High,Active,ASSUMED
+WEFT,Cotton yarn,Buy,14,500,High,Active,ASSUMED
+INDIGO,Dye supplier,Buy,21,25,High,Active,ASSUMED
+POCKET,Pocketing mill,Buy,14,100,Medium,Active,ASSUMED
+THREAD,Thread supplier,Buy,7,5000,Medium,Active,ASSUMED
+ZIP,Hardware supplier,Buy,14,1000,High,Active,ASSUMED
+BUTTON,Hardware supplier,Buy,14,1000,High,Active,ASSUMED
+RIVET,Hardware supplier,Buy,14,1000,High,Active,ASSUMED
+SIZE,Label and tag printer,Buy,10,1000,High,Active,ASSUMED
+CARE,Label and tag printer,Buy,10,1000,High,Active,ASSUMED
+TAG,Label and tag printer,Buy,10,1000,Medium,Active,ASSUMED
+BAG,Packaging supplier,Buy,7,1000,Medium,Active,ASSUMED
+CARTON,Packaging supplier,Buy,7,100,Medium,Active,ASSUMED
+DENIM_ALT,Denim mill,Buy candidate,,,,Inactive,ASSUMED
+ZIP_ALT,Hardware supplier,Buy candidate,,,,Inactive,ASSUMED
+POCKET_ALT,Pocketing mill,Buy candidate,,,,Inactive,ASSUMED
+BAG_ALT,Packaging supplier,Buy candidate,,,,Inactive,ASSUMED
+CARTON_ALT,Packaging supplier,Buy candidate,,,,Inactive,ASSUMED
+SIZE_AGENT,Process chemicals,Buy,,,,Reference,ASSUMED
+DYE_AUX,Process chemicals,Buy,,,,Reference,ASSUMED
+WASH_AUX,Process chemicals,Buy,,,,Reference,ASSUMED
+TEST_EXT,Testing provider,Service,,,,Reference,ASSUMED
+WASH_EXT,Laundry provider,Service,,,,Reference,ASSUMED
+LOOM_BELT,Equipment parts supplier,Buy,,,,Illustrative,ASSUMED
+FIN_BEARING,Equipment parts supplier,Buy,,,,Illustrative,ASSUMED
+CUT_BLADE,Equipment parts supplier,Buy,,,,Illustrative,ASSUMED
+NEEDLE,Equipment parts supplier,Buy,,,,Illustrative,ASSUMED
+SEW_HOOK,Equipment parts supplier,Buy,,,,Illustrative,ASSUMED
+PRESS_DIE,Equipment parts supplier,Buy,,,,Illustrative,ASSUMED
+WASH_SEAL,Equipment parts supplier,Buy,,,,Illustrative,ASSUMED
+DRY_BELT,Equipment parts supplier,Buy,,,,Illustrative,ASSUMED

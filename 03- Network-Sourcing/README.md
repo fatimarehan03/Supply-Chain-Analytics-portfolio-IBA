@@ -1,2 +1,39 @@
-#Network and Sourcing Analytics
-Supply Network, Procurement, and Sourcing Analytics.
+# Network and Sourcing Analytics
+
+Distribution network design and procurement analytics for MGT-353. Both milestones use the same Nishat Mills denim SKU and the approved BOM v1.0 from Milestone 2.
+
+> Illustrative models built from public information and synthetic data. Not company internal data.
+
+## Portfolio Milestone 3: Distribution Network Optimisation
+
+**Folder:** [`M3-Distribution-Network/`](M3-Distribution-Network/)
+**Horizon:** January 2027 to December 2028
+
+### Key finding
+
+Moving the distribution point is worth doing only as a reversible pilot. Shifting from Sheikhupura (D0) to Lahore east (D1) cuts annualised landed cost from PKR 80.055m to PKR 79.743m with all 33,078 annual pairs still covered. That is a 0.4% saving (PKR 311,690 a year, PKR 201,690 in year one after setup), small enough that standby or dual-running charges, which the model excludes, could erase it. The bigger issue is continuity: outage coverage is only 79.8%, so D0 should stay callable as a fallback.
+
+| Open | What it is |
+|---|---|
+| [Management recommendation](M3-Distribution-Network/docs/Management_Recommendation.pdf) | Two-page decision memo |
+| [Dashboards](M3-Distribution-Network/dashboards/) | Distribution, COO and CEO views (download and open in a browser) plus PDF exports and network map |
+| [Excel workbook](M3-Distribution-Network/Nishat_Mills_Milestone_3.xlsx) | Scenario selector, cost reconciliation, PivotTables and sensitivity |
+| [Milestone README](M3-Distribution-Network/README.md) | Folder guide and reproduction steps |
+
+## Portfolio Milestone 4: Procurement and Sourcing Management Analytics
+
+**Folder:** [`M4-Procurement-Sourcing/`](M4-Procurement-Sourcing/)
+**Horizon:** November 2024 to October 2026, as of 31 October 2026
+
+### Key finding
+
+Price is not where this source-to-pay process loses most. Negotiated savings of PKR 44.21m were largely realised (PKR 42.31m), and residual invoice leakage is only PKR 1.21m. The real gap is timing: suppliers deliver on time and in full 51.2% of the time, and only 48.5% of call-offs are ready for the production need, with PKR 60.29m of AP overdue. The recommendation is a gated pilot of a qualified local backup source (55% primary, 45% backup) for denim, metal trims and critical MRO.
+
+Caveat: in the baseline the backup mix only lifts production readiness from 49.1% to 50.7%. Its case rests mainly on supplier-failure and lead-time stress scenarios and on a modeled readiness penalty, so the pilot should be judged on readiness, not price.
+
+| Open | What it is |
+|---|---|
+| [Management recommendation](M4-Procurement-Sourcing/04_Documentation/Management_Recommendation.pdf) | The decision and stress-test table |
+| [Dashboards](M4-Procurement-Sourcing/03_Dashboards/) | Procurement Manager, COO and CEO views (download and open in a browser) plus PDF exports |
+| [Excel workbook](M4-Procurement-Sourcing/Nishat_Mills_Milestone_4.xlsx) | Procurement workbook with audit formulas |
+| [Milestone README](M4-Procurement-Sourcing/README.md) | Folder guide and reproduction steps |
