@@ -13,8 +13,8 @@ Open `05-Capstone/dashboard/Control_Tower.html` from a local copy before the ses
 
 ## Prepared answers to the executive decision challenge
 
-* **Demand +20%:** set sliders to +20% / 0 days. 18 materials at or below ROP (+3), PKR 0.94m more stock in ROP. Release the newly flagged lots first.
-* **Supplier lead time +7 days:** 0% / +7. 19 at or below ROP (+4), PKR 1.58m more ROP stock. Lead time hurts more than demand because σDLT grows with L.
+* **Demand +20%:** set sliders to +20% / 0 days. 19 of 25 raw materials at or below ROP (+1 on the base of 18; the CEO overview's 19 of 26 also counts the finished-goods line), PKR 0.94m more stock in ROP. The item that tips is denim (DM-DENIM), the line-stopping material, so release its lot first.
+* **Supplier lead time +7 days:** 0% / +7. 20 of 25 at or below ROP (+2: denim and thread), PKR 1.58m more ROP stock. Both together: 21 (+3), PKR 2.83m. Lead time hurts more than demand because σDLT grows with L.
 * **Five POs need immediate attention:** Predictive risk → open-lines table (sorted by criticality and need date): PL09652 TR-BUTTON, PL09638 TR-ZIP, PL09642 TR-ZIP, PL09778 TR-SIZE, PL09735 TR-CARE. All are past need; call supplier, confirm dispatch, re-sequence production.
 * **10% inventory reduction target:** slider 10%. Only about PKR 0.015m sits above ROP, so a 10% cut would breach ROP on most items. Recommend: no blanket cut; cut slow movers (MR-WSEAL, MR-DIE) and revisit after readiness improves.
 * **Critical material delay (denim):** denim cover is 6.0 days against a 13.5-day lead time. Expedite the interunit transfer, pull forward the backup source, and protect the A-class SKU.

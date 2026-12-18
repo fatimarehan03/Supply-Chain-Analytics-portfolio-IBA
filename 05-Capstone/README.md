@@ -5,6 +5,15 @@
 
 > Illustrative model built from public information and synthetic data. Not company internal data.
 
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/dashboard/Control_Tower.html"><img src="../assets/thumbs/ct-exec.jpg" alt="Control Tower CEO overview"></a><br><b>Control Tower</b> · <a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/dashboard/Control_Tower.html">open live</a> · <a href="dashboard/Control_Tower.html">offline file</a></td>
+<td width="50%" valign="top"><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/presentation/Capstone_Presentation.html"><img src="../assets/thumbs/deck.jpg" alt="Title slide of the capstone presentation"></a><br><b>Presentation</b> · <a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/presentation/Capstone_Presentation.html">open live</a> · <a href="presentation/Capstone_Presentation.pdf">PDF backup</a></td>
+</tr>
+</table>
+
+[← Portfolio site](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/)
+
 ## Open the control tower
 
 **[▶ Live Control Tower](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/dashboard/Control_Tower.html)** · offline copy: [`dashboard/Control_Tower.html`](dashboard/Control_Tower.html) (download and double-click; no internet or software needed)
@@ -53,9 +62,9 @@ Walk-through with charts: [`notebooks/PO_Delay_Risk_Model.ipynb`](notebooks/PO_D
 
 | Scenario | Effect |
 |---|---|
-| Demand +20% | 18 raw materials at or below ROP (+3); PKR 0.94m more ROP stock |
-| Supplier lead time +7 days | 19 at or below ROP (+4); PKR 1.58m more ROP stock |
-| Both together | 20 at or below ROP (+5); PKR 2.83m more ROP stock |
+| Demand +20% | 19 of 25 raw materials at or below ROP (+1 on a base of 18: denim tips first); PKR 0.94m more ROP stock |
+| Supplier lead time +7 days | 20 at or below ROP (+2: denim and thread); PKR 1.58m more ROP stock |
+| Both together | 21 at or below ROP (+3); PKR 2.83m more ROP stock |
 | Inventory −10% target | Target cut PKR 0.11m, but only PKR 0.015m sits above ROP: cutting 10% now would breach ROP. Fix readiness first |
 | Critical material delay | 11 open high-criticality lines; denim cover only 6.0 days against a 13.5-day lead time |
 | Five POs needing attention | PL09652 TR-BUTTON, PL09638 TR-ZIP, PL09642 TR-ZIP, PL09778 TR-SIZE, PL09735 TR-CARE (all past need date) |
@@ -71,6 +80,7 @@ Walk-through with charts: [`notebooks/PO_Delay_Risk_Model.ipynb`](notebooks/PO_D
 | [`src/make_notebook.py`](src/make_notebook.py) | Rebuilds and executes the ML notebook from the same code |
 | [`outputs/`](outputs/) | Risk registers, model comparison and card, signal ablation, feature importance, lift, inventory actions, supplier ranking, scenarios |
 | [`docs/Capstone_Report.md`](docs/Capstone_Report.md) | Company overview, supply chain map, data integrity, KPI definitions, recommendations and value |
+| [`presentation/Capstone_Presentation.html`](presentation/Capstone_Presentation.html) · [`.pdf`](presentation/Capstone_Presentation.pdf) | Final presentation: 12 slides with speaker notes (press N), keyboard controls, links into each Control Tower tab, and a PDF offline backup |
 | [`docs/Demo_Script.md`](docs/Demo_Script.md) | 20-minute live demo plan and prepared answers for the decision challenge |
 | [`docs/AI_Use_Log.md`](docs/AI_Use_Log.md) | AI assistance disclosure and what was checked |
 
@@ -81,13 +91,15 @@ pip install -r 05-Capstone/requirements.txt
 python 05-Capstone/src/capstone.py            # rebuilds outputs/ and 04-risk-esg/outputs/
 python 05-Capstone/src/build_control_tower.py # rebuilds dashboard/Control_Tower.html
 python 05-Capstone/src/make_notebook.py       # re-executes notebooks/PO_Delay_Risk_Model.ipynb
+python tools/build_site.py                    # redraws site and deck charts; checks slide figures against the data
+node tools/export_deck.js                     # optional: PDF backup of the deck (needs Playwright)
 ```
 
 Run from the repository root (seed 42). The script reads Milestone 2, 3 and 4 files in place, so keep the repository structure intact.
 
 ## Limitations
 
-All transactions are synthetic; the ML model learns the generator's logic, not real supplier behaviour. In this data only the date cushion predicts misses, because the Milestone 4 generator draws QA rejections and delivery noise at random; supplier- and material-specific drivers can only be tested on real ERP history. Every open PO line at the as-of date is already past need, so today's expedite list is rule-based and the model's value is shown by back-test. Scenario ROPs use the normal approximation, which is weak for intermittent MRO spares. To validate with real data, Nishat Mills would need ERP PO history with need dates, receipt and QA timestamps, actual stock positions, and line-stoppage logs.
+All transactions are synthetic; the ML model learns the generator's logic, not real supplier behaviour. In this data only the date cushion predicts misses, because the Milestone 4 generator draws QA rejections and delivery noise at random; supplier- and material-specific drivers can only be tested on real ERP history. Every open PO line at the as-of date is already past need, so today's expedite list is rule-based and the model's value is shown by back-test. Scenarios move Milestone 2's own reorder points by the change the normal approximation gives, which is weak for intermittent MRO spares. To validate with real data, Nishat Mills would need ERP PO history with need dates, receipt and QA timestamps, actual stock positions, and line-stoppage logs.
 
 ## Authorship and AI use
 

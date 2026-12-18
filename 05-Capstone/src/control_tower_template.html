@@ -5,24 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Supply Chain Control Tower · Nishat Mills denim jeans · MGT-353 Capstone</title>
 <meta name="description" content="Integrated supply chain control tower: forecast, inventory, procurement, PO delay prediction, risk and ESG. Illustrative synthetic data.">
+<link rel="icon" href="__FAVICON__">
 <style>
+/*__FONTS__*/
 :root{color-scheme:light;
  --page:#f6f7f9;--surface:#ffffff;--surface-2:#f1f3f6;--ink:#191919;--ink-2:#5c5c5c;--grid:#e7e7e7;--axis:#c2c2c2;--ring:rgba(11,11,11,.10);
- --brand:#12355b;--brand-ink:#ffffff;--focus:#1b64be;
+ --brand:#0b1f3a;--brand-ink:#ffffff;--focus:#1b64be;--stitch:#f47230;
  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s1-soft:#cce3fd;
  --good:#0aac23;--warn:#fbb315;--serious:#f18a59;--crit:#dc3c3d;--good-ink:#006c10;--crit-ink:#b3261e;
  --band:rgba(37,125,224,.07)}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;
  --page:#0b0b0b;--surface:#191919;--surface-2:#222;--ink:#efefef;--ink-2:#a3a3a3;--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.10);
- --brand:#0f2742;--focus:#6aabf1;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s1-soft:#0f4a96;--good-ink:#53c556;--crit-ink:#eb6263;--band:rgba(51,140,237,.10)}}
+ --brand:#071427;--focus:#6aabf1;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s1-soft:#0f4a96;--good-ink:#53c556;--crit-ink:#eb6263;--band:rgba(51,140,237,.10)}}
 :root[data-theme="dark"]{color-scheme:dark;
  --page:#0b0b0b;--surface:#191919;--surface-2:#222;--ink:#efefef;--ink-2:#a3a3a3;--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.10);
- --brand:#0f2742;--focus:#6aabf1;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s1-soft:#0f4a96;--good-ink:#53c556;--crit-ink:#eb6263;--band:rgba(51,140,237,.10)}
+ --brand:#071427;--focus:#6aabf1;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s1-soft:#0f4a96;--good-ink:#53c556;--crit-ink:#eb6263;--band:rgba(51,140,237,.10)}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--page);color:var(--ink)}
+body{margin:0;font:15px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--page);color:var(--ink)}
+h1,h2,h3{font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif;letter-spacing:-.01em}
 a{color:var(--s1)} a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:8px 12px;z-index:10}.skip:focus{left:8px}
-header.top{background:var(--brand);color:var(--brand-ink);padding:18px 24px 0}
+header.top{background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 6px),linear-gradient(160deg,#12305a 0%,var(--brand) 70%);color:var(--brand-ink);padding:18px 24px 0;border-bottom:2px dashed rgba(244,114,48,.7)}
+.top .brand{display:flex;gap:12px;align-items:center;flex:1 1 560px;min-width:0}.top .brand svg{flex:none}
+.top a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .top .row{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
 .top h1{margin:0;font-size:22px;line-height:1.25}
 .top p{margin:4px 0 0;opacity:.85;font-size:13px}
@@ -33,7 +38,7 @@ header.top{background:var(--brand);color:var(--brand-ink);padding:18px 24px 0}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .disclosure{background:#3a2f10;color:#f6e2a6;border-color:#5a4a1a}}
 nav[role=tablist]{display:flex;gap:2px;overflow-x:auto;margin-top:14px}
 nav [role=tab]{font:inherit;font-size:14px;background:transparent;color:inherit;opacity:.8;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;white-space:nowrap}
-nav [role=tab][aria-selected=true]{opacity:1;border-color:#fff;font-weight:600}
+nav [role=tab][aria-selected=true]{opacity:1;border-color:var(--stitch);font-weight:600}
 main{max-width:1320px;margin:0 auto;padding:20px 24px 48px}
 section[role=tabpanel]{display:none}section[role=tabpanel].on{display:block}
 h2{font-size:20px;margin:4px 0 4px}h3{font-size:15px;margin:0 0 2px}
@@ -94,11 +99,14 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
 <a class="skip" href="#main">Skip to dashboard content</a>
 <header class="top">
  <div class="row">
-  <div>
-   <h1>Supply Chain Control Tower</h1>
-   <p id="subtitle"></p>
+  <div class="brand">
+   <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#24589f"/><rect x="6.5" y="6.5" width="51" height="51" rx="10" fill="none" stroke="#f47230" stroke-width="2.2" stroke-dasharray="4 3.2"/><polyline points="15,42 25,33 33,37 48,21" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="21" r="4.2" fill="#ffb48a"/></svg>
+   <div><h1>Supply Chain Control Tower</h1>
+   <p id="subtitle"></p></div>
   </div>
   <div class="tools">
+   <a class="btn" href="../../index.html">← Portfolio</a>
+   <a class="btn" href="../presentation/Capstone_Presentation.html">Presentation</a>
    <button class="btn" id="theme" type="button" aria-pressed="false">Dark mode</button>
    <button class="btn" type="button" onclick="window.print()">Print / PDF</button>
   </div>
@@ -113,7 +121,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
   <button role="tab" id="t-about" aria-controls="p-about" aria-selected="false" tabindex="-1">Method &amp; data</button>
  </nav>
 </header>
-<div class="disclosure" role="note"><strong>Illustrative model built from public information and synthetic data. Not company internal data.</strong> <span id="asof"></span></div>
+<aside class="disclosure" aria-label="Data disclosure"><strong>Illustrative model built from public information and synthetic data. Not company internal data.</strong> <span id="asof"></span></aside>
 <main id="main" tabindex="-1">
 
 <section role="tabpanel" id="p-exec" aria-labelledby="t-exec" class="on">
@@ -174,7 +182,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
 
 <section role="tabpanel" id="p-scn" aria-labelledby="t-scn">
  <h2>Executive decision challenge</h2>
- <p class="lede">Move the sliders to recompute reorder points for every raw material from the Milestone 2 parameters: ROP = d̄·L + z·√(L·σd² + d̄²·σL²). The table shows which items flip into "order now" and the extra stock value required.</p>
+ <p class="lede">Move the sliders to shift each raw material's Milestone 2 reorder point by the change in ROP = d̄·L + z·√(L·σd² + d̄²·σL²). At zero the base matches the CEO overview (18 of 25 raw materials; the 19th reorder item there is the finished-goods line). The table shows which items flip into "order now" and the extra stock value required.</p>
  <div class="card">
   <div class="filters">
    <label for="s-dem">Demand change: <b id="v-dem">+20%</b><input type="range" id="s-dem" min="-30" max="40" step="5" value="20"></label>
@@ -462,7 +470,9 @@ function drawEW() { const b = $("#f-band").value, c = $("#f-crit").value; table(
 $("#f-band").onchange = $("#f-crit").onchange = drawEW;
 
 /* ---------- scenarios ---------- */
-const ropOf = (x, dm, add) => { const d = x.mean_daily * dm, sd = x.sd_daily * dm, L = x.lead_days + add; return d * L + x.z * Math.sqrt(L * sd * sd + d * d * x.lead_sd * x.lead_sd); };
+const ropFormula = (x, dm, add) => { const d = x.mean_daily * dm, sd = x.sd_daily * dm, L = x.lead_days + add; return d * L + x.z * Math.sqrt(L * sd * sd + d * d * x.lead_sd * x.lead_sd); };
+// Base = Milestone 2's reorder point (matches the CEO overview); scenarios move it by the formula's change.
+const ropOf = (x, dm, add) => x.rop + (ropFormula(x, dm, add) - ropFormula(x, 1, 0));
 function drawScn() {
   const dem = +$("#s-dem").value, lt = +$("#s-lt").value, cut = +$("#s-cut").value, dm = 1 + dem / 100;
   $("#v-dem").textContent = (dem >= 0 ? "+" : "") + dem + "%"; $("#v-lt").textContent = "+" + lt + " days"; $("#v-cut").textContent = cut + "%";

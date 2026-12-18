@@ -10,6 +10,10 @@ Inventory management and analytics work for MGT-353.
 
 > Illustrative model built from public information and synthetic data. Not company internal data.
 
+<a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/02-Inventory/M2-Inventory-Management/03_Dashboards/Inventory_Dashboard.html"><img src="../assets/thumbs/m2-dashboard.jpg" alt="Milestone 2 inventory dashboard: reorder alerts, position against reorder point and replenishment actions" width="100%"></a>
+
+**[▶ Open the live dashboard](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/02-Inventory/M2-Inventory-Management/03_Dashboards/Inventory_Dashboard.html)** · [Management recommendation (PDF)](M2-Inventory-Management/04_Documentation/Management_Recommendation.pdf) · [← Portfolio site](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/)
+
 ### Key finding
 
 The stockouts were a replenishment-trigger problem, not a demand problem. On the same 18,341 finished pairs requested over a 182-day holdout, moving critical materials to a daily inventory-position trigger (shell denim trigger raised from 1,129 m to 3,743 m, lot cut from 3,450 m to 1,600 m) lifts modeled customer fill from 66.87% to 98.67%, cuts stockout days from 72 to 4, and lowers relevant cost by PKR 3.56m for PKR 1.91m of extra average stock.

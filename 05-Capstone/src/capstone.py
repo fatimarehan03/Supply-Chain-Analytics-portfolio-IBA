@@ -546,17 +546,20 @@ def scenario_module(inv: pd.DataFrame, reg: pd.DataFrame, kpi: dict):
         lt = df.lead_days + add_lt
         return d * lt + df.z * np.sqrt(lt * sd ** 2 + d ** 2 * df.lead_sd ** 2)
 
-    base_rop = rop(raw)
+    # Start from Milestone 2's own reorder points (empirical for intermittent MRO spares) and move
+    # them by the change the normal formula gives, so the base case matches the CEO overview.
+    formula_base = rop(raw)
+    base_rop = raw.rop
     base_below = int((raw.position <= base_rop).sum())
     for name, dmul, add_lt in [("Demand +20%", 1.2, 0), ("Supplier lead time +7 days", 1.0, 7),
                                ("Demand +20% and lead time +7 days", 1.2, 7)]:
-        new_rop = rop(raw, dmul, add_lt)
+        new_rop = base_rop + (rop(raw, dmul, add_lt) - formula_base)
         below = raw.position <= new_rop
         extra_units = (new_rop - base_rop).clip(lower=0)
         rows.append(dict(scenario=name, materials_below_rop=int(below.sum()),
                          change_vs_base=int(below.sum()) - base_below,
                          extra_rop_value_PKR=float((extra_units * raw.unit_cost).sum()),
-                         note="Normal-approximation ROP recomputed from M2 parameters; "
+                         note="Milestone 2 reorder point moved by the normal-approximation change; "
                               "intermittent MRO spares are approximate."))
     inv_value = float((raw.on_hand * raw.unit_cost).sum())
     excess = ((raw.on_hand - raw.rop).clip(lower=0) * raw.unit_cost)

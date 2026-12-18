@@ -4,6 +4,19 @@ Distribution network design and procurement analytics for MGT-353. Both mileston
 
 > Illustrative models built from public information and synthetic data. Not company internal data.
 
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/03-%20Network-Sourcing/M3-Distribution-Network/dashboards/CEO.html"><img src="../assets/thumbs/m3-ceo.jpg" alt="Milestone 3 network CEO dashboard"></a><br><b>Milestone 3 · Distribution network</b><br><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/03-%20Network-Sourcing/M3-Distribution-Network/dashboards/CEO.html">CEO</a> · <a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/03-%20Network-Sourcing/M3-Distribution-Network/dashboards/COO.html">COO</a> · <a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/03-%20Network-Sourcing/M3-Distribution-Network/dashboards/Distribution.html">Distribution</a> · <a href="M3-Distribution-Network/docs/Management_Recommendation.pdf">Memo (PDF)</a></td>
+<td width="50%" valign="top"><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/03-%20Network-Sourcing/M4-Procurement-Sourcing/03_Dashboards/CEO.html"><img src="../assets/thumbs/m4-ceo.jpg" alt="Milestone 4 procurement CEO dashboard"></a><br><b>Milestone 4 · Procurement and sourcing</b><br><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/03-%20Network-Sourcing/M4-Procurement-Sourcing/03_Dashboards/CEO.html">CEO</a> · <a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/03-%20Network-Sourcing/M4-Procurement-Sourcing/03_Dashboards/COO.html">COO</a> · <a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/03-%20Network-Sourcing/M4-Procurement-Sourcing/03_Dashboards/Procurement_Manager.html">Procurement manager</a> · <a href="M4-Procurement-Sourcing/04_Documentation/Management_Recommendation.pdf">Memo (PDF)</a></td>
+</tr>
+<tr>
+<td valign="top"><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/03-%20Network-Sourcing/M3-Distribution-Network/dashboards/Distribution.html"><img src="../assets/thumbs/m3-distribution.jpg" alt="Milestone 3 distribution manager dashboard"></a><br>Distribution manager view</td>
+<td valign="top"><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/03-%20Network-Sourcing/M4-Procurement-Sourcing/03_Dashboards/Procurement_Manager.html"><img src="../assets/thumbs/m4-procurement.jpg" alt="Milestone 4 procurement manager dashboard"></a><br>Procurement manager view</td>
+</tr>
+</table>
+
+[← Portfolio site](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/)
+
 ## Portfolio Milestone 3: Distribution Network Optimisation
 
 **Folder:** [`M3-Distribution-Network/`](M3-Distribution-Network/)

@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supply arrives late · Capstone presentation · Fatima Rehan</title>
+<meta name="description" content="Capstone presentation for MGT-353 Supply Chain Analytics: a control tower for one Nishat Mills denim SKU. Prepared by Fatima Rehan.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/portfolio.css">
+<style>
+:root { --bar: 56px; --notes-h: 0px; }
+html, body { height: 100%; }
+body.deck { background: #0a1220; overflow: hidden; }
+.viewport { position: fixed; left: 0; right: 0; top: 0; bottom: calc(var(--bar) + var(--notes-h)); }
+.stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform-origin: center center; }
+.slide { position: absolute; inset: 0; display: none; overflow: hidden; background: #f7f9fc; color: var(--ink); padding: 54px 72px 70px; box-shadow: 0 30px 80px -20px rgba(0,0,0,.6); font-size: 20px; line-height: 1.5; }
+.slide.active { display: block; }
+.slide h2 { font-size: 40px; line-height: 1.12; letter-spacing: -.025em; margin: 0 0 10px; max-width: 1060px; }
+.slide .lead { font-size: 21px; color: var(--ink-2); max-width: 980px; margin: 0 0 26px; }
+.slide .kicker { font-size: 13px; margin-bottom: 14px; }
+.sf { position: absolute; left: 72px; right: 72px; bottom: 22px; display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-3); border-top: 2px dashed color-mix(in srgb, var(--stitch) 55%, transparent); padding-top: 10px; }
+.sf b { font-weight: 600; color: var(--ink-2); }
+
+/* dark slides */
+.slide.dark { background: radial-gradient(1200px 600px at 85% 10%, #1b4580 0%, transparent 60%), linear-gradient(160deg, #0b1f3a 0%, #071427 100%); color: #fff; }
+.slide.dark::before { content: ""; position: absolute; inset: 0; background: var(--twill); pointer-events: none; }
+.slide.dark > * { position: relative; }
+.slide.dark .sf { position: absolute; color: #9fb2cf; border-top-color: rgba(244,114,48,.55); }
+.slide.dark .sf b { color: #d5e0f0; }
+.slide.dark .kicker { color: #ffb48a; }
+
+/* title slide */
+.title-grid { display: grid; grid-template-columns: 1.08fr 1fr; gap: 40px; align-items: center; height: 100%; }
+.s-title h1 { font-size: 74px; line-height: 1.02; letter-spacing: -.035em; font-weight: 800; margin: 0 0 22px; }
+.s-title h1 em { font-style: normal; color: #ffb48a; }
+.s-title p.sub { font-size: 22px; color: #cfdaea; margin: 0 0 28px; max-width: 560px; }
+.s-title .by { font-size: 16px; color: #a9bbd6; line-height: 1.6; }
+.s-title .by b { color: #fff; font-weight: 600; }
+.s-title .frame { transform: perspective(1600px) rotateY(-8deg) rotateX(3deg); }
+.disc { display: inline-block; margin-top: 22px; font-size: 13px; color: #1d1404; background: #fde9b0; border-radius: 8px; padding: 6px 10px; }
+
+/* cards and tiles */
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.tile { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; box-shadow: var(--shadow-sm); border-top: 5px solid var(--c, var(--accent)); }
+.tile .lbl { font-size: 14px; font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: .08em; }
+.tile .val { font: 800 40px/1.1 var(--font-head); letter-spacing: -.02em; margin: 8px 0 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tile .txt { font-size: 16px; color: var(--ink-2); line-height: 1.45; min-height: 46px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; font: 700 13px/1 var(--font-body); padding: 6px 10px; border-radius: 999px; background: var(--surface-2); color: var(--ink); }
+.chip::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--dotc, var(--good)); }
+.chip.good { --dotc: var(--good); } .chip.warn { --dotc: #d69e2e; } .chip.crit { --dotc: var(--crit); }
+.question { margin-top: 30px; display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; background: #0b1f3a; color: #fff; border-radius: 16px; padding: 24px 30px; }
+.question .q { font: 700 27px/1.3 var(--font-head); letter-spacing: -.015em; }
+.question .tag { font: 700 12px/1.3 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: #ffb48a; writing-mode: horizontal-tb; }
+.question small { display: block; margin-top: 6px; font: 400 16px/1.5 var(--font-body); color: #b9c8de; }
+
+/* supply chain map */
+.map svg { width: 100%; height: auto; display: block; overflow: visible; }
+.map text { font-family: var(--font-body); }
+.map .nm { font: 700 17px var(--font-head); fill: var(--ink); }
+.map .ds { font-size: 13.5px; fill: var(--ink-2); }
+.map .badge text { font: 700 12px var(--font-body); fill: #fff; }
+.map .badge text.ds { font: 400 14px var(--font-body); fill: var(--ink-2); }
+
+/* framework chain */
+.chain8 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 16px; counter-reset: st; }
+.st { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 16px; box-shadow: var(--shadow-sm); }
+.st .h { display: flex; align-items: center; gap: 10px; font: 700 14px/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); margin-bottom: 8px; }
+.st .h::before { counter-increment: st; content: counter(st); flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 800 14px/1 var(--font-head); color: var(--ink); background: #fff; border: 2.5px solid var(--stitch); }
+.st p { margin: 0; font-size: 17px; line-height: 1.42; color: var(--ink); }
+.st.hl { background: #0b1f3a; border-color: #0b1f3a; }
+.st.hl .h { color: #ffb48a; } .st.hl p { color: #fff; } .st.hl .h::before { background: #0b1f3a; color: #fff; }
+.note-line { margin-top: 18px; font-size: 16px; color: var(--ink-2); }
+
+/* module chain + data table */
+.mchain { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 24px; }
+.mc { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; border-left: 5px solid var(--c); position: relative; }
+.mc .k { font: 700 12px/1.3 var(--font-body); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); }
+.mc .v { font: 800 22px/1.2 var(--font-head); margin: 4px 0 2px; white-space: nowrap; }
+.mc .d { font-size: 14px; color: var(--ink-2); line-height: 1.35; }
+.mc:not(:last-child)::after { content: "→"; position: absolute; right: -11px; top: 50%; transform: translateY(-50%); font: 700 16px/1 var(--font-body); color: var(--ink-3); background: #f7f9fc; padding: 2px 0; }
+table.dt { width: 100%; border-collapse: collapse; font-size: 16px; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+table.dt th { text-align: left; font: 700 13px/1.3 var(--font-body); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); background: var(--surface-2); padding: 10px 14px; }
+table.dt td { padding: 9px 14px; border-top: 1px solid var(--line); vertical-align: top; line-height: 1.4; }
+table.dt td.n, table.dt th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.dt td b { font-weight: 700; }
+.mod { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-right: 8px; vertical-align: 1px; }
+.m1 { --c: var(--m1); } .m2 { --c: var(--m2); } .m3 { --c: var(--m3); } .m4 { --c: var(--m4); } .mr { --c: var(--risk); } .mcap { --c: var(--cap); } .mbom { --c: #8a96ab; }
+
+/* live demo */
+.demo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.shot { display: block; text-decoration: none; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); transition: transform .2s ease, box-shadow .2s ease; }
+.shot:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.shot img { width: 100%; aspect-ratio: 16 / 6.6; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--line); }
+.shot .cap { display: flex; justify-content: space-between; gap: 10px; padding: 9px 12px 10px; font-size: 15px; line-height: 1.35; }
+.shot .cap b { font-weight: 700; }
+.shot .cap span { color: var(--ink-2); }
+.shot .t { flex: none; font: 700 13px/1.35 var(--font-body); color: var(--stitch-ink); }
+.demo-head { display: grid; grid-template-columns: 1fr 290px; gap: 30px; align-items: end; margin-bottom: 20px; }
+.demo-cta { display: grid; gap: 8px; justify-items: start; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+.btn-deck { display: inline-flex; align-items: center; gap: 8px; background: #0b1f3a; color: #fff; text-decoration: none; font: 700 16px/1 var(--font-body); padding: 13px 18px; border-radius: 11px; }
+.btn-deck:hover { background: #12305a; }
+
+/* ML */
+.ml-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 28px; }
+.flow2 { display: grid; gap: 10px; }
+.fbox { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-size: 16px; line-height: 1.4; }
+.fbox b { font-weight: 700; }
+.fbox.in { background: var(--surface-2); }
+.fsplit { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fbox.rule { border-left: 5px solid var(--s1); }
+.fbox.model { border-left: 5px solid var(--s3); }
+.fbox .big { font: 800 26px/1.15 var(--font-head); display: block; margin-top: 4px; }
+.arrow { text-align: center; color: var(--ink-3); font-size: 15px; line-height: 1; }
+.kp { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+.kp .tile { padding: 14px 18px; border-top-width: 4px; }
+.kp .tile .val { font-size: 44px; margin: 4px 0 2px; }
+.kp .tile .txt { min-height: 0; }
+.catchbar { display: flex; gap: 2px; height: 40px; border-radius: 8px; overflow: hidden; }
+.catchbar div { display: grid; place-items: center; font: 700 15px/1 var(--font-body); }
+.leg { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; font-size: 15.5px; color: var(--ink-2); }
+.leg li { display: flex; align-items: center; gap: 9px; }
+.leg i { width: 11px; height: 11px; border-radius: 3px; flex: none; }
+.leg b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.fine { font-size: 14px; color: var(--ink-3); line-height: 1.45; margin-top: 14px; }
+.chart-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.cbox { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 10px; }
+.cbox h3 { font-size: 18px; margin: 0 0 2px; }
+.cbox .cs { font-size: 14.5px; color: var(--ink-2); margin: 0 0 4px; line-height: 1.4; }
+.cbox svg { display: block; width: 100%; height: auto; }
+.cbox svg text { font-family: var(--font-body); }
+.limits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+.limits div { font-size: 15.5px; line-height: 1.45; color: var(--ink-2); padding-left: 14px; border-left: 3px solid var(--stitch); }
+.limits b { color: var(--ink); display: block; font-size: 16px; }
+
+/* recommendations */
+table.rec td:first-child { width: 46px; }
+.rn { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #0b1f3a; color: #fff; font: 800 15px/1 var(--font-head); }
+table.rec td { padding: 8px 14px; font-size: 16.5px; }
+table.rec th:nth-child(2) { width: 47%; } table.rec th:nth-child(3) { width: 15%; }
+table.scn td { padding: 8px 14px; } table.scn th:nth-child(1) { width: 20%; } table.scn th:nth-child(2) { width: 40%; }
+.repro { margin-top: 22px; display: flex; gap: 18px; align-items: center; background: #0b1f3a; color: #dfe7f2; border-radius: 14px; padding: 16px 22px; font-size: 16px; line-height: 1.5; }
+.repro b { color: #ffb48a; font-weight: 700; white-space: nowrap; }
+.repro code { font: 600 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #fff; }
+table.rec td.own { white-space: nowrap; color: var(--ink-2); }
+table.rec td .why { display: block; font-size: 14.5px; color: var(--ink-2); margin-top: 2px; }
+
+/* integrity */
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.three .tile { border-top-width: 5px; }
+.three ul { margin: 8px 0 0; padding-left: 20px; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.three li { margin-bottom: 6px; }
+.three h3 { font-size: 20px; margin: 0; }
+
+/* Q&A */
+.qa-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 44px; align-items: center; height: 100%; }
+.s-qa h2 { font-size: 64px; letter-spacing: -.035em; margin-bottom: 18px; }
+.links { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.links a { display: flex; flex-direction: column; color: #fff; text-decoration: none; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 12px 16px; font-size: 18px; font-weight: 600; }
+.links a span { font-size: 14px; font-weight: 400; color: #a9bbd6; }
+.links a:hover { background: rgba(255,255,255,.12); }
+.qrbox { background: #fff; border-radius: 18px; padding: 18px; width: 300px; justify-self: center; text-align: center; color: #0b1f3a; font-size: 15px; font-weight: 600; }
+.qrbox .qr { width: 100%; height: auto; display: block; margin-bottom: 8px; }
+
+/* controls */
+.controls { position: fixed; left: 0; right: 0; bottom: 0; height: var(--bar); display: flex; align-items: center; gap: 10px; padding: 0 16px; background: #071427; color: #cfdaea; border-top: 1px solid rgba(255,255,255,.08); font-size: 14px; z-index: 5; }
+.controls .prog { position: absolute; left: 0; top: -3px; height: 3px; background: var(--stitch); transition: width .25s ease; }
+.controls a, .controls button { font: 600 14px/1 var(--font-body); color: #e6edf7; background: transparent; border: 1px solid rgba(255,255,255,.18); border-radius: 9px; padding: 9px 12px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.controls a:hover, .controls button:hover { background: rgba(255,255,255,.08); }
+.controls button[disabled] { opacity: .35; cursor: default; }
+.controls button[aria-pressed="true"] { background: rgba(244,114,48,.18); border-color: rgba(244,114,48,.6); }
+.controls .mid { margin: 0 auto; display: flex; align-items: center; gap: 10px; }
+.controls .count { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; color: #fff; }
+.controls kbd { font: 600 11px/1 var(--font-body); border: 1px solid rgba(255,255,255,.3); border-radius: 4px; padding: 2px 4px; color: #a9bbd6; }
+.notes-panel { position: fixed; left: 0; right: 0; bottom: var(--bar); height: var(--notes-h); overflow: auto; background: #0d1a2e; color: #dfe7f2; border-top: 1px solid rgba(255,255,255,.1); padding: 14px 24px; font-size: 16px; line-height: 1.55; display: none; }
+body.show-notes { --notes-h: 170px; }
+body.show-notes .notes-panel { display: block; }
+.notes-panel h4 { margin: 0 0 4px; font: 700 12px/1.3 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: #ffb48a; }
+.slide .notes { display: none; }
+@media (max-width: 640px) { .controls .hide-sm { display: none; } }
+
+@page { size: 1280px 720px; margin: 0; }
+@media print {
+  html, body { height: auto; }
+  body.deck { overflow: visible; background: #fff; }
+  .viewport { position: static; }
+  .stage { position: static; transform: none !important; width: 1280px; height: auto; }
+  .slide { display: block !important; position: relative; width: 1280px; height: 720px; box-shadow: none; break-after: page; page-break-after: always; }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+  .controls, .notes-panel, .skip { display: none !important; }
+  .s-title .frame { transform: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body class="deck">
+<a class="skip" href="#deck">Skip to slides</a>
+<div class="viewport">
+<main class="stage" id="deck" aria-roledescription="slide deck" aria-label="Capstone presentation">
+
+<!-- 1 · Title -->
+<section class="slide dark s-title" aria-label="Title">
+ <div class="title-grid">
+  <div>
+   <div class="kicker">MGT-353 Supply Chain Analytics · Capstone · IBA Karachi</div>
+   <h1>Supply arrives <em>late<span class="stop">.</span></em></h1>
+   <p class="sub">A control tower for one Nishat Mills export SKU: which purchase orders will miss production, and what management should do this week.</p>
+   <div class="by"><b>Prepared by Fatima Rehan</b><br>Faculty: Faisal Jalal · Final demonstration, Monday 21 December 2026<br>Nishat Mills Limited (PSX: NML) · Men's indigo denim jeans<br>SKU NML-MJ-IND-ST-W32L32 · BOM v1.0</div>
+   <div class="disc"><b>Illustrative model built from public information and synthetic data.</b> Not company internal data.</div>
+  </div>
+  <a class="frame" href="../dashboard/Control_Tower.html#exec">
+   <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Control_Tower.html · CEO overview</span></div>
+   <img src="../../assets/thumbs/ct-exec.jpg" alt="Open the Control Tower: CEO overview with eight KPI tiles and three priority actions" width="1280" height="800">
+  </a>
+ </div>
+ <footer class="sf"><span><b>Supply Chain Control Tower</b> · Nishat Mills denim jeans</span><span class="pg"></span></footer>
+ <aside class="notes">Open with the conclusion, not company history. One SKU, one problem: materials reach the garment unit after production needs them. Everything that follows explains how we know, and what to do this week. (About 20 seconds.)</aside>
+</section>
+
+<!-- 2 · Problem -->
+<section class="slide" aria-label="The business problem">
+ <div class="kicker">01 · The business problem</div>
+ <h2>The forecast holds<span class="stop">.</span> The prices hold<span class="stop">.</span> Supply arrives late<span class="stop">.</span></h2>
+ <p class="lead">Four numbers from four modules point to the same break in the chain: purchased materials reach the garment unit after the date production needs them.</p>
+ <div class="tiles">
+  <div class="tile m1"><div class="lbl">Demand</div><div class="val">82.6%</div><div class="txt">forecast accuracy (100 − WAPE) on a 12-week holdout</div><span class="chip good">Holds</span></div>
+  <div class="tile m4"><div class="lbl">Price</div><div class="val">PKR 1,501m</div><div class="txt">invoiced net against PKR 1,517m committed</div><span class="chip good">Holds</span></div>
+  <div class="tile m4"><div class="lbl">Supplier</div><div class="val">51.2%</div><div class="txt">on time in full to the supplier's promise; illustrative target 95%</div><span class="chip warn">Below target</span></div>
+  <div class="tile mcap"><div class="lbl">Production</div><div class="val">48.5%</div><div class="txt">of PO lines ready by the date production needs them</div><span class="chip crit">Critical gap</span></div>
+ </div>
+ <div class="question">
+  <div class="tag">Decision<br>question</div>
+  <div><div class="q">Which purchase orders will miss production, and what should management do this week?</div>
+  <small>Why it matters: each lost day of output is about 90 pairs, roughly PKR 0.2m of finished-goods value at the Milestone 2 standard cost of PKR 2,312 a pair.</small></div>
+ </div>
+ <footer class="sf"><span><b>Business problem</b> · from M1, M4 and the capstone integration</span><span class="pg"></span></footer>
+ <aside class="notes">Read the row left to right. Demand is forecastable and prices are close to contract, so neither is the problem. Supplier OTIF is half the illustrative target, and only 48.5% of lines are ready when production needs them. That is the decision the capstone supports.</aside>
+</section>
+
+<!-- 3 · Supply chain map -->
+<section class="slide map" aria-label="Supply chain map">
+ <div class="kicker">02 · Company and supply chain map</div>
+ <h2>One SKU, followed from cotton to the buyer</h2>
+ <p class="lead">Nishat Mills is a vertically integrated, PSX-listed textile group. The jeans are cut, sewn, washed and packed from in-house denim plus bought-in trims, packaging, chemicals and spares.</p>
+ <svg viewBox="0 0 1136 400" role="img" aria-labelledby="map-t">
+  <title id="map-t">Supply chain map: cotton and yarn to N-Denim to the garment unit to the export finished-goods store to the DC to buyer zones. Three input flows feed the garment unit: interunit denim, trims and packaging, and chemicals and MRO spares from 27 suppliers. The break point is inputs arriving after the production need date.</title>
+  <defs>
+   <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8a96ab"/></marker>
+   <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c53030"/></marker>
+  </defs>
+  <!-- main flow -->
+  <g>
+   <rect x="0" y="40" width="150" height="92" rx="12" fill="#fff" stroke="#dfe5ee"/>
+   <text class="nm" x="16" y="76">Cotton &amp; yarn</text><text class="ds" x="16" y="100">spinning</text>
+   <rect x="184" y="40" width="160" height="92" rx="12" fill="#fff" stroke="#dfe5ee"/>
+   <text class="nm" x="200" y="76">N-Denim</text><text class="ds" x="200" y="100">Bhikki weaving</text>
+   <rect x="378" y="28" width="230" height="116" rx="14" fill="#0b1f3a"/>
+   <text class="nm" x="396" y="66" style="fill:#fff">Garment unit</text><text class="ds" x="396" y="92" style="fill:#cfdaea">cut, sew, wash, finish, pack</text>
+   <text class="ds" x="396" y="118" style="fill:#ffb48a;font-weight:700">Production need date</text>
+   <rect x="642" y="40" width="140" height="92" rx="12" fill="#fff" stroke="#dfe5ee"/>
+   <text class="nm" x="658" y="76">Export FG</text><text class="ds" x="658" y="100">store</text>
+   <rect x="816" y="40" width="150" height="92" rx="12" fill="#fff" stroke="#dfe5ee"/>
+   <text class="nm" x="832" y="76">DC</text><text class="ds" x="832" y="100">Lahore east pilot</text>
+   <rect x="1000" y="40" width="136" height="92" rx="12" fill="#fff" stroke="#dfe5ee"/>
+   <text class="nm" x="1016" y="76">Buyers</text><text class="ds" x="1016" y="100">demand zones</text>
+   <g stroke="#8a96ab" stroke-width="2" marker-end="url(#ah)">
+    <line x1="152" y1="86" x2="180" y2="86"/><line x1="346" y1="86" x2="374" y2="86"/><line x1="610" y1="86" x2="638" y2="86"/><line x1="784" y1="86" x2="812" y2="86"/><line x1="968" y1="86" x2="996" y2="86"/>
+   </g>
+  </g>
+  <!-- inputs -->
+  <g>
+   <rect x="164" y="258" width="200" height="74" rx="12" fill="#fff" stroke="#dfe5ee"/>
+   <text class="nm" x="180" y="288" style="font-size:16px">Interunit denim</text><text class="ds" x="180" y="312">transfer from N-Denim</text>
+   <rect x="384" y="258" width="218" height="74" rx="12" fill="#fff" stroke="#dfe5ee"/>
+   <text class="nm" x="400" y="288" style="font-size:16px">Trims &amp; packaging</text><text class="ds" x="400" y="312">zips, buttons, labels, cartons</text>
+   <rect x="622" y="258" width="238" height="74" rx="12" fill="#fff" stroke="#dfe5ee"/>
+   <text class="nm" x="638" y="288" style="font-size:16px">Chemicals &amp; MRO</text><text class="ds" x="638" y="312">wash chemicals, machine spares</text>
+   <g stroke="#c53030" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#ahr)" fill="none">
+    <path d="M264 256 C 264 206, 430 200, 452 150"/>
+    <path d="M493 256 L 493 150"/>
+    <path d="M735 256 C 735 206, 556 200, 534 150"/>
+   </g>
+   <rect x="880" y="190" width="256" height="62" rx="10" fill="#fdeaea" stroke="#f3b9b9"/>
+   <text x="896" y="216" style="font:700 15px var(--font-body);fill:#9b2c2c">Break point: only 48.5% of</text>
+   <text x="896" y="238" style="font-size:14px;fill:#9b2c2c">lines arrive by the need date</text>
+  </g>
+  <!-- module badges -->
+  <g class="badge">
+   <g transform="translate(1000 146)"><rect width="126" height="24" rx="12" fill="var(--m1d)"/><text x="12" y="16">M1 · Forecast</text></g>
+   <g transform="translate(816 146)"><rect width="120" height="24" rx="12" fill="var(--m3d)"/><text x="12" y="16">M3 · Network</text></g>
+  </g>
+  <g class="badge" transform="translate(164 352)">
+   <g><rect width="120" height="24" rx="12" fill="var(--m2d)"/><text x="12" y="16">M2 · Inventory</text></g>
+   <text class="ds" x="130" y="17">reorder points for these inputs</text>
+   <g transform="translate(372 0)"><rect width="144" height="24" rx="12" fill="var(--m4d)"/><text x="12" y="16">M4 · Procurement</text></g>
+   <text class="ds" x="526" y="17">27 suppliers, 10,000 PO lines</text>
+   <g transform="translate(756 0)"><rect width="148" height="24" rx="12" fill="#12305a"/><text x="12" y="16">Capstone · PO risk</text></g>
+  </g>
+ </svg>
+ <footer class="sf"><span><b>Company context</b> is public and cited in each milestone's evidence file; operational records are synthetic</span><span class="pg"></span></footer>
+ <aside class="notes">Spend under 30 seconds here. Point at the three red dashed arrows: that is where the plan breaks. M1 sizes demand at the buyer end, M2 sets the reorder points for the inputs, M3 places the DC, M4 reconstructs the purchase orders, and the capstone predicts which of those orders will be late.</aside>
+</section>
+
+<!-- 4 · Framework -->
+<section class="slide" aria-label="Analytical framework">
+ <div class="kicker">03 · Data and framework</div>
+ <h2>From business problem to action, link by link</h2>
+ <p class="lead">The brief's chain, filled in for this SKU. Each step is traceable to a file in the repository.</p>
+ <div class="chain8">
+  <div class="st"><div class="h">Business problem</div><p>Materials reach the garment unit after production needs them.</p></div>
+  <div class="st"><div class="h">SCM concept</div><p>Supplier reliability, lead-time variability and safety stock (σ<sub>DLT</sub>).</p></div>
+  <div class="st hl"><div class="h">Decision question</div><p>Which POs will miss the need date, and what do we do this week?</p></div>
+  <div class="st"><div class="h">Data</div><p>104 weeks of demand, BOM v1.0, 26 stock positions, 10,000 PO lines.</p></div>
+  <div class="st"><div class="h">Analytical method</div><p>SES forecast → BOM → reorder points → rule plus logistic regression.</p></div>
+  <div class="st"><div class="h">Insight</div><p>Only the buffer between promised and need date predicts a miss.</p></div>
+  <div class="st"><div class="h">Decision</div><p>Gate PO release on risk band; expedite the 26 lines already late.</p></div>
+  <div class="st hl"><div class="h">Action</div><p>Three owners, this week, tracked in the Control Tower.</p></div>
+ </div>
+ <p class="note-line">Descriptive (what is happening), predictive (what will happen) and prescriptive (what to do) layers each have their own tab in the dashboard.</p>
+ <footer class="sf"><span><b>Framework</b> · Capstone guidelines, section 1</span><span class="pg"></span></footer>
+ <aside class="notes">Walk the chain in one breath, stopping on the two dark boxes: the decision question and the action. Say that the prescriptions are documented business rules, not optimisation; optimisation was used in Milestone 3.</aside>
+</section>
+
+<!-- 5 · Integration -->
+<section class="slide" aria-label="Integrated data and module chain">
+ <div class="kicker">03 · Data and framework</div>
+ <h2>Four milestones, one data spine</h2>
+ <div class="mchain" role="list" aria-label="How the modules connect">
+  <div class="mc m1" role="listitem"><div class="k">1 · Forecast</div><div class="v">636 pairs/wk</div><div class="d">SES α 0.60, M1</div></div>
+  <div class="mc mbom" role="listitem"><div class="k">2 · BOM v1.0</div><div class="v">1.465 m/pair</div><div class="d">≈ 932 m denim a week</div></div>
+  <div class="mc m2" role="listitem"><div class="k">3 · Inventory</div><div class="v">19 of 26</div><div class="d">at or below reorder point, M2</div></div>
+  <div class="mc m4" role="listitem"><div class="k">4 · Procurement</div><div class="v">48.5% ready</div><div class="d">by need date, M4</div></div>
+  <div class="mc mcap" role="listitem"><div class="k">5 · PO risk</div><div class="v">26 lines</div><div class="d">to expedite now</div></div>
+  <div class="mc mr" role="listitem"><div class="k">6 · Action</div><div class="v">3 owners</div><div class="d">this week</div></div>
+ </div>
+ <table class="dt">
+  <caption class="sr-only">Integrated data sources</caption>
+  <thead><tr><th>Source</th><th>Grain</th><th class="n">Rows</th><th>Used for</th></tr></thead>
+  <tbody>
+   <tr><td><span class="mod m1"></span>M1 weekly demand and forward forecast</td><td>SKU-week</td><td class="n">104 + 12</td><td>Forecast accuracy; material requirement (× BOM)</td></tr>
+   <tr><td><span class="mod mbom"></span>M2 BOM v1.0</td><td>material per pair</td><td class="n">25</td><td>Forecast → material bridge; shared by M2, M3 and M4</td></tr>
+   <tr><td><span class="mod m2"></span>M2 policy, position and site value</td><td>item-location, site-day</td><td class="n">26 · 1,460</td><td>Reorder points, safety stock, reorder alerts, scenarios</td></tr>
+   <tr><td><span class="mod m3"></span>M3 plan flows</td><td>plant-DC-zone-month</td><td class="n">per scenario</td><td>Transport emissions, network risk</td></tr>
+   <tr><td><span class="mod m4"></span>M4 PO line fact</td><td>PO line</td><td class="n">10,000</td><td>Procurement KPIs, supplier ranking, the PO risk model</td></tr>
+  </tbody>
+ </table>
+ <p class="note-line">Joins use the material ID shared by the BOM, M2 and M4. All randomness uses seed 42. M4 volumes use an 18× throughput teaching scale, so modules are compared on rates, not raw quantities.</p>
+ <footer class="sf"><span><b>Integrated data</b> · Capstone_Report.md, section 3</span><span class="pg"></span></footer>
+ <aside class="notes">The strip is the whole story in six numbers. Mention the 18× scale before anyone asks: it is disclosed and only rates cross module boundaries.</aside>
+</section>
+
+<!-- 6 · Live demo -->
+<section class="slide" aria-label="Live demonstration">
+ <div class="kicker">04 · Live demonstration · 5 minutes</div>
+ <div class="demo-head">
+  <div><h2>Now the live Control Tower</h2>
+  <p class="lead" style="margin-bottom:0">Seven tabs, one data file, no installs. Click any view to open it at that tab.</p></div>
+  <div class="demo-cta"><a class="btn-deck" href="../dashboard/Control_Tower.html#exec">Open the Control Tower ↗</a><span>Works offline from a local copy; the GitHub Pages link is the backup.</span></div>
+ </div>
+ <div class="demo-grid">
+  <a class="shot" href="../dashboard/Control_Tower.html#exec"><img src="../../assets/thumbs/ct-exec.jpg" alt="CEO overview tab" width="1280" height="800" loading="lazy"><div class="cap"><div><b>CEO overview</b><br><span>8 KPIs and three actions</span></div><span class="t">0:00</span></div></a>
+  <a class="shot" href="../dashboard/Control_Tower.html#proc"><img src="../../assets/thumbs/ct-proc.jpg" alt="Procurement and suppliers tab" width="1280" height="800" loading="lazy"><div class="cap"><div><b>Procurement</b><br><span>filter Origin = Import</span></div><span class="t">1:00</span></div></a>
+  <a class="shot" href="../dashboard/Control_Tower.html#inv"><img src="../../assets/thumbs/ct-inv.jpg" alt="Inventory and demand tab" width="1280" height="800" loading="lazy"><div class="cap"><div><b>Inventory &amp; demand</b><br><span>filter Status = Reorder now</span></div><span class="t">2:00</span></div></a>
+  <a class="shot" href="../dashboard/Control_Tower.html#risk"><img src="../../assets/thumbs/ct-risk.jpg" alt="Risk and ESG tab" width="1280" height="800" loading="lazy"><div class="cap"><div><b>Risk &amp; ESG</b><br><span>heat map: R1 is the only Critical</span></div><span class="t">3:00</span></div></a>
+  <a class="shot" href="../dashboard/Control_Tower.html#ml"><img src="../../assets/thumbs/ct-ml.jpg" alt="Predictive risk tab" width="1280" height="800" loading="lazy"><div class="cap"><div><b>Predictive risk</b><br><span>early-warning register</span></div><span class="t">4:00</span></div></a>
+  <a class="shot" href="../dashboard/Control_Tower.html#scn"><img src="../../assets/thumbs/ct-scn.jpg" alt="Decision challenge tab" width="1280" height="800" loading="lazy"><div class="cap"><div><b>Decision challenge</b><br><span>sliders, after the ML slides</span></div><span class="t">later</span></div></a>
+ </div>
+ <footer class="sf"><span><b>Live demo</b> · Demo_Script.md, 4:00–9:00</span><span class="pg"></span></footer>
+ <aside class="notes">Switch to the browser. CEO overview: read the three actions. Procurement: filter Origin = Import; price is fine, time is not. Inventory: filter Status = Reorder now; 19 lots. Risk &amp; ESG: R1 late supply is the only Critical risk. Then open Predictive risk and come back to the deck for the model slides.</aside>
+</section>
+
+<!-- 7 · ML results -->
+<section class="slide" aria-label="PO risk model results">
+ <div class="kicker">05 · Machine learning · 3 minutes</div>
+ <h2>A rule plus a model catches 82% of late lines on months it never saw</h2>
+ <div class="ml-grid">
+  <div class="flow2" aria-label="Two-stage design">
+   <div class="fbox in"><b>Target:</b> a PO line not accepted and available by the production need date. <b>Test:</b> 2,327 lines issued 1 May–25 Oct 2026, after training on 7,647 earlier lines.</div>
+   <div class="arrow" aria-hidden="true">▼</div>
+   <div class="fsplit">
+    <div class="fbox rule"><b>Stage 1 · rule</b><br>Promised after the need date? Flag it. 87.5% of such training lines missed.<span class="big">736 caught</span></div>
+    <div class="fbox model"><b>Stage 2 · model</b><br>Lines the rule calls safe: logistic regression on buffer days ranks risk.<span class="big">254 more</span></div>
+   </div>
+   <p class="fine">Leakage control: nothing recorded after PO issue is used (receipts, QA, lead-time variance, delay driver, invoices). Threshold 0.435 was frozen on validation months, before testing.</p>
+  </div>
+  <div>
+   <div class="kp">
+    <div class="tile mcap"><div class="lbl">Recall</div><div class="val">82.0%</div><div class="txt">990 of 1,208 late lines flagged</div></div>
+    <div class="tile mcap"><div class="lbl">Precision</div><div class="val">77.0%</div><div class="txt">296 false alarms</div></div>
+   </div>
+   <div class="cbox">
+    <h3>Who catches the late lines</h3>
+    <p class="cs">Test months, PO lines that went on to miss their need date.</p>
+    <div class="catchbar" id="deck-catch" role="img" aria-label="Of 1,208 late lines, the rule caught 736, the model 254 more, and 218 were not flagged"></div>
+    <ul class="leg" id="deck-catch-leg"></ul>
+   </div>
+  </div>
+ </div>
+ <footer class="sf"><span><b>PO risk model</b> · outputs/model_card.json, model_comparison.csv</span><span class="pg"></span></footer>
+ <aside class="notes">Target first: not ready by need date, because that is what stops the line. OTIF to promise was tested first and scored ROC-AUC about 0.52, no better than chance. The rule alone catches 61% of misses; the model only scores the lines the rule calls safe and lifts recall to 82% at 77% precision. Accuracy is not shown on purpose: with a base rate near 50% it hides the cost of a miss.</aside>
+</section>
+
+<!-- 8 · ML limits -->
+<section class="slide" aria-label="What the model can and cannot do">
+ <div class="kicker">05 · Machine learning</div>
+ <h2>What the model sees, and what it cannot</h2>
+ <div class="chart-pair">
+  <div class="cbox">
+   <h3>Risk ranking works where the rule is blind</h3>
+   <p class="cs">Rule-safe test lines (1,500), share that missed, by model risk decile.</p>
+   <svg id="deck-lift" viewBox="0 0 520 250" role="img" aria-label="Miss rate by risk decile on rule-safe lines"></svg>
+  </div>
+  <div class="cbox">
+   <h3>Only the date cushion carries signal</h3>
+   <p class="cs">ROC-AUC on rule-safe test lines by feature set. 0.5 is a coin flip.</p>
+   <svg id="deck-abl" viewBox="0 0 520 250" role="img" aria-label="ROC-AUC by feature set"></svg>
+  </div>
+ </div>
+ <div class="limits">
+  <div><b>Not a guarantee</b>218 late lines (18%) were still not flagged. A miss stops the line; a false alarm costs a phone call, so the threshold favours recall.</div>
+  <div><b>Synthetic data limit</b>Supplier and material history add nothing here because the generator draws rejections and delivery noise at random. Real ERP history may differ.</div>
+  <div><b>Back-test, 30 Sep 2026</b>Lines banded High went on to miss 84.2% of the time, against 21.7% for Low.</div>
+ </div>
+ <footer class="sf"><span><b>Model limits</b> · outputs/lift_by_decile.csv, ml_signal_ablation.csv, early_warning_register_2026-09-30.csv</span><span class="pg"></span></footer>
+ <aside class="notes">Left: on the lines the rule calls safe, the top decile misses 69% of the time and the bottom 14%, so the ranking is useful. Right: take out the date cushion and AUC falls to 0.52. That is a property of the synthetic data, and the slide says so. To validate: ERP PO history with need dates, receipt and QA timestamps.</aside>
+</section>
+
+<!-- 9 · Decision challenge -->
+<section class="slide" aria-label="Executive decision challenge">
+ <div class="kicker">06 · Scenarios · 3 minutes</div>
+ <h2>Executive decision challenge, answered from the tower</h2>
+ <p class="lead" style="margin-bottom:16px">Base: 18 of 25 raw materials at or below their Milestone 2 reorder point (ROP).</p>
+ <table class="dt scn">
+  <caption class="sr-only">Decision challenge scenarios</caption>
+  <thead><tr><th>Challenge</th><th>What the tower shows</th><th>Decision</th></tr></thead>
+  <tbody>
+   <tr><td><b>Demand +20%</b></td><td>19 of 25 (+1) at or below ROP; PKR 0.94m more reorder-point stock</td><td>Denim tips first: release its lot now</td></tr>
+   <tr><td><b>Supplier lead time +7 days</b></td><td>20 of 25 (+2, denim and thread); PKR 1.58m more</td><td>Lead time hurts more than demand: σ<sub>DLT</sub> grows with lead time</td></tr>
+   <tr><td><b>Both together</b></td><td>21 of 25 (+3: denim, thread, softener); PKR 2.83m more</td><td>Budget PKR 2.83m of working capital for the higher reorder points</td></tr>
+   <tr><td><b>Cut inventory 10%</b></td><td>Target PKR 0.11m; only PKR 0.015m sits above ROP</td><td>No blanket cut: trim slow movers (MR-WSEAL, MR-DIE) and revisit after readiness improves</td></tr>
+   <tr><td><b>Critical material delay</b></td><td>Denim cover 6.0 days; 11 open high-criticality lines</td><td>Expedite the interunit transfer, pull the backup source forward</td></tr>
+   <tr><td><b>Five POs to act on now</b></td><td>PL09652 TR-BUTTON · PL09638 TR-ZIP · PL09642 TR-ZIP · PL09778 TR-SIZE · PL09735 TR-CARE</td><td>All past need: call, confirm dispatch, re-sequence production</td></tr>
+  </tbody>
+ </table>
+ <footer class="sf"><span><b>Scenarios</b> · outputs/decision_challenge_scenarios.csv · ROP changes use the normal approximation; MRO spares are approximate</span><span class="pg"></span></footer>
+ <aside class="notes">If the panel sets its own challenge, switch to the Decision challenge tab and move the sliders live. These rows are the pre-computed answers in case the browser fails.</aside>
+</section>
+
+<!-- 10 · Recommendations -->
+<section class="slide" aria-label="Recommendations and potential value">
+ <div class="kicker">06 · Recommendations</div>
+ <h2>Five actions, each with an owner and a measured effect</h2>
+ <p class="lead" style="margin-bottom:16px;font-size:18px">None of these figures are guaranteed savings: they come from synthetic data and should be re-estimated with ERP history.</p>
+ <table class="dt rec">
+  <caption class="sr-only">Recommendations</caption>
+  <thead><tr><th></th><th>Action</th><th>Owner</th><th>Evidence of value</th></tr></thead>
+  <tbody>
+   <tr><td><span class="rn">1</span></td><td><b>Expedite the 26 open lines already past need date</b><span class="why">11 of them are line-stopping</span></td><td class="own">Procurement</td><td>Each lost day ≈ 90 pairs ≈ PKR 0.2m of finished-goods value</td></tr>
+   <tr><td><span class="rn">2</span></td><td><b>Move to a daily inventory-position trigger; release 19 lots</b><span class="why">PKR 1.37m of orders</span></td><td class="own">Inventory Planning</td><td>M2 back-test: fill 66.9% → 98.7%; PKR 3.56m lower cost over 182 days for PKR 1.91m more stock</td></tr>
+   <tr><td><span class="rn">3</span></td><td><b>Gate PO release on the model's risk band</b><span class="why">No release under about 5 buffer days without a confirmed date</span></td><td class="own">COO</td><td>Catches 82% of misses against 61% for the rule alone</td></tr>
+   <tr><td><span class="rn">4</span></td><td><b>Pilot a qualified local backup source (55/45)</b><span class="why">Denim, metal trims and critical MRO</span></td><td class="own">Procurement</td><td>Judge the pilot on ready-by-need, not price (M4)</td></tr>
+   <tr><td><span class="rn">5</span></td><td><b>Clear invoices held 61+ days</b><span class="why">Protects supplier goodwill</span></td><td class="own">Finance</td><td>PKR 31.5m in the 61+ day bucket</td></tr>
+  </tbody>
+ </table>
+ <footer class="sf"><span><b>Recommendations</b> · Capstone_Report.md, section 6</span><span class="pg"></span></footer>
+ <aside class="notes">Lead with action 1 and 3: they address the break point directly. Action 2 is the cheapest win because it is a policy switch, already tested in Milestone 2. Say the caveat line out loud; the brief warns against unsupported savings claims.</aside>
+</section>
+
+<!-- 11 · Integrity -->
+<section class="slide" aria-label="Integrity, limitations and AI use">
+ <div class="kicker">07 · Integrity</div>
+ <h2>What to trust, what to check, and how AI was used</h2>
+ <div class="three">
+  <div class="tile m2"><h3>Data integrity</h3><ul>
+   <li>Every transaction is synthetic (seed 42) and tagged REAL, DERIVED, ASSUMED or SYNTHETIC.</li>
+   <li>Public company facts are cited in each milestone's evidence file.</li>
+   <li>One SKU and one BOM v1.0 across M2, M3 and M4.</li>
+   <li>Every dashboard number is produced by code from repository files.</li></ul></div>
+  <div class="tile m4"><h3>Limitations</h3><ul>
+   <li>One SKU; rule-based prescriptions, not optimisation.</li>
+   <li>Normal-approximation scenarios; assumed emission factors (about 62 g CO₂e a pair).</li>
+   <li>The PO model can only use the date cushion in this data.</li>
+   <li>To validate: ERP PO history, receipt and QA timestamps, real stock positions.</li></ul></div>
+  <div class="tile mcap"><h3>AI use, disclosed</h3><ul>
+   <li>Claude (Anthropic) drafted code, joins and layouts.</li>
+   <li>Checked by hand: leakage, targets, the 18× scale, the M3 BOM mismatch.</li>
+   <li>Rejected: planting supplier signal in the synthetic data.</li>
+   <li>Logged per milestone and in AI_Use_Log.md.</li></ul></div>
+ </div>
+ <div class="repro"><b>Rebuild it</b><span><code>python 05-Capstone/src/capstone.py</code> → <code>build_control_tower.py</code> → <code>tools/build_site.py</code>. The last step redraws this deck's charts and stops if any figure on these slides no longer matches the data.</span></div>
+ <footer class="sf"><span><b>Integrity</b> · README, Capstone_Report.md section 8, AI_Use_Log.md</span><span class="pg"></span></footer>
+ <aside class="notes">Keep this short. The point is that every limitation is written down before the panel finds it.</aside>
+</section>
+
+<!-- 12 · Q&A -->
+<section class="slide dark s-qa" aria-label="Questions">
+ <div class="qa-grid">
+  <div>
+   <div class="kicker">08 · Questions · 5 minutes</div>
+   <h2>Questions</h2>
+   <ul class="links">
+    <li><a href="../dashboard/Control_Tower.html">Control Tower<span>05-Capstone/dashboard/Control_Tower.html</span></a></li>
+    <li><a href="../../index.html">Portfolio site<span>fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA</span></a></li>
+    <li><a href="https://github.com/fatimarehan03/Supply-Chain-Analytics-portfolio-IBA">Repository and code<span>github.com/fatimarehan03/Supply-Chain-Analytics-portfolio-IBA</span></a></li>
+   </ul>
+  </div>
+  <div class="qrbox"><svg class="qr" viewBox="-2 -2 41 41" role="img" aria-label="QR code that opens the portfolio site" shape-rendering="crispEdges"><rect x="-2" y="-2" width="41" height="41" fill="#fff"/><path fill="#0b1f3a" d="M0 0h7v1h-7zM10 0h5v1h-5zM16 0h1v1h-1zM18 0h1v1h-1zM20 0h2v1h-2zM26 0h1v1h-1zM28 0h1v1h-1zM30 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h2v1h-2zM14 1h3v1h-3zM19 1h1v1h-1zM21 1h2v1h-2zM24 1h1v1h-1zM26 1h2v1h-2zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM11 2h2v1h-2zM19 2h3v1h-3zM23 2h2v1h-2zM26 2h1v1h-1zM30 2h1v1h-1zM32 2h3v1h-3zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM14 3h2v1h-2zM17 3h1v1h-1zM19 3h2v1h-2zM22 3h1v1h-1zM25 3h3v1h-3zM30 3h1v1h-1zM32 3h3v1h-3zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h2v1h-2zM13 4h1v1h-1zM15 4h2v1h-2zM19 4h3v1h-3zM23 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM32 4h3v1h-3zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM15 5h2v1h-2zM18 5h1v1h-1zM20 5h2v1h-2zM26 5h2v1h-2zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h7v1h-7zM8 7h1v1h-1zM12 7h3v1h-3zM16 7h1v1h-1zM19 7h1v1h-1zM21 7h2v1h-2zM24 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM11 8h1v1h-1zM14 8h2v1h-2zM18 8h1v1h-1zM20 8h1v1h-1zM23 8h6v1h-6zM30 8h5v1h-5zM0 9h1v1h-1zM2 9h4v1h-4zM7 9h1v1h-1zM10 9h2v1h-2zM13 9h1v1h-1zM15 9h2v1h-2zM25 9h1v1h-1zM28 9h1v1h-1zM31 9h1v1h-1zM34 9h2v1h-2zM0 10h7v1h-7zM8 10h4v1h-4zM14 10h1v1h-1zM18 10h1v1h-1zM20 10h2v1h-2zM27 10h4v1h-4zM35 10h2v1h-2zM3 11h2v1h-2zM14 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM21 11h1v1h-1zM24 11h1v1h-1zM28 11h1v1h-1zM31 11h1v1h-1zM36 11h1v1h-1zM3 12h4v1h-4zM8 12h1v1h-1zM10 12h3v1h-3zM17 12h1v1h-1zM20 12h1v1h-1zM22 12h5v1h-5zM28 12h3v1h-3zM32 12h2v1h-2zM35 12h2v1h-2zM7 13h1v1h-1zM10 13h3v1h-3zM14 13h1v1h-1zM16 13h2v1h-2zM20 13h1v1h-1zM22 13h2v1h-2zM28 13h1v1h-1zM31 13h1v1h-1zM0 14h1v1h-1zM2 14h3v1h-3zM6 14h1v1h-1zM8 14h2v1h-2zM11 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM25 14h4v1h-4zM31 14h3v1h-3zM36 14h1v1h-1zM1 15h2v1h-2zM5 15h1v1h-1zM7 15h2v1h-2zM10 15h1v1h-1zM13 15h3v1h-3zM17 15h7v1h-7zM27 15h1v1h-1zM29 15h4v1h-4zM6 16h2v1h-2zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM24 16h4v1h-4zM29 16h4v1h-4zM34 16h2v1h-2zM0 17h2v1h-2zM3 17h2v1h-2zM8 17h1v1h-1zM10 17h1v1h-1zM12 17h2v1h-2zM15 17h1v1h-1zM18 17h1v1h-1zM20 17h2v1h-2zM28 17h1v1h-1zM31 17h1v1h-1zM33 17h1v1h-1zM35 17h1v1h-1zM4 18h1v1h-1zM6 18h2v1h-2zM11 18h2v1h-2zM15 18h2v1h-2zM18 18h2v1h-2zM21 18h2v1h-2zM27 18h1v1h-1zM30 18h2v1h-2zM35 18h2v1h-2zM2 19h3v1h-3zM10 19h2v1h-2zM14 19h2v1h-2zM18 19h5v1h-5zM26 19h2v1h-2zM29 19h2v1h-2zM32 19h1v1h-1zM36 19h1v1h-1zM1 20h1v1h-1zM6 20h2v1h-2zM9 20h2v1h-2zM12 20h2v1h-2zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM22 20h6v1h-6zM29 20h2v1h-2zM32 20h3v1h-3zM0 21h4v1h-4zM7 21h3v1h-3zM13 21h2v1h-2zM16 21h1v1h-1zM18 21h2v1h-2zM23 21h1v1h-1zM25 21h1v1h-1zM28 21h2v1h-2zM33 21h1v1h-1zM0 22h2v1h-2zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h2v1h-2zM15 22h2v1h-2zM18 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h5v1h-5zM30 22h4v1h-4zM35 22h2v1h-2zM0 23h1v1h-1zM10 23h1v1h-1zM13 23h2v1h-2zM19 23h2v1h-2zM23 23h1v1h-1zM26 23h4v1h-4zM31 23h2v1h-2zM35 23h2v1h-2zM0 24h2v1h-2zM3 24h1v1h-1zM6 24h1v1h-1zM8 24h3v1h-3zM12 24h1v1h-1zM14 24h2v1h-2zM18 24h9v1h-9zM28 24h5v1h-5zM34 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM4 25h1v1h-1zM8 25h1v1h-1zM10 25h2v1h-2zM15 25h3v1h-3zM21 25h1v1h-1zM23 25h3v1h-3zM28 25h2v1h-2zM31 25h1v1h-1zM34 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM14 26h1v1h-1zM20 26h1v1h-1zM25 26h6v1h-6zM33 26h4v1h-4zM0 27h1v1h-1zM4 27h1v1h-1zM7 27h3v1h-3zM12 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM27 27h2v1h-2zM30 27h3v1h-3zM35 27h2v1h-2zM0 28h1v1h-1zM6 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM17 28h1v1h-1zM23 28h3v1h-3zM28 28h9v1h-9zM8 29h5v1h-5zM15 29h3v1h-3zM19 29h3v1h-3zM23 29h6v1h-6zM32 29h2v1h-2zM0 30h7v1h-7zM9 30h1v1h-1zM14 30h4v1h-4zM20 30h2v1h-2zM26 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h3v1h-3zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM15 31h4v1h-4zM21 31h4v1h-4zM28 31h1v1h-1zM32 31h2v1h-2zM35 31h2v1h-2zM0 32h1v1h-1zM2 32h3v1h-3zM6 32h1v1h-1zM8 32h1v1h-1zM10 32h2v1h-2zM16 32h1v1h-1zM19 32h1v1h-1zM21 32h1v1h-1zM24 32h9v1h-9zM34 32h1v1h-1zM36 32h1v1h-1zM0 33h1v1h-1zM2 33h3v1h-3zM6 33h1v1h-1zM8 33h1v1h-1zM12 33h2v1h-2zM15 33h1v1h-1zM17 33h2v1h-2zM20 33h1v1h-1zM22 33h2v1h-2zM29 33h2v1h-2zM32 33h2v1h-2zM36 33h1v1h-1zM0 34h1v1h-1zM2 34h3v1h-3zM6 34h1v1h-1zM8 34h3v1h-3zM14 34h3v1h-3zM18 34h2v1h-2zM22 34h1v1h-1zM27 34h2v1h-2zM35 34h2v1h-2zM0 35h1v1h-1zM6 35h1v1h-1zM9 35h5v1h-5zM15 35h1v1h-1zM19 35h3v1h-3zM24 35h1v1h-1zM27 35h2v1h-2zM30 35h1v1h-1zM32 35h1v1h-1zM36 35h1v1h-1zM0 36h7v1h-7zM8 36h1v1h-1zM10 36h1v1h-1zM13 36h1v1h-1zM15 36h1v1h-1zM17 36h3v1h-3zM22 36h2v1h-2zM25 36h1v1h-1zM27 36h1v1h-1zM29 36h1v1h-1zM32 36h5v1h-5z"/></svg>Scan to open the portfolio</div>
+ </div>
+ <footer class="sf"><span><b>Prepared by Fatima Rehan</b> · MGT-353 Supply Chain Analytics · IBA Karachi</span><span class="pg"></span></footer>
+ <aside class="notes">Prepared answers. Why not predict OTIF? Tested: AUC about 0.52. Isn't the model just the rule? It only scores lines the rule calls safe, and there it ranks risk (AUC 0.729 against 0.5). Why no accuracy? It hides the false-negative cost at a 50% base rate. Is this optimisation? No; documented rules, optimisation only in Milestone 3.</aside>
+</section>
+
+</main>
+</div>
+
+<div class="notes-panel" id="notes" aria-live="polite"><h4>Speaker notes</h4><div id="notes-body"></div></div>
+<nav class="controls" aria-label="Slide controls">
+ <div class="prog" id="prog"></div>
+ <a href="../../index.html" class="hide-sm">← Portfolio</a>
+ <div class="mid">
+  <button id="prev" type="button" aria-label="Previous slide">←</button>
+  <span class="count" id="count" aria-live="polite">1 / 12</span>
+  <button id="next" type="button" aria-label="Next slide">→</button>
+ </div>
+ <button id="btn-notes" type="button" aria-pressed="false" class="hide-sm">Notes <kbd>N</kbd></button>
+ <a href="Capstone_Presentation.pdf" class="hide-sm">PDF</a>
+ <button id="btn-fs" type="button" class="hide-sm">Full screen <kbd>F</kbd></button>
+</nav>
+
+<script type="application/json" id="deck-data">{"catch":{"rule":736,"model":254,"missed":218},"lift":[{"decile":1,"lines":150,"miss":68.7},{"decile":2,"lines":150,"miss":54.0},{"decile":3,"lines":150,"miss":44.7},{"decile":4,"lines":150,"miss":32.0},{"decile":5,"lines":150,"miss":32.7},{"decile":6,"lines":150,"miss":19.3},{"decile":7,"lines":150,"miss":21.3},{"decile":8,"lines":150,"miss":14.0},{"decile":9,"lines":150,"miss":14.0},{"decile":10,"lines":150,"miss":14.0}],"base_rate":31.5,"ablation":[{"set":"Buffer days only","auc":0.729},{"set":"Buffer + supplier history","auc":0.72},{"set":"Buffer + material history","auc":0.729},{"set":"Buffer + order size / split risk","auc":0.728},{"set":"Buffer + sourcing path","auc":0.723},{"set":"All features","auc":0.715},{"set":"All features except the date cushion","auc":0.52}]}</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById("deck-data").textContent || "{}");
+  const slides = [...document.querySelectorAll(".slide")];
+  const N = slides.length, stage = document.getElementById("deck");
+  const $ = id => document.getElementById(id);
+  let cur = 0;
+
+  slides.forEach((s, k) => { const pg = s.querySelector(".pg"); if (pg) pg.textContent = (k + 1) + " / " + N; });
+
+  function fit() {
+    const bar = 56, notesH = document.body.classList.contains("show-notes") ? 170 : 0;
+    const W = window.innerWidth, H = window.innerHeight - bar - notesH;
+    const s = Math.min(W / 1280, H / 720) * 0.97;
+    stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  function go(n) {
+    cur = Math.max(0, Math.min(N - 1, n));
+    slides.forEach((s, k) => { const on = k === cur; s.classList.toggle("active", on); s.setAttribute("aria-hidden", on ? "false" : "true"); s.inert = !on; });
+    $("count").textContent = (cur + 1) + " / " + N;
+    $("prog").style.width = ((cur + 1) / N * 100) + "%";
+    $("prev").disabled = cur === 0; $("next").disabled = cur === N - 1;
+    const notes = slides[cur].querySelector(".notes");
+    $("notes-body").innerHTML = notes ? notes.innerHTML : "";
+    if (location.hash !== "#" + (cur + 1)) history.replaceState(null, "", "#" + (cur + 1));
+  }
+  const fromHash = () => { const n = parseInt(location.hash.slice(1), 10); return Number.isFinite(n) ? n - 1 : 0; };
+
+  $("prev").onclick = () => go(cur - 1);
+  $("next").onclick = () => go(cur + 1);
+  const toggleNotes = () => { const on = document.body.classList.toggle("show-notes"); $("btn-notes").setAttribute("aria-pressed", on); fit(); };
+  const toggleFs = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); };
+  $("btn-notes").onclick = toggleNotes;
+  $("btn-fs").onclick = toggleFs;
+
+  document.addEventListener("keydown", e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const tag = (e.target.tagName || "").toLowerCase(), interactive = tag === "a" || tag === "button" || tag === "input";
+    const k = e.key;
+    if (k === "ArrowRight" || k === "ArrowDown" || k === "PageDown" || (k === " " && !interactive)) { e.preventDefault(); go(cur + 1); }
+    else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp") { e.preventDefault(); go(cur - 1); }
+    else if (k === "Home") { e.preventDefault(); go(0); }
+    else if (k === "End") { e.preventDefault(); go(N - 1); }
+    else if (k === "n" || k === "N") toggleNotes();
+    else if (k === "f" || k === "F") toggleFs();
+  });
+  let tx = null;
+  document.addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, {passive: true});
+  document.addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); tx = null; });
+  window.addEventListener("resize", fit);
+  window.addEventListener("hashchange", () => go(fromHash()));
+
+  /* ---------- charts (drawn from deck-data, written by tools/build_site.py) ---------- */
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent, text) => { const n = document.createElementNS(NS, tag); for (const a in attrs) n.setAttribute(a, attrs[a]); if (text != null) n.textContent = text; if (parent) parent.appendChild(n); return n; };
+  const inkOn = hex => { const h = hex.replace("#", ""); const [r, g, b] = [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16) / 255).map(c => c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4)); const L = .2126 * r + .7152 * g + .0722 * b; return (1.05 / (L + .05)) >= ((L + .05) / .05) ? "#ffffff" : "#0f1b2d"; };
+  const ink = "#0f1b2d", ink2 = "#4a5568", grid = "#e8ecf2", axis = "#b8c1cf";
+
+  if (D.catch) {
+    const c = D.catch, tot = c.rule + c.model + c.missed;
+    const segs = [["rule", c.rule, css("--accent"), "caught by the rule (promised after need)"], ["model", c.model, css("--s3"), "extra caught by the model"], ["missed", c.missed, axis, "not flagged"]];
+    $("deck-catch").innerHTML = segs.map(([k, v, col]) => `<div style="flex:${v};background:${col};color:${inkOn(col)}" title="${v.toLocaleString("en-US")} lines">${Math.round(v / tot * 100)}%</div>`).join("");
+    $("deck-catch-leg").innerHTML = segs.map(([k, v, col, lab]) => `<li><i style="background:${col}"></i><b>${v.toLocaleString("en-US")}</b> ${lab}</li>`).join("");
+  }
+
+  if (D.lift) {
+    const svg = $("deck-lift"), W = 520, H = 250, m = {l: 44, r: 8, t: 14, b: 40};
+    const iw = W - m.l - m.r, ih = H - m.t - m.b, ymax = 80, y = v => m.t + ih - v / ymax * ih;
+    [0, 20, 40, 60, 80].forEach(v => { el("line", {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v ? grid : axis}, svg); el("text", {x: m.l - 8, y: y(v) + 4, "text-anchor": "end", "font-size": 12, fill: ink2}, svg, v + "%"); });
+    const n = D.lift.length, bw = iw / n, col = css("--s1");
+    D.lift.forEach((d, i) => {
+      const x = m.l + i * bw + 5, w = bw - 10, top = y(d.miss), h = m.t + ih - top, r = Math.min(4, h);
+      const p = el("path", {d: `M${x},${m.t + ih} V${top + r} Q${x},${top} ${x + r},${top} H${x + w - r} Q${x + w},${top} ${x + w},${top + r} V${m.t + ih} Z`, fill: col}, svg);
+      el("title", {}, p, `Decile ${d.decile}: ${d.miss}% missed (${d.lines} lines)`);
+      el("text", {x: x + w / 2, y: m.t + ih + 17, "text-anchor": "middle", "font-size": 12, fill: ink2}, svg, d.decile);
+      if (i === 0 || i === n - 1) el("text", {x: x + w / 2, y: top - 6, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: ink}, svg, d.miss.toFixed(1) + "%");
+    });
+    if (D.base_rate != null) {
+      el("line", {x1: m.l, x2: W - m.r, y1: y(D.base_rate), y2: y(D.base_rate), stroke: ink2, "stroke-dasharray": "4 4"}, svg);
+      el("text", {x: W - m.r, y: y(D.base_rate) - 6, "text-anchor": "end", "font-size": 12, fill: ink2}, svg, `average ${D.base_rate}%`);
+    }
+    el("text", {x: m.l + iw / 2, y: H - 4, "text-anchor": "middle", "font-size": 12, fill: ink2}, svg, "Risk decile (1 = riskiest)");
+  }
+
+  if (D.ablation) {
+    const svg = $("deck-abl"), W = 520, H = 250, m = {l: 226, r: 44, t: 8, b: 30};
+    const iw = W - m.l - m.r, ih = H - m.t - m.b, lo = .45, hi = .80, x = v => m.l + (v - lo) / (hi - lo) * iw;
+    const rows = D.ablation, rh = ih / rows.length;
+    [.5, .6, .7, .8].forEach(v => { el("line", {x1: x(v), x2: x(v), y1: m.t, y2: m.t + ih, stroke: v === .5 ? ink2 : grid, "stroke-dasharray": v === .5 ? "4 4" : null}, svg); el("text", {x: x(v), y: H - 10, "text-anchor": "middle", "font-size": 12, fill: ink2}, svg, v.toFixed(1)); });
+    el("text", {x: x(.5) + 6, y: m.t + 12, "font-size": 11.5, fill: ink2}, svg, "coin flip");
+    rows.forEach((d, i) => {
+      const cy = m.t + i * rh + rh / 2, noCushion = /except the date cushion/.test(d.set), col = noCushion ? css("--s2") : css("--s1");
+      el("text", {x: m.l - 12, y: cy + 4, "text-anchor": "end", "font-size": 12.5, fill: ink, "font-weight": noCushion ? 700 : 400}, svg, d.set.replace("All features except the date cushion", "Without the date cushion"));
+      const c = el("circle", {cx: x(d.auc), cy, r: 6.5, fill: col, stroke: "#fff", "stroke-width": 2}, svg);
+      el("title", {}, c, `${d.set}: ROC-AUC ${d.auc.toFixed(3)}`);
+      el("text", {x: x(d.auc) + 11, y: cy + 4, "font-size": 12.5, "font-weight": 700, fill: ink}, svg, d.auc.toFixed(3));
+    });
+  }
+
+  go(fromHash());
+  fit();
+})();
+</script>
+</body>
+</html>

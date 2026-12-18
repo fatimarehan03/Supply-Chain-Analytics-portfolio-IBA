@@ -1,3 +1,5 @@
+<a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/"><img src="assets/img/og-card.jpg" alt="Supply arrives late: Supply Chain Analytics portfolio by Fatima Rehan. Forecast accuracy 82.6%, supplier OTIF 51.2%, 48.5% of PO lines ready by need, 82% of late lines caught by rule plus model." width="100%"></a>
+
 # Supply Chain Analytics Portfolio · Nishat Mills denim jeans
 
 **Fatima Rehan** · BBA, IBA Karachi · **MGT-353 Supply Chain Analytics** (Faculty: Faisal Jalal) · Fall 2026
@@ -6,11 +8,33 @@
 
 > Illustrative models built from public information and synthetic data. Not company internal data. Synthetic records are labelled in every file; company context comes from public sources cited in each milestone.
 
-### [▶ Open the portfolio site](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/) · [▶ Capstone Control Tower](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/dashboard/Control_Tower.html)
+### [▶ Portfolio site](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/) · [▶ Control Tower](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/dashboard/Control_Tower.html) · [▶ Capstone presentation](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/presentation/Capstone_Presentation.html) · [PDF backup](05-Capstone/presentation/Capstone_Presentation.pdf)
 
 ## The story in one line
 
 Demand is forecastable (82.6% accuracy), and prices hold to contract, but **only 48.5% of purchase-order lines arrive before production needs them**. Each milestone diagnoses one link of that chain, and the capstone control tower ties them into one decision system with a PO-delay prediction model.
+
+## See it first
+
+Click a preview to open the live page. Everything runs in the browser with no installs and also works offline from a downloaded copy.
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/dashboard/Control_Tower.html"><img src="assets/thumbs/ct-exec.jpg" alt="Control Tower CEO overview"></a><br><b>Capstone · Control Tower</b><br>Seven linked views, live scenario sliders, PO risk model</td>
+<td width="33%" valign="top"><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/presentation/Capstone_Presentation.html"><img src="assets/thumbs/deck.jpg" alt="Title slide of the capstone presentation"></a><br><b>Capstone · Presentation</b><br>12 slides with speaker notes; <a href="05-Capstone/presentation/Capstone_Presentation.pdf">PDF backup</a></td>
+<td width="33%" valign="top"><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/dashboard/Control_Tower.html#ml"><img src="assets/thumbs/ct-ml.jpg" alt="Predictive risk tab of the Control Tower"></a><br><b>Capstone · Predictive risk</b><br>Rule + model catches 82% of late PO lines on unseen months</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/01-forecasting/M1-Forecasting-Nishat-Mills/MGT353_Forecasting_M1_FatimaRehan_NishatMills_Dashboard.html"><img src="assets/thumbs/m1-dashboard.jpg" alt="Milestone 1 forecasting dashboard"></a><br><b>M1 · Forecasting</b><br>Commit 6,250 pairs, keep 1,900 flexible slots</td>
+<td valign="top"><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/02-Inventory/M2-Inventory-Management/03_Dashboards/Inventory_Dashboard.html"><img src="assets/thumbs/m2-dashboard.jpg" alt="Milestone 2 inventory dashboard"></a><br><b>M2 · Inventory</b><br>Daily position trigger lifts fill from 66.9% to 98.7%</td>
+<td valign="top"><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/03-%20Network-Sourcing/M3-Distribution-Network/dashboards/CEO.html"><img src="assets/thumbs/m3-ceo.jpg" alt="Milestone 3 network CEO dashboard"></a><br><b>M3 · Distribution network</b><br>Lahore east saves 0.4%, so run it as a reversible pilot</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/03-%20Network-Sourcing/M4-Procurement-Sourcing/03_Dashboards/CEO.html"><img src="assets/thumbs/m4-ceo.jpg" alt="Milestone 4 procurement CEO dashboard"></a><br><b>M4 · Procurement</b><br>Money leaks through time (51.2% OTIF), not price</td>
+<td valign="top"><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/dashboard/Control_Tower.html#risk"><img src="assets/thumbs/ct-risk.jpg" alt="Risk and ESG tab of the Control Tower"></a><br><b>Risk &amp; ESG</b><br>Late supply scores 25 of 25; about 62 g CO2e a pair</td>
+<td valign="top"><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/dashboard/Control_Tower.html#scn"><img src="assets/thumbs/ct-scn.jpg" alt="Decision challenge tab of the Control Tower"></a><br><b>Decision challenge</b><br>Move demand and lead time; see which materials tip below ROP</td>
+</tr>
+</table>
 
 ## Milestones
 
@@ -34,12 +58,14 @@ M1 forecast ─► BOM v1.0 ─► M2 inventory (ROP, safety stock) ─► M4 pr
 
 ```
 ├── index.html                      Portfolio landing page (GitHub Pages)
+├── assets/                         Shared theme (CSS, self-hosted fonts), favicon, social card, dashboard thumbnails
+├── tools/                          Scripts that rebuild the site data, thumbnails, deck PDF and social card
 ├── 00-Initial working/             Course exercise: Chenab Motors procurement spend analysis
 ├── 01-forecasting/                 Milestone 1 + Chenab spend forecasting exercise
 ├── 02-Inventory/                   Milestone 2: inventory management analytics (BOM v1.0 lives here)
 ├── 03- Network-Sourcing/           Milestone 3: distribution network · Milestone 4: procurement & sourcing
 ├── 04-risk-esg/                    Risk register and ESG indicators
-├── 05-Capstone/                    Control Tower, PO-delay ML model, report, demo script
+├── 05-Capstone/                    Control Tower, presentation deck, PO-delay ML model, report, demo script
 └── data/                           Shared practice dataset (synthetic) and data notes
 ```
 
@@ -54,6 +80,7 @@ Excel and Power Query (imports, joins, PivotTables, Solver), Python (pandas, Num
 * **Browse:** use the [portfolio site](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/); every dashboard opens in the browser.
 * **Offline:** download the repository (Code → Download ZIP) and double-click any `.html` dashboard.
 * **Rebuild:** each milestone README lists its commands. For the capstone: `pip install -r 05-Capstone/requirements.txt && python 05-Capstone/src/capstone.py && python 05-Capstone/src/build_control_tower.py`.
+* **Rebuild the site:** `python tools/build_site.py` redraws the landing page and deck charts from the same data file and stops if a figure typed on a slide no longer matches the data. With Playwright installed, `node tools/capture_thumbnails.js`, `node tools/export_deck.js` and `node tools/render_social_card.js` refresh the previews, the deck PDF and the social card. See [`tools/README.md`](tools/README.md).
 
 ## Data sources and integrity
 

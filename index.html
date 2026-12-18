@@ -5,170 +5,420 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Supply Chain Analytics Portfolio · Fatima Rehan · IBA Karachi</title>
 <meta name="description" content="MGT-353 Supply Chain Analytics portfolio: forecasting, inventory, distribution network, procurement, risk and ESG, and an integrated control tower for Nishat Mills denim jeans. Synthetic data.">
-<style>
-:root{color-scheme:light;--page:#f6f7f9;--surface:#fff;--surface-2:#eef1f5;--ink:#191919;--ink-2:#5c5c5c;--ring:rgba(11,11,11,.10);--brand:#12355b;--accent:#1b64be;--good:#006c10;--warn-bg:#fff4d6;--warn-ink:#4a3700}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--surface-2:#222;--ink:#efefef;--ink-2:#a3a3a3;--ring:rgba(255,255,255,.12);--brand:#0f2742;--accent:#6aabf1;--good:#53c556;--warn-bg:#3a2f10;--warn-ink:#f6e2a6}}
-*{box-sizing:border-box}
-body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--page);color:var(--ink)}
-a{color:var(--accent)}a:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
-.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--surface);padding:8px 12px;z-index:9}
-header{background:var(--brand);color:#fff}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.hero{padding:44px 0 36px}
-.eyebrow{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin:0}
-h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:8px 0 12px;max-width:820px}
-.hero p.lead{font-size:18px;opacity:.92;max-width:760px;margin:0 0 22px}
-.meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;opacity:.85}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px}
-.btn.primary{background:#fff;color:var(--brand)}
-.btn.ghost{border:1px solid rgba(255,255,255,.45);color:#fff}
-.note{background:var(--warn-bg);color:var(--warn-ink);font-size:14px;padding:8px 0}
-main{padding:32px 0 48px}
-h2{font-size:24px;margin:8px 0 6px}
-.sub{color:var(--ink-2);margin:0 0 18px;max-width:780px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 36px}
-.stat{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:14px 16px}
-.stat b{display:block;font-size:28px;line-height:1.2}.stat span{font-size:13.5px;color:var(--ink-2)}
-.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 36px;padding:0;list-style:none}
-.chain li{background:var(--surface);border:1px solid var(--ring);border-radius:999px;padding:6px 14px;font-size:14px}
-.chain li.arrow{border:0;background:none;padding:0;color:var(--ink-2)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
-.card{background:var(--surface);border:1px solid var(--ring);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column}
-.card .num{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
-.card h3{margin:4px 0 6px;font-size:19px}
-.card .q{color:var(--ink-2);font-size:14px;margin:0 0 10px}
-.card .find{font-size:15px;margin:0 0 14px;flex:1}
-.card .find strong{color:var(--good)}
-.links{display:flex;flex-wrap:wrap;gap:8px}
-.links a{font-size:14px;text-decoration:none;border:1px solid var(--ring);border-radius:8px;padding:6px 10px;background:var(--surface-2);color:var(--ink)}
-.links a:hover{border-color:var(--accent)}
-.links a.main{background:var(--accent);border-color:var(--accent);color:#fff}
-.feature{border:2px solid var(--accent)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:36px}
-.panel{background:var(--surface);border:1px solid var(--ring);border-radius:14px;padding:18px}
-.panel ul{margin:8px 0 0;padding-left:20px}.panel li{margin:4px 0}
-footer{color:var(--ink-2);font-size:13.5px;padding:24px 0 40px;border-top:1px solid var(--ring)}
-@media (max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
+<meta name="theme-color" content="#0b1f3a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Supply Chain Analytics Portfolio · Fatima Rehan">
+<meta property="og:description" content="Forecast, inventory, network, procurement and a PO-risk control tower for one denim jeans SKU. MGT-353, IBA Karachi.">
+<meta property="og:image" content="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/assets/img/og-card.jpg">
+<meta property="og:url" content="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/portfolio.css">
+<script>try { const t = localStorage.getItem("portfolio-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header>
- <div class="wrap hero">
-  <p class="eyebrow">MGT-353 Supply Chain Analytics · IBA Karachi · Fall 2026</p>
-  <h1>The forecast holds. The prices hold. Supply arrives late.</h1>
-  <p class="lead">A semester-long supply chain analytics portfolio on one export product: Nishat Mills men's 100% cotton indigo denim jeans. Five modules diagnose the chain link by link; the capstone control tower turns them into weekly decisions.</p>
-  <div class="meta"><span><strong>Fatima Rehan</strong></span><span>Company: Nishat Mills Limited (PSX: NML)</span><span>SKU NML-MJ-IND-ST-W32L32 · BOM v1.0</span><span>Faculty: Faisal Jalal</span></div>
-  <div class="cta">
-   <a class="btn primary" href="05-Capstone/dashboard/Control_Tower.html">Open the Control Tower →</a>
-   <a class="btn ghost" href="https://github.com/fatimarehan03/Supply-Chain-Analytics-portfolio-IBA">View code on GitHub</a>
+
+<nav class="nav" aria-label="Primary">
+ <div class="wrap">
+  <a class="brand" href="#top">
+   <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#24589f"/><stop offset="1" stop-color="#0b1f3a"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><rect x="6.5" y="6.5" width="51" height="51" rx="10" fill="none" stroke="#f47230" stroke-width="2.2" stroke-dasharray="4 3.2"/><polyline points="15,42 25,33 33,37 48,21" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="21" r="4.2" fill="#ffb48a"/></svg>
+   <span>Supply Chain Analytics<small>Fatima Rehan · MGT-353</small></span>
+  </a>
+  <ul>
+   <li><a href="#story">Story</a></li>
+   <li><a href="#data">Live data</a></li>
+   <li><a href="#work">Milestones</a></li>
+   <li><a href="#demo">Demo day</a></li>
+   <li><a href="#method">Method</a></li>
+  </ul>
+  <button class="icon-btn" id="theme" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+  <a class="icon-btn" href="https://github.com/fatimarehan03/Supply-Chain-Analytics-portfolio-IBA" aria-label="Source code on GitHub" title="Source code on GitHub">
+   <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+  </a>
+ </div>
+</nav>
+
+<header class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <p class="eyebrow">MGT-353 Supply Chain Analytics · IBA Karachi · Fall 2026</p>
+   <h1>The forecast holds<span class="stop">.</span> The prices hold<span class="stop">.</span> <em>Supply arrives late<span class="stop">.</span></em></h1>
+   <p class="lede">One export product, followed link by link: Nishat Mills men's 100% cotton indigo denim jeans. Four milestones diagnose the chain; the capstone control tower turns them into this week's decisions.</p>
+   <ul class="meta" aria-label="Project facts">
+    <li><b>Fatima Rehan</b></li>
+    <li>Nishat Mills Limited (PSX: NML)</li>
+    <li>SKU NML-MJ-IND-ST-W32L32 · BOM v1.0</li>
+    <li>Faculty: Faisal Jalal</li>
+   </ul>
+   <div class="cta">
+    <a class="btn btn-primary" href="05-Capstone/dashboard/Control_Tower.html">Open the Control Tower <span aria-hidden="true">→</span></a>
+    <a class="btn btn-ghost" href="05-Capstone/presentation/Capstone_Presentation.html">View the presentation</a>
+   </div>
+  </div>
+  <div class="hero-visual">
+   <a class="frame" href="05-Capstone/dashboard/Control_Tower.html">
+    <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Control_Tower.html · CEO overview</span></div>
+    <img src="assets/thumbs/ct-exec.jpg" alt="Open the Control Tower: CEO overview with eight KPI tiles, the three priority actions and the module chain" width="1280" height="800" fetchpriority="high">
+   </a>
+   <div class="float-card"><b class="num" data-count="82" data-suffix="%">82%</b>of late PO lines caught on unseen months by rule + model triage</div>
   </div>
  </div>
 </header>
-<div class="note" role="note"><div class="wrap"><strong>Illustrative models built from public information and synthetic data. Not company internal data.</strong></div></div>
 
-<main id="main" class="wrap">
- <h2>The chain in four numbers</h2>
- <p class="sub">Each number comes from a different module, and together they locate the problem.</p>
+<aside class="disclosure" aria-label="Data disclosure"><div class="wrap"><strong>Illustrative models built from public information and synthetic data. Not company internal data.</strong> Data as of <span id="asof">31 Oct 2026</span>.</div></aside>
+
+<main id="main">
+
+<section class="block wrap" id="story" aria-labelledby="h-story">
+ <div class="section-head">
+  <div><p class="kicker">The diagnosis</p><h2 id="h-story">The chain in four numbers</h2></div>
+  <p>Each number comes from a different module. Read together, they show where the chain breaks: not demand, not price, but supply timing.</p>
+ </div>
  <div class="stats">
-  <div class="stat"><b>82.6%</b><span>forecast accuracy (100 − WAPE) on a 12-week holdout · M1</span></div>
-  <div class="stat"><b>66.9% → 98.7%</b><span>customer fill with a daily inventory-position trigger · M2</span></div>
-  <div class="stat"><b>51.2%</b><span>supplier on-time-in-full; prices close to contract · M4</span></div>
-  <div class="stat"><b>48.5%</b><span>of PO lines ready before production needs them · Capstone</span></div>
+  <div class="card stat reveal" style="--c:var(--m1)"><div class="val num" data-count="82.6" data-dec="1" data-suffix="%">82.6%</div><div class="lbl">forecast accuracy (100 − WAPE) on a 12-week holdout</div><div class="src"><span class="dot"></span>Milestone 1 · Forecasting</div></div>
+  <div class="card stat reveal" style="--c:var(--m2)"><div class="val num"><span data-count="66.9" data-dec="1" data-suffix="%">66.9%</span> → <span data-count="98.7" data-dec="1" data-suffix="%">98.7%</span></div><div class="lbl">customer fill with a daily inventory-position trigger</div><div class="src"><span class="dot"></span>Milestone 2 · Inventory</div></div>
+  <div class="card stat reveal" style="--c:var(--m4)"><div class="val num" data-count="51.2" data-dec="1" data-suffix="%">51.2%</div><div class="lbl">supplier on-time-in-full, while prices stay close to contract</div><div class="src"><span class="dot"></span>Milestone 4 · Procurement</div></div>
+  <div class="card stat reveal" style="--c:var(--cap)"><div class="val num" data-count="48.5" data-dec="1" data-suffix="%">48.5%</div><div class="lbl">of PO lines are ready before production needs them</div><div class="src"><span class="dot"></span>Capstone · Control Tower</div></div>
  </div>
 
- <h2>How the modules connect</h2>
- <ol class="chain" aria-label="Integration chain">
-  <li>M1 forecast: 636 pairs/week</li><li class="arrow" aria-hidden="true">→</li>
-  <li>BOM: 1.465 m denim/pair</li><li class="arrow" aria-hidden="true">→</li>
-  <li>M2 reorder points</li><li class="arrow" aria-hidden="true">→</li>
-  <li>M4 purchase orders</li><li class="arrow" aria-hidden="true">→</li>
-  <li>PO risk model</li><li class="arrow" aria-hidden="true">→</li>
-  <li>Control Tower actions</li>
+ <h3 style="margin:44px 0 14px">How the modules connect</h3>
+ <ol class="flow card" aria-label="Module chain from forecast to control tower actions">
+  <li style="--c:var(--m1)"><span class="step">1</span><b class="num">636 pairs/wk</b><span>M1 forecast, 12-week horizon</span></li>
+  <li style="--c:var(--m2)"><span class="step">2</span><b class="num">1.465 m/pair</b><span>BOM v1.0 denim, about 932 m a week</span></li>
+  <li style="--c:var(--m2)"><span class="step">3</span><b class="num">19 of 26</b><span>M2 items at or below reorder point</span></li>
+  <li style="--c:var(--m4)"><span class="step">4</span><b class="num">48.5% ready</b><span>M4 purchase orders by need date</span></li>
+  <li style="--c:var(--s8)"><span class="step">5</span><b class="num">26 lines</b><span>PO risk triage flags to expedite</span></li>
+  <li style="--c:var(--cap)"><span class="step">6</span><b>3 actions</b><span>Control Tower, owner and value</span></li>
  </ol>
+</section>
 
- <h2>Milestones</h2>
- <p class="sub">Every dashboard runs in the browser with no installs. Memos are one or two pages and lead with the decision.</p>
- <div class="cards">
-  <article class="card">
-   <span class="num">Milestone 1 · Forecasting</span>
-   <h3>Denim production commitment</h3>
-   <p class="q">How many pairs to commit for the next 12 weeks, and how much to keep flexible?</p>
-   <p class="find">Commit <strong>6,250 pairs</strong> and reserve 1,900 flexible slots. SES α 0.60 forecasts 7,633 pairs at 17.4% holdout WAPE, chosen over five other methods on bias and RMSE.</p>
-   <div class="links">
-    <a class="main" href="01-forecasting/M1-Forecasting-Nishat-Mills/MGT353_Forecasting_M1_FatimaRehan_NishatMills_Dashboard.html">Dashboard</a>
-    <a href="01-forecasting/M1-Forecasting-Nishat-Mills/MGT353_Forecasting_M1_FatimaRehan_NishatMills_Executive_Decision_Memo.pdf">Memo (PDF)</a>
-    <a href="01-forecasting/M1-Forecasting-Nishat-Mills/MGT353_Forecasting_M1_FatimaRehan_NishatMills_Decision_Storyboard.pdf">Storyboard</a>
-    <a href="https://github.com/fatimarehan03/Supply-Chain-Analytics-portfolio-IBA/tree/main/01-forecasting">Folder</a>
+<section class="block wrap" id="data" aria-labelledby="h-data">
+ <div class="section-head">
+  <div><p class="kicker">Live from the data</p><h2 id="h-data">What the numbers look like</h2></div>
+  <p>Drawn in your browser from the same data file that feeds the Control Tower. Hover for values, or open the table under each chart.</p>
+ </div>
+ <div class="charts">
+  <div class="card chart-card reveal">
+   <h3>Demand is steady enough to plan on</h3>
+   <p class="sub">Pairs per week. The shaded block is the 12-week holdout; the dashed line is the forecast that drives material needs.</p>
+   <div class="legend" aria-hidden="true"><span><i style="--c:var(--s1)"></i>Actual demand</span><span><i class="dash" style="--c:var(--s2)"></i>Forecast (SES α 0.60)</span></div>
+   <div class="chart" id="c-demand"></div>
+  </div>
+  <div class="card chart-card reveal">
+   <h3>Supply timing is the weak link</h3>
+   <p class="sub">Share of PO lines by month of issue: ready by the production need date versus on time and in full to the supplier's promise.</p>
+   <div class="legend" aria-hidden="true"><span><i style="--c:var(--s1)"></i>Ready by need date</span><span><i style="--c:var(--s2)"></i>OTIF to promise</span></div>
+   <div class="chart" id="c-ready"></div>
+  </div>
+ </div>
+ <div class="card chart-card reveal" style="margin-top:16px">
+  <h3>Who catches the late purchase orders</h3>
+  <p class="sub" id="catch-sub">Test months (May–Oct 2026), PO lines that went on to miss their production need date.</p>
+  <div class="catch" id="c-catch" role="img"></div>
+  <div class="catch-legend" id="catch-legend"></div>
+ </div>
+</section>
+
+<section class="block wrap" id="work" aria-labelledby="h-work">
+ <div class="section-head">
+  <div><p class="kicker">The work</p><h2 id="h-work">Milestones and capstone</h2></div>
+  <p>Every dashboard runs in the browser with no installs. Each memo is one or two pages and leads with the decision. Click a preview to open it.</p>
+ </div>
+ <div class="gallery">
+  <article class="card mcard featured reveal mod-cap">
+   <a class="thumb" href="05-Capstone/dashboard/Control_Tower.html"><img src="assets/thumbs/ct-ml.jpg" alt="Control Tower predictive risk tab: tiles, lift chart by risk decile and the signal test" loading="lazy" width="1280" height="800"><span class="open">Open dashboard →</span></a>
+   <div class="body">
+    <span class="tag"><span class="dot"></span>Capstone · Control Tower</span>
+    <h3>Which purchase orders will miss production?</h3>
+    <p class="q">What is happening, why, what is next, and what should management do this week?</p>
+    <p class="a">Seven linked views from CEO overview to scenario sliders. A rule plus a model flags late POs at release: <strong>82%</strong> of misses caught on unseen months, 254 of them on lines the rule alone calls safe.</p>
+    <div class="metric"><b class="num">26</b><span>overdue lines to expedite today · 19 lots to release (PKR 1.37m)</span></div>
+    <div class="links">
+     <a class="main" href="05-Capstone/dashboard/Control_Tower.html">Control Tower</a>
+     <a href="05-Capstone/presentation/Capstone_Presentation.html">Presentation</a>
+     <a href="https://github.com/fatimarehan03/Supply-Chain-Analytics-portfolio-IBA/blob/main/05-Capstone/notebooks/PO_Delay_Risk_Model.ipynb">ML notebook</a>
+     <a href="https://github.com/fatimarehan03/Supply-Chain-Analytics-portfolio-IBA/blob/main/05-Capstone/docs/Capstone_Report.md">Report</a>
+    </div>
    </div>
   </article>
-  <article class="card">
-   <span class="num">Milestone 2 · Inventory</span>
-   <h3>Pilot critical-material replenishment</h3>
-   <p class="q">Which reorder trigger and lot size protect service at least cost?</p>
-   <p class="find">A daily inventory-position trigger lifts modelled fill from 66.9% to <strong>98.7%</strong>, cuts stockout days from 72 to 4 and lowers relevant cost by PKR 3.56m.</p>
-   <div class="links">
-    <a class="main" href="02-Inventory/M2-Inventory-Management/03_Dashboards/Inventory_Dashboard.html">Dashboard</a>
-    <a href="02-Inventory/M2-Inventory-Management/04_Documentation/Management_Recommendation.pdf">Memo (PDF)</a>
-    <a href="02-Inventory/M2-Inventory-Management/00_BOM/BOM_v1.0_Review.pdf">BOM review</a>
-    <a href="https://github.com/fatimarehan03/Supply-Chain-Analytics-portfolio-IBA/tree/main/02-Inventory">Folder</a>
+
+  <article class="card mcard reveal mod-m1">
+   <a class="thumb" href="01-forecasting/M1-Forecasting-Nishat-Mills/MGT353_Forecasting_M1_FatimaRehan_NishatMills_Dashboard.html"><img src="assets/thumbs/m1-dashboard.jpg" alt="Milestone 1 forecasting dashboard: KPI strip, decision panel, demand history and method comparison" loading="lazy" width="1280" height="800"><span class="open">Open dashboard →</span></a>
+   <div class="body">
+    <span class="tag"><span class="dot"></span>Milestone 1 · Forecasting</span>
+    <h3>Denim production commitment</h3>
+    <p class="q">How many pairs to commit for the next 12 weeks, and how much to keep flexible?</p>
+    <p class="a">Commit <strong>6,250 pairs</strong> and reserve 1,900 flexible slots. SES α 0.60 was chosen from six methods on bias and RMSE within a WAPE tie.</p>
+    <div class="metric"><b class="num">17.4%</b><span>holdout WAPE · 7,633 pairs forecast</span></div>
+    <div class="links">
+     <a class="main" href="01-forecasting/M1-Forecasting-Nishat-Mills/MGT353_Forecasting_M1_FatimaRehan_NishatMills_Dashboard.html">Dashboard</a>
+     <a href="01-forecasting/M1-Forecasting-Nishat-Mills/MGT353_Forecasting_M1_FatimaRehan_NishatMills_Executive_Decision_Memo.pdf">Memo</a>
+     <a href="01-forecasting/M1-Forecasting-Nishat-Mills/MGT353_Forecasting_M1_FatimaRehan_NishatMills_Decision_Storyboard.pdf">Storyboard</a>
+     <a href="https://github.com/fatimarehan03/Supply-Chain-Analytics-portfolio-IBA/tree/main/01-forecasting">Folder</a>
+    </div>
    </div>
   </article>
-  <article class="card">
-   <span class="num">Milestone 3 · Distribution network</span>
-   <h3>Pilot a Lahore east DC, keep a fallback</h3>
-   <p class="q">Which DC footprint and lane allocation serve demand at lowest landed cost?</p>
-   <p class="find">The MILP moves distribution to Lahore east, but saves only <strong>0.4%</strong> of landed cost, so run it as a reversible pilot with Sheikhupura callable.</p>
-   <div class="links">
-    <a class="main" href="03-%20Network-Sourcing/M3-Distribution-Network/dashboards/CEO.html">CEO</a>
-    <a href="03-%20Network-Sourcing/M3-Distribution-Network/dashboards/COO.html">COO</a>
-    <a href="03-%20Network-Sourcing/M3-Distribution-Network/dashboards/Distribution.html">Distribution</a>
-    <a href="03-%20Network-Sourcing/M3-Distribution-Network/docs/Management_Recommendation.pdf">Memo (PDF)</a>
+
+  <article class="card mcard reveal mod-m2">
+   <a class="thumb" href="02-Inventory/M2-Inventory-Management/03_Dashboards/Inventory_Dashboard.html"><img src="assets/thumbs/m2-dashboard.jpg" alt="Milestone 2 inventory dashboard: role switch, filters, denim inventory position and replenishment alerts" loading="lazy" width="1280" height="800"><span class="open">Open dashboard →</span></a>
+   <div class="body">
+    <span class="tag"><span class="dot"></span>Milestone 2 · Inventory</span>
+    <h3>Pilot critical-material replenishment</h3>
+    <p class="q">Which reorder trigger and lot size protect service at least cost?</p>
+    <p class="a">A daily inventory-position trigger lifts modelled fill from 66.9% to <strong>98.7%</strong> and cuts stockout days from 72 to 4.</p>
+    <div class="metric"><b class="num">PKR 3.56m</b><span>lower relevant cost over the 182-day backtest</span></div>
+    <div class="links">
+     <a class="main" href="02-Inventory/M2-Inventory-Management/03_Dashboards/Inventory_Dashboard.html">Dashboard</a>
+     <a href="02-Inventory/M2-Inventory-Management/04_Documentation/Management_Recommendation.pdf">Memo</a>
+     <a href="02-Inventory/M2-Inventory-Management/00_BOM/BOM_v1.0_Review.pdf">BOM review</a>
+     <a href="https://github.com/fatimarehan03/Supply-Chain-Analytics-portfolio-IBA/tree/main/02-Inventory">Folder</a>
+    </div>
    </div>
   </article>
-  <article class="card">
-   <span class="num">Milestone 4 · Procurement &amp; sourcing</span>
-   <h3>Time, not price, is where money leaks</h3>
-   <p class="q">Where does source-to-pay lose money and time?</p>
-   <p class="find">Savings were mostly realised; the gap is <strong>51.2% OTIF</strong> and PKR 60.3m overdue payables. Pilot a qualified local backup source for denim, trims and MRO.</p>
-   <div class="links">
-    <a class="main" href="03-%20Network-Sourcing/M4-Procurement-Sourcing/03_Dashboards/CEO.html">CEO</a>
-    <a href="03-%20Network-Sourcing/M4-Procurement-Sourcing/03_Dashboards/COO.html">COO</a>
-    <a href="03-%20Network-Sourcing/M4-Procurement-Sourcing/03_Dashboards/Procurement_Manager.html">Procurement</a>
-    <a href="03-%20Network-Sourcing/M4-Procurement-Sourcing/04_Documentation/Management_Recommendation.pdf">Memo (PDF)</a>
+
+  <article class="card mcard reveal mod-m3">
+   <a class="thumb" href="03-%20Network-Sourcing/M3-Distribution-Network/dashboards/CEO.html"><img src="assets/thumbs/m3-ceo.jpg" alt="Milestone 3 CEO dashboard: savings, cost per pair, footprint and scenario resilience table" loading="lazy" width="1280" height="800"><span class="open">Open dashboard →</span></a>
+   <div class="body">
+    <span class="tag"><span class="dot"></span>Milestone 3 · Distribution network</span>
+    <h3>Pilot a Lahore east DC, keep a fallback</h3>
+    <p class="q">Which DC footprint and lane allocation serve demand at lowest landed cost?</p>
+    <p class="a">The MILP moves distribution to Lahore east but saves only <strong>0.4%</strong> of landed cost, so run it as a reversible pilot with Sheikhupura callable.</p>
+    <div class="metric"><b class="num">PKR 0.31m</b><span>annual run-rate saving · PKR 0.11m one-off setup</span></div>
+    <div class="links">
+     <a class="main" href="03-%20Network-Sourcing/M3-Distribution-Network/dashboards/CEO.html">CEO</a>
+     <a href="03-%20Network-Sourcing/M3-Distribution-Network/dashboards/COO.html">COO</a>
+     <a href="03-%20Network-Sourcing/M3-Distribution-Network/dashboards/Distribution.html">Distribution</a>
+     <a href="03-%20Network-Sourcing/M3-Distribution-Network/docs/Management_Recommendation.pdf">Memo</a>
+    </div>
    </div>
   </article>
-  <article class="card">
-   <span class="num">Risk &amp; ESG</span>
-   <h3>One critical risk, small transport footprint</h3>
-   <p class="q">Which risks and sustainability indicators matter for this product?</p>
-   <p class="find">Late supply scores <strong>25/25</strong>; outbound transport is about 62 g CO2e per pair. Water and energy are flagged as data gaps, not invented.</p>
-   <div class="links">
-    <a class="main" href="05-Capstone/dashboard/Control_Tower.html#risk">Heat map</a>
-    <a href="https://github.com/fatimarehan03/Supply-Chain-Analytics-portfolio-IBA/tree/main/04-risk-esg">Folder</a>
+
+  <article class="card mcard reveal mod-m4">
+   <a class="thumb" href="03-%20Network-Sourcing/M4-Procurement-Sourcing/03_Dashboards/CEO.html"><img src="assets/thumbs/m4-ceo.jpg" alt="Milestone 4 CEO dashboard: commitment, invoice and payable KPIs, trend and payment exposure by supplier" loading="lazy" width="1280" height="800"><span class="open">Open dashboard →</span></a>
+   <div class="body">
+    <span class="tag"><span class="dot"></span>Milestone 4 · Procurement and sourcing</span>
+    <h3>Time, not price, is where money leaks</h3>
+    <p class="q">Where does source-to-pay lose money and time?</p>
+    <p class="a">Savings were mostly realised; the gap is <strong>51.2% OTIF</strong> and PKR 60.3m of overdue payables. Pilot a qualified local backup source.</p>
+    <div class="metric"><b class="num">10,000</b><span>PO lines traced from PR to payment</span></div>
+    <div class="links">
+     <a class="main" href="03-%20Network-Sourcing/M4-Procurement-Sourcing/03_Dashboards/CEO.html">CEO</a>
+     <a href="03-%20Network-Sourcing/M4-Procurement-Sourcing/03_Dashboards/COO.html">COO</a>
+     <a href="03-%20Network-Sourcing/M4-Procurement-Sourcing/03_Dashboards/Procurement_Manager.html">Procurement</a>
+     <a href="03-%20Network-Sourcing/M4-Procurement-Sourcing/04_Documentation/Management_Recommendation.pdf">Memo</a>
+    </div>
    </div>
   </article>
-  <article class="card feature">
-   <span class="num">Capstone · Control Tower</span>
-   <h3>Which POs will miss production?</h3>
-   <p class="q">What is happening, why, what is next, and what should management do this week?</p>
-   <p class="find">Rule + model triage at PO release catches <strong>82%</strong> of misses on unseen months, 254 of them on lines the rule alone calls safe. Expedite 26 overdue lines, release 19 lots.</p>
-   <div class="links">
-    <a class="main" href="05-Capstone/dashboard/Control_Tower.html">Control Tower</a>
-    <a href="https://github.com/fatimarehan03/Supply-Chain-Analytics-portfolio-IBA/blob/main/05-Capstone/notebooks/PO_Delay_Risk_Model.ipynb">ML notebook</a>
-    <a href="https://github.com/fatimarehan03/Supply-Chain-Analytics-portfolio-IBA/blob/main/05-Capstone/docs/Capstone_Report.md">Report</a>
+
+  <article class="card mcard reveal mod-risk">
+   <a class="thumb" href="05-Capstone/dashboard/Control_Tower.html#risk"><img src="assets/thumbs/ct-risk.jpg" alt="Risk and ESG view: likelihood by impact heat map, risk register and ESG indicators" loading="lazy" width="1280" height="800"><span class="open">Open heat map →</span></a>
+   <div class="body">
+    <span class="tag"><span class="dot"></span>Risk and ESG</span>
+    <h3>One critical risk, a small transport footprint</h3>
+    <p class="q">Which risks and sustainability indicators matter for this product?</p>
+    <p class="a">Late supply scores <strong>25 of 25</strong>. Outbound transport is about 62 g CO2e per pair. Water and energy are flagged as data gaps, not invented.</p>
+    <div class="metric"><b class="num">10</b><span>risks scored on likelihood × impact, each with an owner and trigger</span></div>
+    <div class="links">
+     <a class="main" href="05-Capstone/dashboard/Control_Tower.html#risk">Heat map</a>
+     <a href="https://github.com/fatimarehan03/Supply-Chain-Analytics-portfolio-IBA/tree/main/04-risk-esg">Folder</a>
+    </div>
    </div>
   </article>
  </div>
-
- <div class="grid2">
-  <section class="panel" aria-labelledby="m-h"><h2 id="m-h">Methods</h2>
-   <ul><li>Naive, moving average, exponential smoothing, trend models and multiple regression on a common holdout</li><li>Safety stock, reorder point, EOQ, ABC/XYZ and policy backtests</li><li>Transportation LP and location-allocation MILP (PuLP)</li><li>Source-to-pay reconstruction, OTIF, PPV, savings leakage, AP ageing</li><li>Time-split ML classification with leakage controls (scikit-learn)</li><li>Excel and Power Query, Python, self-contained HTML dashboards</li></ul></section>
-  <section class="panel" aria-labelledby="i-h"><h2 id="i-h">Data integrity</h2>
-   <ul><li>All transactions are synthetic, seed 42, and tagged REAL / DERIVED / ASSUMED / SYNTHETIC</li><li>Public company facts are cited with source in each evidence file</li><li>Every milestone ships validation checks and three independently verified calculations</li><li>AI use is disclosed in an AI log per milestone, with corrections</li><li>No personal or confidential data is published</li></ul></section>
+ <h3 class="shelf-h" id="h-memos">Decision memos</h3>
+ <p class="shelf-sub">Each memo leads with the decision, then the evidence. Click a page to open the PDF.</p>
+ <div class="shelf">
+  <a class="paper mod-m1" href="01-forecasting/M1-Forecasting-Nishat-Mills/MGT353_Forecasting_M1_FatimaRehan_NishatMills_Executive_Decision_Memo.pdf"><img src="assets/thumbs/m1-memo.jpg" alt="First page of the Milestone 1 executive decision memo (PDF)" width="900" height="1273" loading="lazy"><span><b>Milestone 1</b>Executive decision memo · PDF</span></a>
+  <a class="paper mod-m1" href="01-forecasting/M1-Forecasting-Nishat-Mills/MGT353_Forecasting_M1_FatimaRehan_NishatMills_Decision_Storyboard.pdf"><img class="landscape" src="assets/thumbs/m1-storyboard.jpg" alt="First page of the Milestone 1 decision storyboard (PDF)" width="900" height="507" loading="lazy"><span><b>Milestone 1</b>Decision storyboard · PDF</span></a>
+  <a class="paper mod-m2" href="02-Inventory/M2-Inventory-Management/04_Documentation/Management_Recommendation.pdf"><img src="assets/thumbs/m2-memo.jpg" alt="First page of the Milestone 2 management recommendation (PDF)" width="900" height="1273" loading="lazy"><span><b>Milestone 2</b>Management recommendation · PDF</span></a>
+  <a class="paper mod-m3" href="03-%20Network-Sourcing/M3-Distribution-Network/docs/Management_Recommendation.pdf"><img src="assets/thumbs/m3-memo.jpg" alt="First page of the Milestone 3 management recommendation (PDF)" width="900" height="1273" loading="lazy"><span><b>Milestone 3</b>Management recommendation · PDF</span></a>
+  <a class="paper mod-m4" href="03-%20Network-Sourcing/M4-Procurement-Sourcing/04_Documentation/Management_Recommendation.pdf"><img src="assets/thumbs/m4-memo.jpg" alt="First page of the Milestone 4 management recommendation (PDF)" width="900" height="1273" loading="lazy"><span><b>Milestone 4</b>Management recommendation · PDF</span></a>
  </div>
+</section>
+
+<section class="demo" id="demo" aria-labelledby="h-demo">
+ <div class="wrap">
+  <div>
+   <p class="kicker" style="color:#ffb48a">Demo day · Monday 21 December 2026</p>
+   <h2 id="h-demo">Twenty minutes, mostly live</h2>
+   <p>The brief asks for a live demonstration over slides. The deck opens the story and then hands over to the Control Tower.</p>
+   <ol class="agenda">
+    <li><b>2 min</b>Company, product and the business problem</li>
+    <li><b>2 min</b>Data, synthetic versus public, and the analytical chain</li>
+    <li><b>5 min</b>Live Control Tower: CEO, procurement and inventory views</li>
+    <li><b>3 min</b>PO risk model: design, results and what it cannot do</li>
+    <li><b>3 min</b>Decision challenge scenarios and recommendations</li>
+    <li><b>5 min</b>Questions</li>
+   </ol>
+   <div class="cta">
+    <a class="btn btn-stitch" href="05-Capstone/presentation/Capstone_Presentation.html">Open the presentation</a>
+    <a class="btn btn-ghost" href="05-Capstone/presentation/Capstone_Presentation.pdf">Offline PDF</a>
+    <a class="btn btn-ghost" href="https://github.com/fatimarehan03/Supply-Chain-Analytics-portfolio-IBA/blob/main/05-Capstone/docs/Demo_Script.md">Demo script</a>
+   </div>
+  </div>
+  <a class="deck-preview" href="05-Capstone/presentation/Capstone_Presentation.html" aria-label="Open the capstone presentation"><img src="assets/thumbs/deck.jpg" alt="Title slide of the capstone presentation" loading="lazy" width="1280" height="720"></a>
+ </div>
+</section>
+
+<section class="block wrap" id="method" aria-labelledby="h-method">
+ <div class="section-head">
+  <div><p class="kicker">How it was built</p><h2 id="h-method">Method and data integrity</h2></div>
+  <p>Everything rebuilds from the repository with Python and a fixed seed. What is assumed or synthetic is labelled where it is used.</p>
+ </div>
+ <div class="info">
+  <div class="card">
+   <h3>Methods</h3>
+   <ul>
+    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 7"/></svg><span>Naive, moving average, exponential smoothing, trend models and multiple regression on a common holdout</span></li>
+    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3"/></svg><span>Safety stock, reorder point, EOQ, ABC/XYZ and policy backtests</span></li>
+    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 11l10-4M7 13l10 4"/></svg><span>Transportation LP and location-allocation MILP (PuLP) under five scenarios</span></li>
+    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg><span>Source-to-pay reconstruction: OTIF, price variance, savings leakage, three-way match, AP ageing</span></li>
+    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span>Time-split classification with leakage controls and a signal test (scikit-learn)</span></li>
+    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg><span>Excel with Power Query, Python, and self-contained HTML dashboards that work offline</span></li>
+   </ul>
+  </div>
+  <div class="card">
+   <h3>Data integrity</h3>
+   <ul>
+    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>All transactions are synthetic (seed 42) and tagged REAL, DERIVED, ASSUMED or SYNTHETIC</span></li>
+    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Public company facts are cited with their source in each evidence file</span></li>
+    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Milestones 2, 3 and 4 use one approved BOM v1.0 and one SKU</span></li>
+    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Every milestone ships its own validation checks (file or note)</span></li>
+    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>AI use is disclosed in a log per milestone, with the corrections made</span></li>
+    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>No personal or confidential data is published</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
 </main>
-<footer class="wrap">Fatima Rehan · IBA Karachi · MGT-353 Supply Chain Analytics. Illustrative models built from public information and synthetic data. Not company internal data. Nishat Mills is named only as the public context for an academic exercise; nothing here is endorsed by or represents the company.</footer>
+
+<footer class="site">
+ <div class="wrap">
+  <span>Prepared by Fatima Rehan · IBA Karachi · MGT-353 Supply Chain Analytics, Fall 2026.</span>
+  <span>Illustrative models built from public information and synthetic data. Not company internal data. Nishat Mills is named only as public context for an academic exercise; nothing here is endorsed by the company. · <a href="https://github.com/fatimarehan03/Supply-Chain-Analytics-portfolio-IBA">Source on GitHub</a></span>
+ </div>
+</footer>
+
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+<!-- SNAPSHOT:START (written by tools/build_site.py from 05-Capstone/outputs/control_tower_data.json) -->
+<script type="application/json" id="snapshot">{"as_of":"31 Oct 2026","demand":{"weeks":["2024-10-07","2024-10-14","2024-10-21","2024-10-28","2024-11-04","2024-11-11","2024-11-18","2024-11-25","2024-12-02","2024-12-09","2024-12-16","2024-12-23","2024-12-30","2025-01-06","2025-01-13","2025-01-20","2025-01-27","2025-02-03","2025-02-10","2025-02-17","2025-02-24","2025-03-03","2025-03-10","2025-03-17","2025-03-24","2025-03-31","2025-04-07","2025-04-14","2025-04-21","2025-04-28","2025-05-05","2025-05-12","2025-05-19","2025-05-26","2025-06-02","2025-06-09","2025-06-16","2025-06-23","2025-06-30","2025-07-07","2025-07-14","2025-07-21","2025-07-28","2025-08-04","2025-08-11","2025-08-18","2025-08-25","2025-09-01","2025-09-08","2025-09-15","2025-09-22","2025-09-29","2025-10-06","2025-10-13","2025-10-20","2025-10-27","2025-11-03","2025-11-10","2025-11-17","2025-11-24","2025-12-01","2025-12-08","2025-12-15","2025-12-22","2025-12-29","2026-01-05","2026-01-12","2026-01-19","2026-01-26","2026-02-02","2026-02-09","2026-02-16","2026-02-23","2026-03-02","2026-03-09","2026-03-16","2026-03-23","2026-03-30","2026-04-06","2026-04-13","2026-04-20","2026-04-27","2026-05-04","2026-05-11","2026-05-18","2026-05-25","2026-06-01","2026-06-08","2026-06-15","2026-06-22","2026-06-29","2026-07-06","2026-07-13","2026-07-20","2026-07-27","2026-08-03","2026-08-10","2026-08-17","2026-08-24","2026-08-31","2026-09-07","2026-09-14","2026-09-21","2026-09-28","2026-10-05","2026-10-12","2026-10-19","2026-10-26","2026-11-02","2026-11-09","2026-11-16","2026-11-23","2026-11-30","2026-12-07","2026-12-14","2026-12-21"],"actual":[515,740,791,426,886,563,552,471,747,786,590,595,713,537,744,987,762,717,847,644,467,659,464,507,527,634,576,432,601,653,603,616,631,565,711,508,588,587,578,641,680,573,526,848,620,811,698,577,562,460,493,387,648,822,597,552,588,741,823,660,607,441,690,786,395,458,581,638,740,904,892,667,546,473,596,548,749,571,670,592,833,729,628,714,806,683,641,673,705,822,869,614,839,614,586,681,767,802,550,918,796,369,737,621,null,null,null,null,null,null,null,null,null,null,null,null],"forecast":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,700.0,700.0,700.0,700.0,700.0,700.0,700.0,700.0,700.0,700.0,700.0,700.0,636.0,636.0,636.0,636.0,636.0,636.0,636.0,636.0,636.0,636.0,636.0,636.0],"holdout_start":"2026-07-13"},"monthly":{"month":["2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"],"ready":[63.0,43.6,47.1,49.6,47.8,49.2,48.7,52.0,49.3,51.4,49.6,47.4,50.2,50.7,48.0,50.4,49.3,47.4,42.4,47.3,47.0,45.9,50.5,50.4,42.7],"otif":[46.3,47.8,48.3,52.5,49.6,53.2,51.1,53.4,50.7,50.5,51.1,48.8,54.2,50.7,53.4,53.5,56.3,52.8,49.3,50.2,51.2,51.4,50.5,51.4,45.7]},"catch":{"rule":736,"model":254,"missed":218,"recall":82.0,"precision":77.0,"rule_recall":60.9}}</script>
+<!-- SNAPSHOT:END -->
+<script>
+(() => {
+"use strict";
+const $ = s => document.querySelector(s);
+const S = JSON.parse($("#snapshot").textContent || "{}");
+const fmt = (v, d = 0) => v == null ? "–" : Number(v).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* theme toggle */
+$("#theme").addEventListener("click", () => {
+  const root = document.documentElement, cur = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  root.dataset.theme = cur === "dark" ? "light" : "dark";
+  try { localStorage.setItem("portfolio-theme", root.dataset.theme); } catch (e) {}
+  drawAll();
+});
+
+/* reveal on scroll and count-up */
+const countUp = el => {
+  const end = +el.dataset.count, dec = +(el.dataset.dec || 0), suf = el.dataset.suffix || "";
+  if (reduce) { el.textContent = fmt(end, dec) + suf; return; }
+  const t0 = performance.now(), dur = 900;
+  const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(end * e, dec) + suf; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in"); e.target.querySelectorAll("[data-count]").forEach(countUp);
+  if (e.target.matches("[data-count]")) countUp(e.target);
+  io.unobserve(e.target);
+}), {threshold: .2}) : null;
+document.querySelectorAll(".reveal, .float-card [data-count]").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+
+if (S.as_of) $("#asof").textContent = S.as_of;
+
+/* tooltip */
+const tip = $("#tip");
+const showTip = (e, html) => { tip.innerHTML = html; tip.style.display = "block"; const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 10); tip.style.left = x + "px"; tip.style.top = (e.clientY + 16) + "px"; };
+const hideTip = () => { tip.style.display = "none"; };
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const inkOn = hex => { const n = parseInt(hex.replace("#", ""), 16), c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }), L = .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; return (1.05) / (L + .05) >= 4.5 ? "#ffffff" : "#0f1b2d"; };
+
+function tableView(host, cols, rows) {
+  const d = document.createElement("details"); d.className = "table-view";
+  d.innerHTML = `<summary>Show data table</summary><div class="tw"><table><thead><tr>${cols.map((c, i) => `<th scope="col" class="${i ? "n" : ""}">${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((v, i) => `<td class="${i ? "n" : ""}">${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  host.appendChild(d);
+}
+
+/* line chart: one y axis, 2px lines, crosshair tooltip, table view */
+function lineChart(id, o) {
+  const host = $(id); if (!host) return; host.innerHTML = "";
+  const W = Math.max(320, host.clientWidth), H = o.h || 250, m = {l: 46, r: 12, t: 12, b: 28};
+  const n = o.x.length, X = i => m.l + (W - m.l - m.r) * i / (n - 1);
+  const vals = o.series.flatMap(s => s.y.filter(v => v != null));
+  const lo = o.min ?? 0, hi = o.max ?? Math.ceil(Math.max(...vals) * 1.1 / 100) * 100, Y = v => H - m.b - (H - m.t - m.b) * (v - lo) / (hi - lo);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label)}">`;
+  if (o.band) s += `<rect x="${X(o.band[0])}" y="${m.t}" width="${X(o.band[1]) - X(o.band[0])}" height="${H - m.t - m.b}" fill="${css("--s1")}" opacity=".08"/><text x="${X(o.band[0]) + 6}" y="${m.t + 14}">${esc(o.bandLabel || "")}</text>`;
+  o.ticks.forEach(g => s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(g)}" y2="${Y(g)}" stroke="${css("--grid")}"/><text x="${m.l - 8}" y="${Y(g) + 4}" text-anchor="end">${o.yTick ? o.yTick(g) : fmt(g)}</text>`);
+  if (o.ref != null) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(o.ref)}" y2="${Y(o.ref)}" stroke="${css("--ink-3")}" stroke-dasharray="3 4"/><text x="${W - m.r}" y="${Y(o.ref) - 6}" text-anchor="end">${esc(o.refLabel)}</text>`;
+  const every = Math.ceil(n / (W < 520 ? 4 : 7));
+  o.x.forEach((x, i) => { if (i % every === 0) s += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle">${esc(o.xTick(x))}</text>`; });
+  o.series.forEach(se => {
+    let d = "", pen = false;
+    se.y.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? "L" : "M") + X(i).toFixed(1) + "," + Y(v).toFixed(1); pen = true; });
+    s += `<path d="${d}" fill="none" stroke="${css(se.color)}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" ${se.dash ? 'stroke-dasharray="6 4"' : ""}/>`;
+  });
+  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(lo)}" y2="${Y(lo)}" stroke="${css("--axis")}"/>`;
+  s += `<line class="xh" y1="${m.t}" y2="${H - m.b}" stroke="${css("--ink-3")}" stroke-width="1" visibility="hidden"/>`;
+  o.series.forEach((se, k) => s += `<circle class="pt" data-k="${k}" r="4.5" fill="${css(se.color)}" stroke="${css("--surface")}" stroke-width="2" visibility="hidden"/>`);
+  s += `<rect class="hit" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/></svg>`;
+  host.innerHTML = s;
+  const svg = host.querySelector("svg"), xh = svg.querySelector(".xh"), pts = svg.querySelectorAll(".pt");
+  svg.querySelector(".hit").addEventListener("mousemove", e => {
+    const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) * W / b.width, i = Math.max(0, Math.min(n - 1, Math.round((px - m.l) / (W - m.l - m.r) * (n - 1))));
+    xh.setAttribute("x1", X(i)); xh.setAttribute("x2", X(i)); xh.setAttribute("visibility", "visible");
+    pts.forEach(p => { const v = o.series[+p.dataset.k].y[i]; if (v == null) p.setAttribute("visibility", "hidden"); else { p.setAttribute("cx", X(i)); p.setAttribute("cy", Y(v)); p.setAttribute("visibility", "visible"); } });
+    showTip(e, `<b>${esc(o.xFull(o.x[i]))}</b>` + o.series.filter(se => se.y[i] != null).map(se => `${esc(se.name)}: ${o.fmt(se.y[i])}`).join("<br>"));
+  });
+  svg.querySelector(".hit").addEventListener("mouseleave", () => { hideTip(); xh.setAttribute("visibility", "hidden"); pts.forEach(p => p.setAttribute("visibility", "hidden")); });
+  tableView(host, [o.xName, ...o.series.map(se => se.name)], o.x.map((x, i) => [o.xFull(x), ...o.series.map(se => se.y[i] == null ? "" : o.fmt(se.y[i]))]));
+}
+
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const wk = d => { const [y, mo, da] = d.split("-"); return `${+da} ${MON[+mo - 1]} ${y}`; };
+const mo = d => { const [y, m] = d.split("-"); return `${MON[+m - 1]} ${y.slice(2)}`; };
+
+function drawAll() {
+  if (S.demand) {
+    const D = S.demand, x = D.weeks, hs = x.indexOf(D.holdout_start);
+    lineChart("#c-demand", {label: "Weekly demand, actual and forecast", x, xTick: d => mo(d.slice(0, 7)), xFull: d => "Week of " + wk(d), xName: "Week",
+      series: [{name: "Actual demand", color: "--s1", y: D.actual}, {name: "Forecast", color: "--s2", dash: 1, y: D.forecast}],
+      ticks: [0, 250, 500, 750, 1000], max: 1000, band: [hs, hs + 11], bandLabel: "holdout", fmt: v => fmt(v) + " pairs"});
+  }
+  if (S.monthly) {
+    const M = S.monthly;
+    lineChart("#c-ready", {label: "Monthly share of PO lines ready by need date and OTIF", x: M.month, xTick: mo, xFull: d => mo(d).replace(" ", " 20"), xName: "Month", min: 0, max: 100,
+      series: [{name: "Ready by need date", color: "--s1", y: M.ready}, {name: "OTIF to promise", color: "--s2", y: M.otif}],
+      ticks: [0, 25, 50, 75, 100], yTick: v => v + "%", ref: 95, refLabel: "illustrative 95% target", fmt: v => fmt(v, 1) + "%"});
+  }
+  if (S.catch) {
+    const C = S.catch, tot = C.rule + C.model + C.missed, host = $("#c-catch");
+    const parts = [["Caught by the rule (promised after need)", C.rule, "--accent"], ["Extra caught by the model", C.model, "--s3"], ["Not flagged", C.missed, "--axis"]];
+    host.setAttribute("aria-label", parts.map(p => `${p[0]}: ${p[1]} of ${tot}`).join("; "));
+    host.innerHTML = parts.map(p => `<div style="flex:${p[1]};background:${css(p[2])};color:${inkOn(css(p[2]))}" data-t="${esc(p[0])}" data-v="${p[1]}">${Math.round(p[1] / tot * 100)}%</div>`).join("");
+    host.querySelectorAll("div").forEach(d => { d.onmousemove = e => showTip(e, `<b>${d.dataset.t}</b>${fmt(+d.dataset.v)} of ${fmt(tot)} late lines`); d.onmouseleave = hideTip; });
+    $("#catch-legend").innerHTML = parts.map(p => `<span><span class="dot" style="--c:${css(p[2])};margin-right:8px"></span><b class="num">${fmt(p[1])}</b> ${esc(p[0].toLowerCase())}</span>`).join("") +
+      `<span>The rule alone catches ${C.rule_recall}% of late lines. The model ranks the lines the rule calls safe by how thin their buffer is, lifting recall to ${C.recall}% at ${C.precision}% precision.</span>`;
+  }
+}
+drawAll();
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawAll, 150); });
+})();
+</script>
 </body>
 </html>
