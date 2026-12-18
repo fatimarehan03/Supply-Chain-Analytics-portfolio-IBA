@@ -144,7 +144,9 @@ def procurement_module(f: pd.DataFrame):
     ext = f[f.origin != "Interunit"]
     kpi = dict(
         committed_PKR=ext.external_commitment_PKR.sum(),
-        invoiced_net_PKR=f.invoiced_net_PKR.sum(),
+        # Net of GST, discounts and posted credit notes: the same basis as Milestone 4's
+        # "net invoices" figure (external_actual_net_PKR), so the two reports agree.
+        invoiced_net_PKR=f.external_actual_net_PKR.sum(),
         paid_PKR=f.paid_PKR.sum(),
         ap_open_PKR=f.ap_balance_PKR.sum(),
         overdue_PKR=f.overdue_PKR.sum(),
@@ -170,7 +172,7 @@ def procurement_module(f: pd.DataFrame):
     kpi["top3_share_pct"] = float(share.sort_values(ascending=False).head(3).sum() * 100)
 
     monthly = f.groupby("issue_month").agg(
-        committed=("external_commitment_PKR", "sum"), invoiced=("invoiced_net_PKR", "sum"),
+        committed=("external_commitment_PKR", "sum"), invoiced=("external_actual_net_PKR", "sum"),
         otif_num=("otif_pass", "sum"), otif_den=("promise_due", "sum"),
         ready=("ready_by_need", "sum"), due=("required_due", "sum"),
         pr_to_po=("pr_to_po_days", "mean"), lines=("po_line_id", "count")).reset_index()

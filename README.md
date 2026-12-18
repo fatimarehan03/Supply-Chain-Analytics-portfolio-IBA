@@ -1,4 +1,4 @@
-<a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/"><img src="assets/img/og-card.jpg" alt="Supply arrives late: Supply Chain Analytics portfolio by Fatima Rehan. Forecast accuracy 82.6%, supplier OTIF 51.2%, 48.5% of PO lines ready by need, 82% of late lines caught by rule plus model." width="100%"></a>
+<a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/"><img src="assets/img/cover.jpg" alt="Cover: Supply Chain Analytics Portfolio by Fatima Rehan, MGT-353, IBA Karachi. Nishat Mills denim jeans followed from cotton and yarn to N-Denim weaving, the garment unit, the export finished-goods store, the distribution centre and buyers, with the milestone that covers each link and the break point: only 48.5% of purchase-order lines arrive by the need date." width="100%"></a>
 
 # Supply Chain Analytics Portfolio · Nishat Mills denim jeans
 
@@ -35,7 +35,7 @@ Click a preview to open the live page. Everything runs in the browser with no in
 <td valign="top"><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/dashboard/Control_Tower.html#scn"><img src="assets/thumbs/ct-scn.jpg" alt="Decision challenge tab of the Control Tower"></a><br><b>Decision challenge</b><br>Move demand and lead time; see which materials tip below ROP</td>
 </tr>
 <tr>
-<td valign="top"><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/presentation/How_It_Was_Built.html"><img src="assets/thumbs/deck-build.jpg" alt="Title slide of the How it was built presentation"></a><br><b>How it was built</b><br>Pipeline, AI use and the errors caught; <a href="05-Capstone/presentation/How_It_Was_Built.pdf">PDF</a> · <a href="05-Capstone/presentation/How_It_Was_Built_Notes.pdf">notes PDF</a></td>
+<td valign="top"><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/presentation/How_It_Was_Built.html"><img src="assets/thumbs/deck-build.jpg" alt="Title slide of the How it was built presentation"></a><br><b>How it was built</b><br>Pipeline, checks and the errors caught; <a href="05-Capstone/presentation/How_It_Was_Built.pdf">PDF</a> · <a href="05-Capstone/presentation/How_It_Was_Built_Notes.pdf">notes PDF</a></td>
 <td valign="top"><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/dashboard/Control_Tower.html#proc"><img src="assets/thumbs/ct-proc.jpg" alt="Procurement tab of the Control Tower"></a><br><b>Procurement &amp; suppliers</b><br>Committed against invoiced spend, supplier OTIF and payables ageing</td>
 <td valign="top"><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/dashboard/Control_Tower.html#inv"><img src="assets/thumbs/ct-inv.jpg" alt="Inventory and demand tab of the Control Tower"></a><br><b>Inventory &amp; demand</b><br>19 of 26 stock items at or below their reorder point</td>
 </tr>
@@ -97,4 +97,4 @@ The models show that the decision logic works on calibrated synthetic data, not 
 
 ## Authorship and AI use
 
-Prepared by Fatima Rehan. AI tools were used as accelerators for data synthesis, code and dashboard drafting, as the course requires; each milestone includes an AI-use and corrections log stating what was generated and what was checked by hand.
+Prepared by Fatima Rehan. AI tools were used as accelerators for data synthesis, code and dashboard drafting, as the course requires; each milestone includes an AI-use and corrections log stating what was generated and what was checked or corrected.

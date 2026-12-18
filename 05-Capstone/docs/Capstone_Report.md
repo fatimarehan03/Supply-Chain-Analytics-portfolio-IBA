@@ -56,7 +56,7 @@ Joins use the material ID shared by the BOM, M2 and M4. **Data integrity notes:*
 | Supplier OTIF | 51.2% | Far below an illustrative 95% target |
 | PO lines ready by need date | 48.5% | Main operational risk |
 | Items at or below ROP | 19 of 26 | Release PKR 1.37m of lots |
-| Committed / invoiced / paid | PKR 1,517m / 1,501m net / 1,610m incl. GST | Prices close to contract |
+| Committed / invoiced / paid | PKR 1,517m / 1,496m net of credits / 1,610m incl. GST | Prices close to contract (price variance −0.05%) |
 | Overdue payables | PKR 60.3m of 154.9m open | Clear invoices on hold |
 | PO rule + model (test months) | Recall 82%, precision 77%; model adds 254 catches the rule misses | Only the buffer between promised and need date carries signal |
 
