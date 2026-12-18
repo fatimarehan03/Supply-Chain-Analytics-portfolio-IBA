@@ -6,7 +6,7 @@ The course has no separate milestone brief for this module; the capstone guideli
 
 ## Key finding
 
-Supply timing is the dominant risk, not price or sustainability. Only 48.5% of PO lines are ready by the production need date (score 25/25, Critical), and 19 of 26 item-locations sit at or below their reorder point (16/25, High). Outbound transport emissions are small, about 55 g CO2e per pair (roughly 3.6 t over 24 months), so the network decision in Milestone 3 should be made on cost and continuity rather than carbon.
+Supply timing is the dominant risk, not price or sustainability. Only 48.5% of PO lines are ready by the production need date (score 25/25, Critical), and 19 of 26 item-locations sit at or below their reorder point (16/25, High). Outbound transport emissions are small, about 62 g CO2e per pair (roughly 4 t over 24 months), so the network decision in Milestone 3 should be made on cost and continuity rather than carbon.
 
 ## Files
 
@@ -36,7 +36,7 @@ Score = likelihood × impact, each 1–5. Ratings: 1–6 Low, 7–12 Medium, 13�
 
 | Pillar | Indicator | Value | Basis |
 |---|---|---|---|
-| E | Outbound road CO2e, Milestone 3 plans | 3.5–3.7 t over 24 months (53–56 g/pair) | pairs × road km × **0.75 kg/pair (assumed, 0.6–0.9)** × **0.10 kg CO2e/t-km (assumed, 0.06–0.15)** |
+| E | Outbound road CO2e, Milestone 3 plans | 3.9–4.2 t over 24 months (60–64 g/pair) | pairs × road km × **0.85 kg/pair (assumed, same as Milestone 3; range 0.6–0.9)** × **0.10 kg CO2e/t-km (assumed, 0.06–0.15)** |
 | E | Local share of external spend | 96.3% | Milestone 4 origin field |
 | E | Received material rejected at QA | 0.5% | Milestone 4 rejected ÷ received |
 | S | Supplier invoices overdue | 38.9% of open AP | Late payment hurts small local suppliers |

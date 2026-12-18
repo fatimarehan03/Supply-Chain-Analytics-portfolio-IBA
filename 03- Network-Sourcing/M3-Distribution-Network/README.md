@@ -1,7 +1,7 @@
 # Nishat Mills Limited | Distribution network optimisation
 
 **Fatima Rehan · IBA Karachi · MGT-353 · Portfolio Milestone 3**  
-**SKU** NML-JEAN-IND-3232, one packed pair of men's W32 × L32 100% cotton indigo jeans  
+**SKU** NML-MJ-IND-ST-W32L32, one packed pair of men's W32 × L32 100% cotton indigo denim jeans · **BOM** NML-BOM-MJ-001 v1.0 (approved in Milestone 2)  
 **Planning horizon** January 2027 to December 2028  
 **GitHub repository** [Supply Chain Analytics Portfolio](https://github.com/fatimarehan03/Supply-Chain-Analytics-portfolio-IBA/tree/main)
 
@@ -20,7 +20,7 @@ Pilot a short commitment at Lahore east (D1) with Sheikhupura (D0) retained as a
 | `dashboards/Dashboard_Exports.pdf`, `network_map.png` | Static management views and indicative Pakistan network |
 | `docs/Management_Recommendation.pdf` | Two-page decision memo |
 | `docs/` | Evidence, assumptions, model and validation, Power Query, ERD, KPI catalogue, dictionary and AI log |
-| `upstream/` | Standalone Assignment 1 BOM inputs plus matched historical demand and inventory model references |
+| `upstream/` | Approved BOM v1.0 tables copied from Milestone 2, plus the Milestone 1 forecast and Milestone 2 finished-goods policy references |
 | `data/` | Normalised synthetic network, demand, carriers, shipments and controls |
 | `outputs/` | Solver output, dashboard shipment fact, checks, position and sensitivity files |
 
@@ -31,6 +31,6 @@ Pilot a short commitment at Lahore east (D1) with Sheikhupura (D0) retained as a
 3. The Excel workbook is supplied. Its authoring script `build_workbook.mjs` uses the Codex `@oai/artifact-tool` runtime. Alternatively, refresh or rebuild the import layer in desktop Excel using `docs/Power_Query_Guide.md`. Costs are reconciled in `Cost Audit`.
 4. `python package_submission.py` regenerates the archive next to this directory.
 
-The SKU is an academic model of the earlier indigo jeans. The separately uploaded Assignment 1 BOM governs product structure. The Milestone 2 variant supplies forecast scale and finished-goods planning inputs through the documented crosswalk. The handoff boundary stops at forwarders or contracted consolidation depots in Pakistan. International freight and raw-material procurement sit outside the network cost model.
+The SKU, BOM v1.0, forecast scale and finished-goods policy are the same ones used in Milestones 1, 2 and 4. Distribution shipments concern finished pairs only; raw materials and machine spares belong to the upstream procurement model (Milestone 4). The handoff boundary stops at forwarders or contracted consolidation depots in Pakistan. International freight and raw-material procurement sit outside the network cost model.
 
-To use the supplied repository for LMS, add this Milestone 3 folder to the repository and submit the same repository URL with the ZIP. Exclude personal identifiers from a public copy where course instructions allow.
+The public repository copy excludes the student ERP number.

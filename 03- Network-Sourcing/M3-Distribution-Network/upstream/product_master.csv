@@ -1,6 +1,2 @@
-﻿sku,product_name,output_uom,site,basis_quantity,output_pack_qty,garments_per_carton,illustrative_status,provenance_tag
-NML-JEAN-IND-3232,Men's regular-fit five-pocket zip-fly indigo jeans W32 x L32,ea,Lahore Apparel,1,1,20,ILLUSTRATIVE,ASSUMED
-WASHED,Washed and finished jeans,ea,Lahore Apparel,1,,,ILLUSTRATIVE,ASSUMED
-SEWN,Sewn and trimmed jeans,ea,Lahore Apparel,1,,,ILLUSTRATIVE,ASSUMED
-PANELS,Cut denim panel set,set,Lahore Apparel,1,,,ILLUSTRATIVE,ASSUMED
-DENIM,"Rigid 100% cotton indigo denim, 1.50 m usable width",m,N-Denim Bhikki,1,,,ILLUSTRATIVE,ASSUMED
+﻿sku_id,company,psx_ticker,product_name,fit,waist_in,inseam_in,colour,main_fabric,output_uom,pairs_per_individual_pack,pairs_per_export_carton,channel,garment_site_id,student,erp,disclosure
+NML-MJ-IND-ST-W32L32,Nishat Mills Limited,NML,Men's 100% cotton indigo denim jeans,Straight,32,32,Dark indigo,"Rigid denim, 100% cotton main fabric",pair,1,20,Export wholesale (assumed),NML-GAR-01,Fatima Rehan,,Illustrative model built from public information and synthetic data. Not company internal data.

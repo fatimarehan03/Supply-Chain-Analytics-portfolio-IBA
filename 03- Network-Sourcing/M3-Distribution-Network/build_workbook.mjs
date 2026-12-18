@@ -48,7 +48,7 @@ for(const [name,rows] of Object.entries(data)){
 }
 
 header(overview,"Distribution network decision | Nishat Mills Limited");
-overview.getRange("B4").values=[["MGT-353 · Men's 100% cotton indigo jeans · NML-JEAN-IND-3232 · January 2027–December 2028"]];
+overview.getRange("B4").values=[["MGT-353 · Men's 100% cotton indigo jeans · NML-MJ-IND-ST-W32L32 · January 2027–December 2028"]];
 overview.getRange("B5").values=[["Scenario filter"]];
 overview.getRange("C5").values=[["Base"]];
 const cases=[...new Set(data.Scenarios.map(r=>r.scenario))];

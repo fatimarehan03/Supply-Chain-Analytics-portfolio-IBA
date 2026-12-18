@@ -1,41 +1,69 @@
 {
   "target": "PO line not accepted and available by the production need date (required_by)",
+  "design": "Two stages. Stage 1 rule: a line promised after its need date is flagged outright (87.5% of such training lines missed). Stage 2 model: logistic regression, buffer days only trained only on lines with buffer >= 0, the lines the rule calls safe. Richer feature sets were within 0.01 validation PR-AUC, so the simplest was kept.",
   "positive_rate_train": 51.3,
   "positive_rate_test": 51.9,
+  "segment_positive_rate_test": 31.5,
+  "segment_share_test": 64.5,
   "train_rows": 7647,
   "test_rows": 2327,
+  "segment_test_rows": 1500,
   "train_period": "15 Oct 2024 - 30 Apr 2026",
   "test_period": "01 May 2026 - 25 Oct 2026",
-  "algorithm": "Gradient boosting",
-  "threshold": 0.461,
-  "confusion": {
-    "tp": 955,
-    "fp": 247,
-    "fn": 253,
-    "tn": 872
+  "algorithm": "Hybrid: rule + logistic regression, buffer days only",
+  "stage2_algorithm": "logistic regression, buffer days only",
+  "stage2_features": [
+    "buffer_days"
+  ],
+  "threshold": 0.435,
+  "rule_rates": {
+    "7+ days late": 99.8,
+    "4-6 days late": 96.0,
+    "2-3 days late": 87.8,
+    "1 day late": 75.3
   },
+  "rule_hit_rate_train": 87.5,
+  "confusion": {
+    "tp": 990,
+    "fp": 296,
+    "fn": 218,
+    "tn": 823
+  },
+  "caught_by_rule": 736,
+  "caught_by_model": 254,
+  "segment_auc_buffer_only": 0.729,
+  "segment_auc_all": 0.715,
+  "segment_auc_without_cushion": 0.52,
   "features": [
+    "buffer_days",
+    "promised_lead_days",
+    "need_lead_days",
+    "supplier_hist_miss_rate",
+    "supplier_hist_late_days",
+    "supplier_hist_reject_rate",
+    "material_hist_miss_rate",
+    "material_hist_reject_rate",
     "log_qty",
-    "pr_approval_days",
+    "split_eligible",
     "pr_to_po_days",
     "rfq_to_award_days",
     "bid_count",
     "competitive_flag",
     "contract_applied",
-    "promised_lead_days",
-    "buffer_days",
-    "need_lead_days",
     "issue_month_num",
-    "supplier_hist_miss_rate",
     "category",
     "origin",
     "criticality",
     "sourcing_method",
-    "supplier_id",
-    "material_id"
+    "supplier_id"
   ],
+  "validation_pr_auc": {
+    "logistic regression, buffer days only": 0.504,
+    "logistic regression, all features": 0.499,
+    "gradient boosting, all features": 0.507
+  },
   "excluded": [
-    "last_receipt_date",
+    "the line's own last_receipt_date",
     "received/accepted/rejected qty",
     "lead_variance_days",
     "delay_driver",
@@ -49,236 +77,236 @@
       "tpr": 0.0
     },
     {
+      "fpr": 0.0,
+      "tpr": 0.0
+    },
+    {
+      "fpr": 0.0,
+      "tpr": 0.0
+    },
+    {
+      "fpr": 0.001,
+      "tpr": 0.106
+    },
+    {
+      "fpr": 0.001,
+      "tpr": 0.106
+    },
+    {
+      "fpr": 0.001,
+      "tpr": 0.106
+    },
+    {
       "fpr": 0.004,
-      "tpr": 0.238
+      "tpr": 0.267
     },
     {
-      "fpr": 0.011,
-      "tpr": 0.329
+      "fpr": 0.004,
+      "tpr": 0.267
     },
     {
-      "fpr": 0.016,
-      "tpr": 0.386
+      "fpr": 0.004,
+      "tpr": 0.267
     },
     {
-      "fpr": 0.022,
-      "tpr": 0.434
+      "fpr": 0.023,
+      "tpr": 0.437
     },
     {
-      "fpr": 0.029,
-      "tpr": 0.467
+      "fpr": 0.023,
+      "tpr": 0.437
     },
     {
-      "fpr": 0.036,
-      "tpr": 0.479
-    },
-    {
-      "fpr": 0.042,
-      "tpr": 0.509
-    },
-    {
-      "fpr": 0.049,
-      "tpr": 0.529
-    },
-    {
-      "fpr": 0.055,
-      "tpr": 0.542
-    },
-    {
-      "fpr": 0.061,
-      "tpr": 0.559
-    },
-    {
-      "fpr": 0.068,
-      "tpr": 0.574
-    },
-    {
-      "fpr": 0.074,
-      "tpr": 0.595
+      "fpr": 0.023,
+      "tpr": 0.437
     },
     {
       "fpr": 0.081,
-      "tpr": 0.606
+      "tpr": 0.609
     },
     {
-      "fpr": 0.087,
-      "tpr": 0.619
+      "fpr": 0.081,
+      "tpr": 0.609
     },
     {
-      "fpr": 0.096,
-      "tpr": 0.63
+      "fpr": 0.081,
+      "tpr": 0.609
     },
     {
-      "fpr": 0.104,
-      "tpr": 0.642
+      "fpr": 0.13,
+      "tpr": 0.7
     },
     {
-      "fpr": 0.114,
-      "tpr": 0.659
-    },
-    {
-      "fpr": 0.12,
-      "tpr": 0.673
-    },
-    {
-      "fpr": 0.127,
-      "tpr": 0.681
-    },
-    {
-      "fpr": 0.136,
-      "tpr": 0.69
-    },
-    {
-      "fpr": 0.141,
-      "tpr": 0.699
-    },
-    {
-      "fpr": 0.152,
-      "tpr": 0.708
-    },
-    {
-      "fpr": 0.163,
-      "tpr": 0.72
-    },
-    {
-      "fpr": 0.171,
-      "tpr": 0.744
-    },
-    {
-      "fpr": 0.178,
-      "tpr": 0.761
+      "fpr": 0.13,
+      "tpr": 0.7
     },
     {
       "fpr": 0.187,
-      "tpr": 0.769
+      "tpr": 0.776
     },
     {
-      "fpr": 0.201,
-      "tpr": 0.777
+      "fpr": 0.187,
+      "tpr": 0.776
     },
     {
-      "fpr": 0.221,
-      "tpr": 0.786
+      "fpr": 0.187,
+      "tpr": 0.776
     },
     {
-      "fpr": 0.232,
-      "tpr": 0.799
+      "fpr": 0.265,
+      "tpr": 0.82
     },
     {
-      "fpr": 0.248,
-      "tpr": 0.809
+      "fpr": 0.265,
+      "tpr": 0.82
     },
     {
-      "fpr": 0.26,
-      "tpr": 0.815
+      "fpr": 0.265,
+      "tpr": 0.82
     },
     {
-      "fpr": 0.27,
-      "tpr": 0.825
+      "fpr": 0.366,
+      "tpr": 0.867
     },
     {
-      "fpr": 0.293,
-      "tpr": 0.834
+      "fpr": 0.366,
+      "tpr": 0.867
     },
     {
-      "fpr": 0.305,
-      "tpr": 0.843
+      "fpr": 0.366,
+      "tpr": 0.867
     },
     {
-      "fpr": 0.34,
-      "tpr": 0.849
+      "fpr": 0.449,
+      "tpr": 0.899
     },
     {
-      "fpr": 0.362,
-      "tpr": 0.855
+      "fpr": 0.449,
+      "tpr": 0.899
     },
     {
-      "fpr": 0.373,
-      "tpr": 0.863
+      "fpr": 0.449,
+      "tpr": 0.899
     },
     {
-      "fpr": 0.386,
-      "tpr": 0.869
-    },
-    {
-      "fpr": 0.403,
-      "tpr": 0.876
-    },
-    {
-      "fpr": 0.416,
-      "tpr": 0.881
-    },
-    {
-      "fpr": 0.434,
-      "tpr": 0.889
-    },
-    {
-      "fpr": 0.458,
-      "tpr": 0.896
-    },
-    {
-      "fpr": 0.489,
-      "tpr": 0.902
-    },
-    {
-      "fpr": 0.51,
-      "tpr": 0.908
-    },
-    {
-      "fpr": 0.527,
-      "tpr": 0.914
-    },
-    {
-      "fpr": 0.55,
+      "fpr": 0.547,
       "tpr": 0.921
     },
     {
-      "fpr": 0.564,
-      "tpr": 0.925
+      "fpr": 0.547,
+      "tpr": 0.921
     },
     {
-      "fpr": 0.598,
-      "tpr": 0.933
+      "fpr": 0.636,
+      "tpr": 0.945
     },
     {
-      "fpr": 0.64,
-      "tpr": 0.94
+      "fpr": 0.636,
+      "tpr": 0.945
     },
     {
-      "fpr": 0.667,
-      "tpr": 0.946
+      "fpr": 0.636,
+      "tpr": 0.945
     },
     {
-      "fpr": 0.702,
-      "tpr": 0.952
+      "fpr": 0.71,
+      "tpr": 0.96
     },
     {
-      "fpr": 0.728,
-      "tpr": 0.958
+      "fpr": 0.71,
+      "tpr": 0.96
     },
     {
-      "fpr": 0.757,
-      "tpr": 0.966
+      "fpr": 0.71,
+      "tpr": 0.96
     },
     {
-      "fpr": 0.791,
-      "tpr": 0.972
+      "fpr": 0.783,
+      "tpr": 0.969
     },
     {
-      "fpr": 0.845,
-      "tpr": 0.977
+      "fpr": 0.783,
+      "tpr": 0.969
     },
     {
-      "fpr": 0.9,
-      "tpr": 0.982
+      "fpr": 0.783,
+      "tpr": 0.969
     },
     {
-      "fpr": 0.937,
+      "fpr": 0.858,
+      "tpr": 0.978
+    },
+    {
+      "fpr": 0.858,
+      "tpr": 0.978
+    },
+    {
+      "fpr": 0.858,
+      "tpr": 0.978
+    },
+    {
+      "fpr": 0.913,
       "tpr": 0.988
     },
     {
-      "fpr": 0.971,
-      "tpr": 0.994
+      "fpr": 0.913,
+      "tpr": 0.988
+    },
+    {
+      "fpr": 0.949,
+      "tpr": 0.995
+    },
+    {
+      "fpr": 0.949,
+      "tpr": 0.995
+    },
+    {
+      "fpr": 0.949,
+      "tpr": 0.995
+    },
+    {
+      "fpr": 0.979,
+      "tpr": 0.999
+    },
+    {
+      "fpr": 0.979,
+      "tpr": 0.999
+    },
+    {
+      "fpr": 0.979,
+      "tpr": 0.999
+    },
+    {
+      "fpr": 0.989,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.989,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.989,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.996,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.996,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.996,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.999,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.999,
+      "tpr": 1.0
     },
     {
       "fpr": 1.0,

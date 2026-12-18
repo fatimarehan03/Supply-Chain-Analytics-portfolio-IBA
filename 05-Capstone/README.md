@@ -19,8 +19,8 @@ Seven views: **CEO overview**, **Procurement & suppliers**, **Inventory & demand
 |---|---|---|
 | Descriptive | What is happening? | PKR 1,517m committed spend; supplier OTIF 51.2%; only **48.5%** of PO lines ready by the need date; 19 of 26 item-locations at or below ROP; PKR 60.3m payables overdue |
 | Diagnostic | Why? | The buffer between promised date and need date drives misses: lines promised after need almost always miss, and 0–5 days of buffer is not enough. Prices are not the issue (PPV −PKR 0.74m, leakage PKR 1.21m) |
-| Predictive | What is likely next? | The PO model ranks lines by miss risk at release (ROC-AUC 0.856, ~80% recall at ~80% precision on unseen months) |
-| Prescriptive | What should we do? | (1) Expedite the 26 open lines already past need date, 11 of them line-stopping; (2) release 19 replenishment lots worth PKR 1.37m and move to the daily position trigger (fill 66.9% → 98.7% in Milestone 2); (3) gate every PO release on the model's risk band and qualify a local backup source (Milestone 4) |
+| Predictive | What is likely next? | Rule + model triage at PO release catches 82% of misses at 77% precision on unseen months; the model adds 254 catches among lines the rule calls safe |
+| Prescriptive | What should management do? | (1) Expedite the 26 open lines already past need date, 11 of them line-stopping; (2) release 19 replenishment lots worth PKR 1.37m and move to the daily position trigger (fill 66.9% → 98.7% in Milestone 2); (3) gate every PO release on the model's risk band and qualify a local backup source (Milestone 4) |
 
 Recommendations are documented business rules fed by model outputs; they are not mathematical optimisation (optimisation was done in Milestone 3).
 
@@ -39,12 +39,13 @@ Milestone 4 uses an 18× plant-throughput teaching scale over Milestone 2's sing
 | Item | Detail |
 |---|---|
 | Target | PO line not accepted and available by its production need date (`required_by`). Lateness to supplier promise was tested first and was close to random (ROC-AUC ≈ 0.52), so it was rejected as a target |
-| Features | Only facts known at PO issue: supplier, material, category, origin, criticality, sourcing method, bids, contract, PR/RFQ/approval cycle times, promised lead time, buffer days, supplier's miss rate on earlier receipts |
+| Design | Two stages. **Rule:** a line promised after its need date is flagged outright (87.5% of such training lines missed). **Model:** lines with buffer ≥ 0, which the rule calls safe although 31.5% still miss, are ranked by a classifier trained only on those lines. The first version used one classifier for all lines; its AUC was mostly credit for the rule, so it was replaced |
+| Signals tested | 21 facts known at PO issue, in six groups: date cushion (buffer days, promised and need lead times), supplier history (miss rate, mean days late, QA-rejection rate on earlier receipts), material history, order size, sourcing path, context (month, category, criticality, supplier) |
 | Leakage guard | Receipt dates and quantities, QA, lead-time variance, delay driver, OTIF flags, NCR, invoice and payment fields are excluded |
-| Split | Time-based: train on 7,647 lines issued 15 Oct 2024–30 Apr 2026, test on 2,327 lines issued 1 May–25 Oct 2026. Threshold picked on Feb–Apr 2026 for ~80% recall, then frozen |
-| Result (test) | Logistic regression and gradient boosting both ROC-AUC 0.856, PR-AUC 0.88. Gradient boosting: recall 79.1%, precision 79.5%; 253 misses not flagged, 247 false alarms. The rule "promised after need" alone: precision 89%, recall 61% |
-| Honest caveat | The model leans almost entirely on buffer days; other features add little in this synthetic data |
-| Early-warning back-test | On 30 Sep 2026, High-band lines went on to miss 88.9% of the time vs 21.9% for Low-band; recall on that small slice was 50% |
+| Split and selection | Time-based: train on 7,647 lines issued 15 Oct 2024–30 Apr 2026, test on 2,327 lines issued 1 May–25 Oct 2026. Feb–Apr 2026 picks the stage-2 model (three candidates; simplest within 0.01 validation PR-AUC wins) and the threshold for ~80% combined recall, then both are frozen |
+| Result (test) | Rule + model: recall 82.0%, precision 77.0%, ROC-AUC 0.859; 736 misses caught by the rule and 254 more by the model; 218 misses not flagged, 296 false alarms. Rule alone: precision 89%, recall 61%. On lines the rule calls safe the model scores ROC-AUC 0.729, where the rule scores 0.500 |
+| What each signal adds | On lines the rule calls safe: buffer days alone 0.729; all 21 signals 0.715; all signals except the date cushion 0.520 (coin flip). Only the date cushion predicts misses here, because the Milestone 4 generator draws QA rejections and delivery noise at random. Supplier-specific drivers need real ERP history to test. See `outputs/ml_signal_ablation.csv` |
+| Early-warning back-test | On 30 Sep 2026 the rule flagged 12 lines (11 missed) and the model 20 more (11 missed). High-band lines missed 84.2% of the time vs 21.7% for Low-band; recall on that small slice was 52% |
 
 Walk-through with charts: [`notebooks/PO_Delay_Risk_Model.ipynb`](notebooks/PO_Delay_Risk_Model.ipynb).
 
@@ -67,7 +68,8 @@ Walk-through with charts: [`notebooks/PO_Delay_Risk_Model.ipynb`](notebooks/PO_D
 | [`notebooks/PO_Delay_Risk_Model.ipynb`](notebooks/PO_Delay_Risk_Model.ipynb) | Executed ML notebook |
 | [`src/capstone.py`](src/capstone.py) | Integration model, ML, risk register, scenarios, ESG; writes `outputs/` |
 | [`src/build_control_tower.py`](src/build_control_tower.py) · [`src/control_tower_template.html`](src/control_tower_template.html) | Builds the dashboard from `outputs/control_tower_data.json` |
-| [`outputs/`](outputs/) | Risk registers, model comparison and card, feature importance, lift, inventory actions, supplier ranking, scenarios |
+| [`src/make_notebook.py`](src/make_notebook.py) | Rebuilds and executes the ML notebook from the same code |
+| [`outputs/`](outputs/) | Risk registers, model comparison and card, signal ablation, feature importance, lift, inventory actions, supplier ranking, scenarios |
 | [`docs/Capstone_Report.md`](docs/Capstone_Report.md) | Company overview, supply chain map, data integrity, KPI definitions, recommendations and value |
 | [`docs/Demo_Script.md`](docs/Demo_Script.md) | 20-minute live demo plan and prepared answers for the decision challenge |
 | [`docs/AI_Use_Log.md`](docs/AI_Use_Log.md) | AI assistance disclosure and what was checked |
@@ -78,10 +80,15 @@ Walk-through with charts: [`notebooks/PO_Delay_Risk_Model.ipynb`](notebooks/PO_D
 pip install -r 05-Capstone/requirements.txt
 python 05-Capstone/src/capstone.py            # rebuilds outputs/ and 04-risk-esg/outputs/
 python 05-Capstone/src/build_control_tower.py # rebuilds dashboard/Control_Tower.html
+python 05-Capstone/src/make_notebook.py       # re-executes notebooks/PO_Delay_Risk_Model.ipynb
 ```
 
 Run from the repository root (seed 42). The script reads Milestone 2, 3 and 4 files in place, so keep the repository structure intact.
 
 ## Limitations
 
-All transactions are synthetic; the ML model learns the generator's logic, not real supplier behaviour. Every open PO line at the as-of date is already past need, so today's expedite list is rule-based and the model's value is shown by back-test. Scenario ROPs use the normal approximation, which is weak for intermittent MRO spares. To validate with real data, Nishat Mills would need ERP PO history with need dates, receipt and QA timestamps, actual stock positions, and line-stoppage logs.
+All transactions are synthetic; the ML model learns the generator's logic, not real supplier behaviour. In this data only the date cushion predicts misses, because the Milestone 4 generator draws QA rejections and delivery noise at random; supplier- and material-specific drivers can only be tested on real ERP history. Every open PO line at the as-of date is already past need, so today's expedite list is rule-based and the model's value is shown by back-test. Scenario ROPs use the normal approximation, which is weak for intermittent MRO spares. To validate with real data, Nishat Mills would need ERP PO history with need dates, receipt and QA timestamps, actual stock positions, and line-stoppage logs.
+
+## Authorship and AI use
+
+Prepared by Fatima Rehan. AI assistance and the checks applied to it are disclosed in [`docs/AI_Use_Log.md`](docs/AI_Use_Log.md).

@@ -1,6 +1,6 @@
 # Network and Sourcing Analytics
 
-Distribution network design and procurement analytics for MGT-353. Both milestones model the same Nishat Mills denim jeans family. Milestone 4 uses the approved BOM v1.0 and SKU NML-MJ-IND-ST-W32L32 from Milestone 2. Milestone 3 used a separately approved Assignment 1 BOM under SKU ID NML-JEAN-IND-3232 and carries the Milestone 2 forecast and finished-goods policy through a disclosed crosswalk (see `M3-Distribution-Network/docs/Evidence_and_Provenance.md`).
+Distribution network design and procurement analytics for MGT-353. Both milestones model the same Nishat Mills denim jeans family. Milestone 4 uses the approved BOM v1.0 and SKU NML-MJ-IND-ST-W32L32 from Milestone 2. Milestone 3 uses the same BOM v1.0 and SKU, carrying the Milestone 2 forecast, fabric usage, cost roll-up and finished-goods policy directly (see `M3-Distribution-Network/docs/Evidence_and_Provenance.md`).
 
 > Illustrative models built from public information and synthetic data. Not company internal data.
 

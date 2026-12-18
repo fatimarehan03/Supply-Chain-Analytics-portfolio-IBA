@@ -159,11 +159,11 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
  <p class="lede" id="ml-lede"></p>
  <div class="grid k4" id="ml-tiles"></div>
  <div class="grid c2" style="margin-top:14px">
-  <div class="card"><h3>Riskiest decile misses far more often</h3><p class="sub">Test months only. Share of PO lines that actually missed the need date, by model risk decile (10 = riskiest).</p><div class="chart" id="ml-lift"></div></div>
-  <div class="card"><h3>What the model relies on</h3><p class="sub">Permutation importance on the test months: drop in PR-AUC when a feature is shuffled.</p><div class="chart" id="ml-imp"></div></div>
+  <div class="card"><h3>Lines the rule calls safe still differ in risk</h3><p class="sub">Test months, lines promised on or before their need date only. Share that actually missed, by model risk decile (10 = riskiest).</p><div class="chart" id="ml-lift"></div></div>
+  <div class="card"><h3>What each signal adds where the rule is blind</h3><p class="sub">ROC-AUC on the same lines when the model gets each group of signals. The dashed line at 0.5 is a coin flip.</p><div class="chart" id="ml-imp"></div></div>
  </div>
  <div class="grid c2" style="margin-top:14px">
-  <div class="card"><h3>Model comparison on unseen months</h3><p class="sub">Threshold chosen on the last three training months to reach about 80% recall, then fixed.</p><div class="tablewrap" id="ml-comp"></div><div class="callout" id="ml-read"></div></div>
+  <div class="card"><h3>Model comparison on unseen months</h3><p class="sub">Thresholds chosen on the last three training months to reach about 80% recall, then fixed. "Where rule is blind" = ROC-AUC on lines promised on or before need.</p><div class="tablewrap" id="ml-comp"></div><div class="callout" id="ml-read"></div></div>
   <div class="card"><h3>Model card</h3><dl class="kv" id="ml-card"></dl></div>
  </div>
  <div class="card" style="margin-top:14px"><h3>Open PO lines today: expedite list</h3><p class="sub" id="reg-sub"></p><div class="tablewrap" id="reg-open"></div></div>
@@ -286,7 +286,7 @@ function lineChart(id, o) {
   if (o.band) s += `<rect x="${X(o.band[0])}" y="${m.t}" width="${X(o.band[1]) - X(o.band[0])}" height="${H - m.t - m.b}" fill="var(--band)"/><text x="${X(o.band[0]) + 4}" y="${m.t + 12}">${esc(o.bandLabel || "")}</text>`;
   grid.forEach(g => s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(g)}" y2="${Y(g)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${Y(g) + 4}" text-anchor="end">${o.yFmt ? o.yFmt(g) : fmt(g)}</text>`);
   s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(lo)}" y2="${Y(lo)}" stroke="var(--axis)"/>`;
-  if (o.ref != null) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(o.ref)}" y2="${Y(o.ref)}" stroke="var(--ink-2)" stroke-dasharray="3 3"/><text x="${W - m.r}" y="${Y(o.ref) - 4}" text-anchor="end">${esc(o.refLabel)}</text>`;
+  if (o.ref != null) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(o.ref)}" y2="${Y(o.ref)}" stroke="var(--ink-2)" stroke-dasharray="3 3"/><text x="${m.l + 4}" y="${Y(o.ref) - 4}" text-anchor="start">${esc(o.refLabel)}</text>`;
   for (let i = 0; i < n; i += step) s += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle">${esc(o.xFmt ? o.xFmt(xs[i]) : xs[i])}</text>`;
   o.series.forEach(se => {
     let d = "", pen = false; se.y.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? "L" : "M") + X(i).toFixed(1) + "," + Y(v).toFixed(1); pen = true; });
@@ -323,7 +323,7 @@ function vbars(id, rows, o = {}) {
   const max = o.max || 100, Y = v => H - m.b - (H - m.t - m.b) * v / max;
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label)}">`;
   [0, 25, 50, 75, 100].forEach(g => s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(g)}" y2="${Y(g)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${Y(g) + 4}" text-anchor="end">${g}%</text>`);
-  if (o.ref != null) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(o.ref)}" y2="${Y(o.ref)}" stroke="var(--ink-2)" stroke-dasharray="3 3"/><text x="${W - m.r}" y="${Y(o.ref) - 4}" text-anchor="end">${esc(o.refLabel)}</text>`;
+  if (o.ref != null) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(o.ref)}" y2="${Y(o.ref)}" stroke="var(--ink-2)" stroke-dasharray="3 3"/><text x="${m.l + 4}" y="${Y(o.ref) - 4}" text-anchor="start">${esc(o.refLabel)}</text>`;
   rows.forEach((r, i) => { const x = m.l + i * bw + 3, w = bw - 6, y = Y(r.v), h = H - m.b - y;
     s += `<g class="bar" data-i="${i}"><rect x="${m.l + i * bw}" y="${m.t}" width="${bw}" height="${H - m.t - m.b}" fill="transparent"/><path d="M${x},${H - m.b}v${-(h - 4)}a4,4 0 0 1 4,-4h${w - 8}a4,4 0 0 1 4,4v${h - 4}z" fill="${r.color || "var(--s1)"}"/><text x="${x + w / 2}" y="${H - 12}" text-anchor="middle">${esc(r.label)}</text></g>`; });
   s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--axis)"/></svg>`;
@@ -426,30 +426,37 @@ $("#f-cls").onchange = $("#f-status").onchange = drawInv;
 
 /* ---------- ML ---------- */
 const ML = D.ml, card = ML.card, best = ML.comparison.find(c => c.model === card.algorithm), rule = ML.comparison[0], EW = D.early_warning;
-$("#ml-lede").textContent = `A ${card.algorithm.toLowerCase()} model scores each PO line on the day it is issued, using only facts known then (supplier, material, promised date, need date, sourcing path, supplier history). Target: the line is not accepted and available by the production need date. Trained on ${fmt(card.train_rows)} lines (${card.train_period}); tested on ${fmt(card.test_rows)} later lines (${card.test_period}).`;
+const segBest = best.segment_roc_auc;
+$("#ml-lede").textContent = `Two-stage triage, scored on the day each PO line is issued. Stage 1 is a rule: a line promised after its production need date is flagged outright (${pct(card.rule_hit_rate_train)} of such lines missed in training). Stage 2 is a model that scores the other ${pct(card.segment_share_test)} of lines, which the rule calls safe even though ${pct(card.segment_positive_rate_test)} of them still miss. Trained on ${fmt(card.train_rows)} lines (${card.train_period}); tested on ${fmt(card.test_rows)} later lines (${card.test_period}).`;
 $("#ml-tiles").innerHTML = [
-  tile("ROC-AUC (test months)", fmt(best.roc_auc, 3), "0.5 = coin flip, 1.0 = perfect ranking"),
-  tile("Recall at threshold", pct(best.recall * 100), `of actual misses caught · threshold ${fmt(card.threshold, 2)}`),
-  tile("Precision at threshold", pct(best.precision * 100), `of flagged lines that really missed`),
-  tile("Missed by the model", fmt(card.confusion.fn), `false negatives in test · ${fmt(card.confusion.fp)} false alarms`, ["Watch", "warn"]),
+  tile("Misses caught (test)", pct(best.recall * 100), `${fmt(card.confusion.tp)} of ${fmt(card.confusion.tp + card.confusion.fn)} · precision ${pct(best.precision * 100)}`),
+  tile("Caught by the rule", fmt(card.caught_by_rule), "promised after need date"),
+  tile("Extra caught by the model", fmt(card.caught_by_model), "lines the rule called safe", ["Model adds", "good"]),
+  tile("Model AUC where rule is blind", fmt(segBest, 3), "the rule scores 0.500 on these lines"),
 ].join("");
-vbars("#ml-lift", ML.lift.map(l => ({label: l.decile === 1 ? "10" : String(11 - l.decile), v: l.miss, color: "var(--s1)", tip: `<b>Risk decile ${11 - l.decile}</b>${fmt(l.lines)} lines · mean predicted risk ${pct(l.p)} · actual miss rate ${pct(l.miss)}`, row: [11 - l.decile, fmt(l.lines), pct(l.p), pct(l.miss)]})).reverse(),
-  {label: "Actual miss rate by predicted risk decile", ref: card.positive_rate_test, refLabel: `test base rate ${pct(card.positive_rate_test)}`, cols: ["Decile", "Lines", "Mean predicted risk", "Actual miss rate"]});
-hbar("#ml-imp", ML.importance.map(f => ({label: f.feature, v: Math.max(0, f.value)})), {label: "Permutation importance by feature", fmt: v => fmt(v, 3), labelW: 170, catName: "Feature", valName: "PR-AUC drop"});
-table("#ml-comp", [{k: "model", h: "Approach"}, {k: "roc_auc", h: "ROC-AUC", n: 1, f: v => fmt(v, 3)}, {k: "pr_auc", h: "PR-AUC", n: 1, f: v => fmt(v, 3)},
+const drawLift = () => vbars("#ml-lift", ML.lift.map(l => ({label: String(11 - l.decile), v: l.miss, color: "var(--s1)", tip: `<b>Risk decile ${11 - l.decile}</b>${fmt(l.lines)} lines · mean predicted risk ${pct(l.p)} · actual miss rate ${pct(l.miss)}`, row: [11 - l.decile, fmt(l.lines), pct(l.p), pct(l.miss)]})).reverse(),
+  {label: "Actual miss rate by predicted risk decile, lines the rule calls safe", ref: card.segment_positive_rate_test, refLabel: `base rate ${pct(card.segment_positive_rate_test)}`, cols: ["Decile", "Lines", "Mean predicted risk", "Actual miss rate"]});
+const drawAbl = () => hbar("#ml-imp", ML.ablation.map(a => ({label: a.set, v: a.auc, color: a.set.startsWith("All features except") ? "var(--s2)" : "var(--s1)", tip: `ROC-AUC ${fmt(a.auc, 3)} · PR-AUC ${fmt(a.pr_auc, 3)} · ${a.features}`})),
+  {label: "ROC-AUC by signal group on lines the rule calls safe", fmt: v => fmt(v, 3), labelW: 230, max: 1, ref: 0.5, refLabel: "coin flip", catName: "Signals given to the model", valName: "ROC-AUC"});
+drawLift(); drawAbl();
+table("#ml-comp", [{k: "model", h: "Approach"}, {k: "roc_auc", h: "ROC-AUC", n: 1, f: v => fmt(v, 3)}, {k: "segment_roc_auc", h: "Where rule is blind", n: 1, f: v => fmt(v, 3)},
   {k: "recall", h: "Recall", n: 1, f: v => pct(v * 100)}, {k: "precision", h: "Precision", n: 1, f: v => pct(v * 100)}, {k: "flagged_share", h: "Flagged", n: 1, f: v => pct(v * 100)}], ML.comparison, {caption: "Same unseen test months for every approach"});
-$("#ml-read").innerHTML = `<b>Reading:</b> the simple rule "promised after need date" is precise (${pct(rule.precision * 100)}) but catches only ${pct(rule.recall * 100)} of misses. The model catches ${pct(best.recall * 100)} by also scoring tight-buffer lines and slow sourcing paths, at the cost of more false alarms. The two models perform almost the same, so the simpler logistic regression is easier to explain if management prefers it. Accuracy alone is not reported because it hides false negatives. <b>Caveat:</b> the model leans almost entirely on the buffer between promised date and need date; the other features add little in this synthetic data, so the real gain over the rule is in scoring lines with 0–5 days of buffer.`;
-$("#ml-card").innerHTML = [["Target", card.target], ["Algorithm", card.algorithm], ["Train / test", `${card.train_period} / ${card.test_period} (time-based split, no shuffling)`],
-  ["Base rate", `${pct(card.positive_rate_train)} train · ${pct(card.positive_rate_test)} test`], ["Threshold", `${fmt(card.threshold, 3)}: picked for ~80% recall on Feb–Apr 2026, then frozen`],
+$("#ml-read").innerHTML = `<b>Reading:</b> the rule alone is precise (${pct(rule.precision * 100)}) but catches only ${pct(rule.recall * 100)} of misses. Adding the stage-2 model lifts recall to ${pct(best.recall * 100)} at ${pct(best.precision * 100)} precision by ranking the lines the rule calls safe: a line with zero buffer days is far riskier than one with a week. <b>What did not help:</b> ${fmt(card.features.length - 3)} other leakage-safe signals (supplier and material history, order size, sourcing path, season, category) were tested. Without the date cushion they score ${fmt(card.segment_auc_without_cushion, 3)}, close to a coin flip, and adding them to the buffer did not beat buffer alone (${fmt(card.segment_auc_all, 3)} vs ${fmt(card.segment_auc_buffer_only, 3)}). In this synthetic data, QA rejections and delivery noise are drawn at random, so no issue-day field can predict them. Real ERP history is needed to test supplier-specific drivers. Accuracy is not reported because it hides false negatives.`;
+$("#ml-card").innerHTML = [["Target", card.target], ["Design", card.design], ["Train / test", `${card.train_period} / ${card.test_period} (time-based split, no shuffling)`],
+  ["Base rate", `${pct(card.positive_rate_train)} train · ${pct(card.positive_rate_test)} test · ${pct(card.segment_positive_rate_test)} on lines the rule calls safe`],
+  ["Rule scores (training miss rate)", Object.entries(card.rule_rates).map(([k, v]) => `${k}: ${pct(v)}`).join(" · ")],
+  ["Model threshold", `${fmt(card.threshold, 3)}: picked so rule + model reach ~80% recall on Feb–Apr 2026, then frozen`],
   ["Confusion (test)", `TP ${card.confusion.tp} · FP ${card.confusion.fp} · FN ${card.confusion.fn} · TN ${card.confusion.tn}`],
-  ["Excluded (leakage)", card.excluded.join(", ")], ["Features", card.features.join(", ")]].map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+  ["Validation PR-AUC", Object.entries(card.validation_pr_auc).map(([k, v]) => `${k}: ${fmt(v, 3)}`).join(" · ")],
+  ["Top permutation importance", ML.importance.slice(0, 4).map(f => `${f.feature} ${fmt(f.value, 3)}`).join(" · ")],
+  ["Excluded (leakage)", card.excluded.join(", ")], ["Signals tested", card.features.join(", ")]].map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
 $("#reg-sub").textContent = `${D.register.length} PO lines were still open on ${D.as_of}. Every one is already past its production need date, so it is a certain miss and goes straight to expedite (rule, not model). Sorted by criticality.`;
-table("#reg-open", [{k: "line", h: "PO line"}, {k: "material", h: "Material"}, {k: "supplier", h: "Supplier"}, {k: "criticality", h: "Criticality", f: v => pill(v, statusOf(v === "High" ? "Critical" : v === "Medium" ? "Medium" : "Low"))},
+table("#reg-open", [{k: "line", h: "PO line"}, {k: "material", h: "Material"}, {k: "supplier", h: "Supplier", f: v => `<span class="nw">${esc(v)}</span>`}, {k: "criticality", h: "Criticality", f: v => pill(v, statusOf(v === "High" ? "Critical" : v === "Medium" ? "Medium" : "Low"))},
   {k: "need", h: "Need date", f: v => `<span class="nw">${esc(v)}</span>`}, {k: "days_to_need", h: "Days vs need", n: 1, f: v => fmt(v)}, {k: "open_qty", h: "Open qty", n: 1, f: v => fmt(v)}, {k: "cover", h: "Stock cover (days)", n: 1, f: v => fmt(v, 1)},
   {k: "band", h: "Band", f: v => pill(v, statusOf(v))}, {k: "action", h: "Action"}, {k: "consequence", h: "Consequence"}], D.register, {caption: "Open lines to expedite"});
-$("#ew-sub").textContent = `What the register would have shown on ${EW.summary.decision_date} for the ${EW.summary.lines} lines due in the next 31 days, scored by a model that never saw them. The last column reveals what actually happened: ${pct(EW.summary.miss_rate_high)} of High-band lines missed vs ${pct(EW.summary.miss_rate_low)} of Low-band lines. Recall on this slice was ${pct(EW.summary.recall)} (${EW.summary.missed_by_model} misses not flagged), so Low-band critical materials still need routine ASN checks.`;
-function drawEW() { const b = $("#f-band").value, c = $("#f-crit").value; table("#ew-table", [{k: "line", h: "PO line"}, {k: "material", h: "Material"}, {k: "supplier", h: "Supplier"}, {k: "criticality", h: "Criticality"},
-  {k: "promised", h: "Promised", f: v => `<span class="nw">${esc(v)}</span>`}, {k: "need", h: "Need", f: v => `<span class="nw">${esc(v)}</span>`}, {k: "buffer", h: "Buffer days", n: 1, f: v => fmt(v)}, {k: "risk", h: "Risk %", n: 1, f: v => `<b>${fmt(v, 0)}</b>`},
+$("#ew-sub").textContent = `What the register would have shown on ${EW.summary.decision_date} for the ${EW.summary.lines} lines due in the next 31 days, scored by a model that never saw them. The rule flagged ${EW.summary.by_rule} lines (${EW.summary.misses_caught_by_rule} missed); the model flagged ${EW.summary.by_model} more (${EW.summary.misses_caught_by_model} missed). The last column shows what actually happened: ${pct(EW.summary.miss_rate_high)} of High-band lines missed vs ${pct(EW.summary.miss_rate_low)} of Low-band lines. Recall on this slice was ${pct(EW.summary.recall)} (${EW.summary.missed_by_model} misses not flagged), so Low-band critical materials still need routine ASN checks.`;
+function drawEW() { const b = $("#f-band").value, c = $("#f-crit").value; table("#ew-table", [{k: "line", h: "PO line"}, {k: "material", h: "Material"}, {k: "supplier", h: "Supplier", f: v => `<span class="nw">${esc(v)}</span>`}, {k: "criticality", h: "Criticality"},
+  {k: "promised", h: "Promised", f: v => `<span class="nw">${esc(v)}</span>`}, {k: "need", h: "Need", f: v => `<span class="nw">${esc(v)}</span>`}, {k: "buffer", h: "Buffer days", n: 1, f: v => fmt(v)}, {k: "risk", h: "Risk %", n: 1, f: v => `<b>${fmt(v, 0)}</b>`}, {k: "trigger", h: "Flagged by"},
   {k: "band", h: "Band", f: v => pill(v, statusOf(v))}, {k: "action", h: "Action"}, {k: "outcome", h: "Actual outcome", f: v => pill(v, statusOf(v))}],
   EW.rows.filter(r => (!b || r.band === b) && (!c || r.criticality === c)), {sort: "risk", caption: "Back-test register, riskiest first"}); }
 $("#f-band").onchange = $("#f-crit").onchange = drawEW;
@@ -499,7 +506,7 @@ $("#lineage").innerHTML = `<ol>
 <li><b>Milestone 3 · Distribution</b>: network plan flows used for transport emissions and network risk.</li>
 <li><b>Milestone 4 · Procurement</b>: 10,000 PO lines with linked PR, RFQ, GRN, QA, invoice and payment events (<code>01_Data/p2p_po_line_fact.csv</code>) feed procurement KPIs, the supplier ranking and the ML model.</li>
 <li><b>Capstone</b>: <code>05-Capstone/src/capstone.py</code> joins them on material ID and writes every number on this page to <code>05-Capstone/outputs/</code>.</li></ol>
-<p>Milestone 4 volumes use an 18× plant-throughput teaching scale over Milestone 2's single-line demand, so compare rates and percentages across modules, not raw quantities. Milestone 3 used a crosswalked SKU ID (NML-JEAN-IND-3232) for the same jeans family.</p>`;
+<p>Milestone 4 volumes use an 18× plant-throughput teaching scale over Milestone 2's single-line demand, so compare rates and percentages across modules, not raw quantities.</p>`;
 table("#kpidefs", [{k: "k", h: "KPI"}, {k: "f", h: "Formula"}, {k: "s", h: "Source"}], [
   {k: "Forecast accuracy", f: "100% − WAPE over the 12-week holdout; WAPE = Σ|A − F| ÷ ΣA", s: "M1 data"},
   {k: "Supplier OTIF", f: "Lines fully accepted on or before promised date ÷ lines due to promise", s: "M4"},
@@ -512,10 +519,10 @@ table("#kpidefs", [{k: "k", h: "KPI"}, {k: "f", h: "Formula"}, {k: "s", h: "Sour
   {k: "HHI", f: "Σ (supplier share of external spend in %)²; > 2,500 = concentrated", s: "M4"},
   {k: "Model risk", f: "Predicted probability a PO line misses its need date", s: "Capstone ML"}], {caption: "KPI catalogue"});
 $("#limits").innerHTML = ["All transactions are synthetic, generated with seed 42 and calibrated to public context; no Nishat Mills internal data is used.",
-  "The PO model is trained on synthetic delays. Real ERP history would be needed to confirm which drivers matter.",
+  "The PO model is trained on synthetic delays. Only the date cushion carries signal: the generator draws QA rejections and delivery noise at random, so the 18 other tested signals add nothing. Real ERP history is needed to test supplier-specific drivers.",
   "Every open PO line in the dataset is already past its need date, so today's register is rule-based; the model's value is shown with a back-test at 30 Sep 2026.",
   "Scenario ROPs use the normal approximation, which is weak for intermittent MRO spares.",
-  "Transport CO2e uses an assumed 0.75 kg per packed pair and 0.10 kg CO2e per tonne-km; water and energy are not modelled.",
+  "Transport CO2e uses an assumed 0.85 kg per packed pair (the Milestone 3 assumption) and 0.10 kg CO2e per tonne-km; water and energy are not modelled.",
   "Recommendations are documented business rules, not mathematical optimisation (optimisation was done only in Milestone 3)."].map(x => `<li>${esc(x)}</li>`).join("");
 
 /* ---------- draw ---------- */
@@ -533,9 +540,7 @@ function redraw() {
     hbar("#proc-cat", P.by_category.map(c => ({label: c.category, v: c.value_m})), {label: "External spend by category", fmt: v => "PKR " + fmt(v, 1) + "m", labelW: 140, catName: "Category", valName: "PKR m"});
   }
   if (on === "p-inv") drawInv();
-  if (on === "p-ml") { vbars("#ml-lift", ML.lift.map(l => ({label: String(11 - l.decile), v: l.miss, tip: `<b>Risk decile ${11 - l.decile}</b>${fmt(l.lines)} lines · mean predicted risk ${pct(l.p)} · actual miss rate ${pct(l.miss)}`, row: [11 - l.decile, fmt(l.lines), pct(l.p), pct(l.miss)]})).reverse(),
-      {label: "Actual miss rate by predicted risk decile", ref: card.positive_rate_test, refLabel: `test base rate ${pct(card.positive_rate_test)}`, cols: ["Decile", "Lines", "Mean predicted risk", "Actual miss rate"]});
-    hbar("#ml-imp", ML.importance.map(f => ({label: f.feature, v: Math.max(0, f.value)})), {label: "Permutation importance by feature", fmt: v => fmt(v, 3), labelW: 170, catName: "Feature", valName: "PR-AUC drop"}); drawEW(); }
+  if (on === "p-ml") { drawLift(); drawAbl(); drawEW(); }
   if (on === "p-scn") drawScn();
 }
 let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(redraw, 150); });
