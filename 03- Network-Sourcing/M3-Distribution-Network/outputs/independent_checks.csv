@@ -1,6 +1,6 @@
 check,expected,observed,delta,result
 Toy LP by hand,1400,1400,0,PASS
-A1 cartons per thousand,50,50,0,PASS
+BOM v1.0 cartons per thousand,50,50,0,PASS
 M2 normal reorder point,261,261,0,PASS
 January baseline total PKR,5741668.949,5741668.949,0,PASS
 First order tonne-km,0.1955,0.1955,2.775557562e-17,PASS

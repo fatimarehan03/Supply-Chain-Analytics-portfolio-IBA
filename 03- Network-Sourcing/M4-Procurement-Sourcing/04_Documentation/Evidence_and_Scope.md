@@ -12,7 +12,7 @@ Illustrative model built from public information and synthetic data. Not company
 | DERIVED | Gross shell requirement is approximately 1.4652 m per good pair. | 1.25 m net shell per cut kit ÷ 87.5% cutting yield ÷ 97.5% good-pair yield. [BOM lines](../00_BOM/bom_lines.csv) |
 | SYNTHETIC | Every release, bid, contract, receipt, inspection, invoice, credit and payment was generated for this portfolio. | Seed 42. Identifiers and supplier labels are fictional and represent modeled source categories. |
 
-The earlier sources and engineering comparators remain in the original BOM evidence register. The Milestone 3 archive describes a modeled regular-fit five-pocket zip-fly variant under `NML-JEAN-IND-3232`. Milestone 4 uses the exact wording, variant and material IDs from Milestone 2’s student-approved v1.0 BOM. Milestone 3 distribution quantities do not enter the purchase requirements.
+The earlier sources and engineering comparators remain in the original BOM evidence register. Milestone 3 and Milestone 4 both use the exact wording, variant and material IDs from Milestone 2’s student-approved v1.0 BOM. Milestone 3 distribution quantities do not enter the purchase requirements.
 
 ## Product and procurement flow
 

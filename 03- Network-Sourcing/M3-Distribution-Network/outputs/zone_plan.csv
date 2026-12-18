@@ -2401,7 +2401,7 @@ Lahore plant outage,As-is,2028-12,Z09,516,516,0
 Lahore plant outage,As-is,2028-12,Z10,450,4,446
 Lahore plant outage,Network MILP,2027-01,Z01,273,273,0
 Lahore plant outage,Network MILP,2027-01,Z02,308,308,0
-Lahore plant outage,Network MILP,2027-01,Z03,213,213,1.136868377e-13
+Lahore plant outage,Network MILP,2027-01,Z03,213,213,0
 Lahore plant outage,Network MILP,2027-01,Z04,142,142,0
 Lahore plant outage,Network MILP,2027-01,Z05,166,166,0
 Lahore plant outage,Network MILP,2027-01,Z06,119,119,0
@@ -2413,7 +2413,7 @@ Lahore plant outage,Network MILP,2027-02,Z01,285,285,0
 Lahore plant outage,Network MILP,2027-02,Z02,322,322,0
 Lahore plant outage,Network MILP,2027-02,Z03,223,223,0
 Lahore plant outage,Network MILP,2027-02,Z04,149,149,0
-Lahore plant outage,Network MILP,2027-02,Z05,174,174,8.526512829e-14
+Lahore plant outage,Network MILP,2027-02,Z05,174,174,0
 Lahore plant outage,Network MILP,2027-02,Z06,124,124,0
 Lahore plant outage,Network MILP,2027-02,Z07,124,124,0
 Lahore plant outage,Network MILP,2027-02,Z08,174,174,0
@@ -2424,7 +2424,7 @@ Lahore plant outage,Network MILP,2027-03,Z02,358,358,0
 Lahore plant outage,Network MILP,2027-03,Z03,248,248,0
 Lahore plant outage,Network MILP,2027-03,Z04,165,165,0
 Lahore plant outage,Network MILP,2027-03,Z05,193,193,0
-Lahore plant outage,Network MILP,2027-03,Z06,138,138,2.842170943e-14
+Lahore plant outage,Network MILP,2027-03,Z06,138,138,0
 Lahore plant outage,Network MILP,2027-03,Z07,138,138,0
 Lahore plant outage,Network MILP,2027-03,Z08,193,193,0
 Lahore plant outage,Network MILP,2027-03,Z09,538,0,538
@@ -2453,7 +2453,7 @@ Lahore plant outage,Network MILP,2027-06,Z01,285,285,0
 Lahore plant outage,Network MILP,2027-06,Z02,322,322,0
 Lahore plant outage,Network MILP,2027-06,Z03,223,223,0
 Lahore plant outage,Network MILP,2027-06,Z04,149,149,0
-Lahore plant outage,Network MILP,2027-06,Z05,174,174,5.684341886e-14
+Lahore plant outage,Network MILP,2027-06,Z05,174,174,0
 Lahore plant outage,Network MILP,2027-06,Z06,124,124,0
 Lahore plant outage,Network MILP,2027-06,Z07,124,124,0
 Lahore plant outage,Network MILP,2027-06,Z08,174,174,0
@@ -2533,7 +2533,7 @@ Lahore plant outage,Network MILP,2028-02,Z01,285,285,0
 Lahore plant outage,Network MILP,2028-02,Z02,322,322,0
 Lahore plant outage,Network MILP,2028-02,Z03,223,223,0
 Lahore plant outage,Network MILP,2028-02,Z04,149,149,0
-Lahore plant outage,Network MILP,2028-02,Z05,174,174,5.684341886e-14
+Lahore plant outage,Network MILP,2028-02,Z05,174,174,0
 Lahore plant outage,Network MILP,2028-02,Z06,124,124,0
 Lahore plant outage,Network MILP,2028-02,Z07,124,124,0
 Lahore plant outage,Network MILP,2028-02,Z08,174,174,0
@@ -2553,7 +2553,7 @@ Lahore plant outage,Network MILP,2028-04,Z01,330,330,0
 Lahore plant outage,Network MILP,2028-04,Z02,373,373,0
 Lahore plant outage,Network MILP,2028-04,Z03,258,258,0
 Lahore plant outage,Network MILP,2028-04,Z04,172,172,0
-Lahore plant outage,Network MILP,2028-04,Z05,201,201,2.842170943e-14
+Lahore plant outage,Network MILP,2028-04,Z05,201,201,0
 Lahore plant outage,Network MILP,2028-04,Z06,143,143,0
 Lahore plant outage,Network MILP,2028-04,Z07,143,143,0
 Lahore plant outage,Network MILP,2028-04,Z08,201,201,0
@@ -2573,7 +2573,7 @@ Lahore plant outage,Network MILP,2028-06,Z01,285,285,0
 Lahore plant outage,Network MILP,2028-06,Z02,322,322,0
 Lahore plant outage,Network MILP,2028-06,Z03,223,223,0
 Lahore plant outage,Network MILP,2028-06,Z04,149,149,0
-Lahore plant outage,Network MILP,2028-06,Z05,174,174,2.842170943e-14
+Lahore plant outage,Network MILP,2028-06,Z05,174,174,0
 Lahore plant outage,Network MILP,2028-06,Z06,124,124,0
 Lahore plant outage,Network MILP,2028-06,Z07,124,124,0
 Lahore plant outage,Network MILP,2028-06,Z08,174,174,0
@@ -2584,7 +2584,7 @@ Lahore plant outage,Network MILP,2028-07,Z02,330,330,0
 Lahore plant outage,Network MILP,2028-07,Z03,228,228,0
 Lahore plant outage,Network MILP,2028-07,Z04,152,152,0
 Lahore plant outage,Network MILP,2028-07,Z05,177,177,0
-Lahore plant outage,Network MILP,2028-07,Z06,127,127,1.278976924e-13
+Lahore plant outage,Network MILP,2028-07,Z06,127,127,0
 Lahore plant outage,Network MILP,2028-07,Z07,127,127,0
 Lahore plant outage,Network MILP,2028-07,Z08,177,177,0
 Lahore plant outage,Network MILP,2028-07,Z09,495,159,336
@@ -2594,7 +2594,7 @@ Lahore plant outage,Network MILP,2028-08,Z02,358,358,0
 Lahore plant outage,Network MILP,2028-08,Z03,248,248,0
 Lahore plant outage,Network MILP,2028-08,Z04,165,165,0
 Lahore plant outage,Network MILP,2028-08,Z05,193,193,0
-Lahore plant outage,Network MILP,2028-08,Z06,138,138,5.684341886e-14
+Lahore plant outage,Network MILP,2028-08,Z06,138,138,0
 Lahore plant outage,Network MILP,2028-08,Z07,138,138,0
 Lahore plant outage,Network MILP,2028-08,Z08,193,193,0
 Lahore plant outage,Network MILP,2028-08,Z09,537,0,537
@@ -3845,8 +3845,8 @@ Freight commitment,Network MILP,2027-01,Z03,213,213,0
 Freight commitment,Network MILP,2027-01,Z04,142,142,0
 Freight commitment,Network MILP,2027-01,Z05,166,166,0
 Freight commitment,Network MILP,2027-01,Z06,119,119,0
-Freight commitment,Network MILP,2027-01,Z07,119,119,0
-Freight commitment,Network MILP,2027-01,Z08,166,166,4.547473509e-13
+Freight commitment,Network MILP,2027-01,Z07,119,119,2.842170943e-13
+Freight commitment,Network MILP,2027-01,Z08,166,166,0
 Freight commitment,Network MILP,2027-01,Z09,462,462,0
 Freight commitment,Network MILP,2027-01,Z10,403,403,0
 Freight commitment,Network MILP,2027-02,Z01,285,285,0
@@ -3865,7 +3865,7 @@ Freight commitment,Network MILP,2027-03,Z03,248,248,0
 Freight commitment,Network MILP,2027-03,Z04,165,165,0
 Freight commitment,Network MILP,2027-03,Z05,193,193,0
 Freight commitment,Network MILP,2027-03,Z06,138,138,0
-Freight commitment,Network MILP,2027-03,Z07,138,138,0
+Freight commitment,Network MILP,2027-03,Z07,138,138,2.842170943e-14
 Freight commitment,Network MILP,2027-03,Z08,193,193,0
 Freight commitment,Network MILP,2027-03,Z09,538,538,0
 Freight commitment,Network MILP,2027-03,Z10,469,469,0
@@ -3897,7 +3897,7 @@ Freight commitment,Network MILP,2027-06,Z05,174,174,0
 Freight commitment,Network MILP,2027-06,Z06,124,124,0
 Freight commitment,Network MILP,2027-06,Z07,124,124,0
 Freight commitment,Network MILP,2027-06,Z08,174,174,0
-Freight commitment,Network MILP,2027-06,Z09,484,484,0
+Freight commitment,Network MILP,2027-06,Z09,484,484,1.705302566e-13
 Freight commitment,Network MILP,2027-06,Z10,422,422,0
 Freight commitment,Network MILP,2027-07,Z01,292,292,0
 Freight commitment,Network MILP,2027-07,Z02,330,330,0
@@ -3936,7 +3936,7 @@ Freight commitment,Network MILP,2027-10,Z04,189,189,0
 Freight commitment,Network MILP,2027-10,Z05,220,220,0
 Freight commitment,Network MILP,2027-10,Z06,157,157,0
 Freight commitment,Network MILP,2027-10,Z07,157,157,0
-Freight commitment,Network MILP,2027-10,Z08,220,220,0
+Freight commitment,Network MILP,2027-10,Z08,220,220,2.273736754e-13
 Freight commitment,Network MILP,2027-10,Z09,613,613,0
 Freight commitment,Network MILP,2027-10,Z10,534,534,0
 Freight commitment,Network MILP,2027-11,Z01,371,371,0
@@ -3957,7 +3957,7 @@ Freight commitment,Network MILP,2027-12,Z05,185,185,0
 Freight commitment,Network MILP,2027-12,Z06,133,133,0
 Freight commitment,Network MILP,2027-12,Z07,132,132,0
 Freight commitment,Network MILP,2027-12,Z08,185,185,0
-Freight commitment,Network MILP,2027-12,Z09,516,516,0
+Freight commitment,Network MILP,2027-12,Z09,516,516,2.273736754e-13
 Freight commitment,Network MILP,2027-12,Z10,450,450,0
 Freight commitment,Network MILP,2028-01,Z01,273,273,0
 Freight commitment,Network MILP,2028-01,Z02,308,308,0
@@ -3977,7 +3977,7 @@ Freight commitment,Network MILP,2028-02,Z05,174,174,0
 Freight commitment,Network MILP,2028-02,Z06,124,124,0
 Freight commitment,Network MILP,2028-02,Z07,124,124,0
 Freight commitment,Network MILP,2028-02,Z08,174,174,0
-Freight commitment,Network MILP,2028-02,Z09,484,484,0
+Freight commitment,Network MILP,2028-02,Z09,484,484,1.705302566e-13
 Freight commitment,Network MILP,2028-02,Z10,422,422,0
 Freight commitment,Network MILP,2028-03,Z01,317,317,0
 Freight commitment,Network MILP,2028-03,Z02,358,358,0
@@ -4005,7 +4005,7 @@ Freight commitment,Network MILP,2028-05,Z03,255,255,0
 Freight commitment,Network MILP,2028-05,Z04,170,170,0
 Freight commitment,Network MILP,2028-05,Z05,199,199,0
 Freight commitment,Network MILP,2028-05,Z06,142,142,0
-Freight commitment,Network MILP,2028-05,Z07,142,142,0
+Freight commitment,Network MILP,2028-05,Z07,142,142,2.273736754e-13
 Freight commitment,Network MILP,2028-05,Z08,199,199,0
 Freight commitment,Network MILP,2028-05,Z09,554,554,0
 Freight commitment,Network MILP,2028-05,Z10,483,483,0
@@ -4015,7 +4015,7 @@ Freight commitment,Network MILP,2028-06,Z03,223,223,0
 Freight commitment,Network MILP,2028-06,Z04,149,149,0
 Freight commitment,Network MILP,2028-06,Z05,174,174,0
 Freight commitment,Network MILP,2028-06,Z06,124,124,0
-Freight commitment,Network MILP,2028-06,Z07,124,124,0
+Freight commitment,Network MILP,2028-06,Z07,124,124,2.842170943e-14
 Freight commitment,Network MILP,2028-06,Z08,174,174,0
 Freight commitment,Network MILP,2028-06,Z09,484,484,0
 Freight commitment,Network MILP,2028-06,Z10,422,422,0
@@ -4037,7 +4037,7 @@ Freight commitment,Network MILP,2028-08,Z05,193,193,0
 Freight commitment,Network MILP,2028-08,Z06,138,138,0
 Freight commitment,Network MILP,2028-08,Z07,138,138,0
 Freight commitment,Network MILP,2028-08,Z08,193,193,0
-Freight commitment,Network MILP,2028-08,Z09,537,537,0
+Freight commitment,Network MILP,2028-08,Z09,537,537,1.136868377e-13
 Freight commitment,Network MILP,2028-08,Z10,469,469,0
 Freight commitment,Network MILP,2028-09,Z01,342,342,0
 Freight commitment,Network MILP,2028-09,Z02,387,387,0

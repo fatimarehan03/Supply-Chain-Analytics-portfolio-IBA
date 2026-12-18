@@ -9,7 +9,7 @@ Zone clock,Z07,5,days,Plant dispatch through DC to forwarder; 1 DC day
 Zone clock,Z08,5,days,Plant dispatch through DC to forwarder; 1 DC day
 Zone clock,Z09,6,days,Plant dispatch through DC to forwarder; 1 DC day
 Zone clock,Z10,6,days,Plant dispatch through DC to forwarder; 1 DC day
-Material sourcing,All plants,1.4999999999999998,gross denim m/pair,"Approved A1 cotton denim usage, shade-qualified assumed supply"
+Material sourcing,All plants,1.465201,gross denim m/pair,"Approved BOM v1.0 gross shell-denim usage, shade-qualified assumed supply"
 Toll qualification,P2,2200,pairs/month,Simulated capacity available for same-spec BOM
 Plant minimum,P1,1500,pairs/month,"When operating, no contractual penalty included"
 Staging dwell,DCs,3,days,Throughput dwell plus buffer must fit storage

@@ -11,7 +11,7 @@ from scipy.optimize import Bounds, LinearConstraint, linprog, milp
 from scipy.sparse import csr_matrix
 
 ROOT = Path(__file__).resolve().parent
-SKU = "NML-JEAN-IND-3232"
+SKU = "NML-MJ-IND-ST-W32L32"   # approved BOM v1.0 SKU shared with Milestones 2 and 4
 NOTICE = "Illustrative model built from public information and synthetic data. Not company internal data."
 rng = np.random.default_rng(42)
 book = {}
@@ -23,10 +23,14 @@ def save(name, records, folder="data"):
     return frame
 
 policy = pd.read_csv(ROOT / "upstream/fg_policy_reference.csv").iloc[0]
-finished = pd.read_csv(ROOT / "upstream/product_master.csv").iloc[0]
-bom = pd.read_csv(ROOT / "upstream/bom_lines.csv")
-fabric = bom.loc[bom.component_id.eq("DENIM"), "gross_usage"].item()
-carton = int(finished.garments_per_carton)
+finished = pd.read_csv(ROOT / "upstream/product_master.csv", encoding="utf-8-sig").iloc[0]
+bom = pd.read_csv(ROOT / "upstream/bom_lines.csv")            # approved BOM v1.0 (Milestone 2)
+req = pd.read_csv(ROOT / "upstream/requirements_1000.csv", encoding="utf-8-sig")
+rollup = pd.read_csv(ROOT / "upstream/cost_rollup.csv", encoding="utf-8-sig")
+assert finished.sku_id == SKU and bom.bom_id.eq("NML-BOM-MJ-001").all() and bom.version.eq(1.0).all()
+fabric = round(req.loc[req.material_id.eq("DM-DENIM"), "gross_per_pair"].item(), 6)
+direct_pack = rollup.loc[rollup.bucket.eq("Direct materials and packaging"), "PKR_per_finished_pair"].item()
+carton = int(finished.pairs_per_export_carton)
 annual = round(pd.read_csv(ROOT / "upstream/forecast_reference.csv").forecast_pairs.mean() * 52)
 kg_pair = .85
 months = pd.period_range("2027-01", periods=24, freq="M").astype(str).tolist()
@@ -70,8 +74,8 @@ supply = save("supply",[
     dict(plant=p,production_capacity_pairs=t[3],dispatch_capacity_pairs=t[3],
          fabric_allocation_m=t[3]*fabric,gross_denim_m_pair=fabric,
          minimum_pairs_if_available=t[4],variable_pkr_pair=t[5],
-         a1_bom_direct_pack_pkr_pair=840.26,
-         conversion_and_calibration_residual_pkr_pair=t[5]-840.26,provenance="ASSUMED + DERIVED")
+         bom_direct_pack_pkr_pair=direct_pack,
+         conversion_and_calibration_residual_pkr_pair=t[5]-direct_pack,provenance="ASSUMED + DERIVED")
     for p,t in plants.items()])
 save("dc_costs",[dict(dc=d,throughput_pairs=t[3],storage_pairs=t[4],handling_pkr_pair=t[5],
      fixed_month_pkr=t[6],setup_cash_pkr=t[7],as_is_open=int(d=="D0"),
@@ -82,7 +86,7 @@ save("inventory_params",[dict(sku=SKU,location=d,source_sku=policy.sku,source_lo
      mean_daily=policy.mean_daily,sd_daily=policy.sd_daily,z=policy.z,
      holding_rate=policy.holding_rate,unit_value_pkr=policy.unit_cost,
      annual_holding_pkr_pair=policy.annual_holding_per_unit,
-     provenance="DERIVED from M2 finished-goods policy crosswalk") for d in dcs])
+     provenance="DERIVED from M2 finished-goods policy (same SKU)") for d in dcs])
 
 xy = {row[0]:row[3:5] for row in nodes}
 def road(a,b):
@@ -121,7 +125,7 @@ save("scenarios",[dict(scenario=k,fuel_index=v.get("fuel",1),demand_multiplier=v
 save("constraints",[
     dict(rule="Zone clock",scope=z,value=t[4],unit="days",basis="Plant dispatch through DC to forwarder; 1 DC day") for z,t in zones.items()
 ]+[
-    dict(rule="Material sourcing",scope="All plants",value=fabric,unit="gross denim m/pair",basis="Approved A1 cotton denim usage, shade-qualified assumed supply"),
+    dict(rule="Material sourcing",scope="All plants",value=fabric,unit="gross denim m/pair",basis="Approved BOM v1.0 gross shell-denim usage, shade-qualified assumed supply"),
     dict(rule="Toll qualification",scope="P2",value=2200,unit="pairs/month",basis="Simulated capacity available for same-spec BOM"),
     dict(rule="Plant minimum",scope="P1",value=1500,unit="pairs/month",basis="When operating, no contractual penalty included"),
     dict(rule="Staging dwell",scope="DCs",value=3,unit="days",basis="Throughput dwell plus buffer must fit storage"),
@@ -509,7 +513,7 @@ jan = flows.query("scenario=='Base' and plan=='As-is' and month==@months[0]")
 first = shipments.iloc[0]
 checks = [
     ("Toy LP by hand",1400,toy.fun),
-    ("A1 cartons per thousand",50,ceil(1000/carton)),
+    ("BOM v1.0 cartons per thousand",50,ceil(1000/carton)),
     ("M2 normal reorder point",int(policy.normal_rop),ceil(policy.lead_days*policy.mean_daily +
         policy.z*sqrt(policy.lead_days)*policy.sd_daily)),
     ("January baseline total PKR",planned.total_pkr,
@@ -560,7 +564,7 @@ for name,frame in book.items():
 save("data_dictionary",dictionary,"docs")
 
 manifest = dict(sku=SKU,seed=42,orders=len(shipments),months=len(months),zones=len(zones),
-    annual_demand_pairs=annual,model_label=NOTICE,primary_bom="Assignment 1 standalone BOM v1.0",
+    annual_demand_pairs=annual,model_label=NOTICE,primary_bom="NML-BOM-MJ-001 v1.0 (approved in Milestone 2)",
     shipment_pairs=int(shipments.quantity_pairs.sum()),modeled_otif=float(shipments.otif.mean()),
     checks_passed=len(checks),base_dc=sorted(base[1]))
 (ROOT/"outputs/validation.json").write_text(json.dumps(manifest,indent=2)+"\n")

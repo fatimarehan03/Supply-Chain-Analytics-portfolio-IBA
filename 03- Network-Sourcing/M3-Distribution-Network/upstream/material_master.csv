@@ -1,40 +1,26 @@
-﻿component_id,component_name,stock_uom,material_class,substitute_for,status,purchase_to_stock_factor,provenance_tag
-NML-JEAN-IND-3232,Men's regular-fit five-pocket zip-fly indigo jeans W32 x L32,ea,Make,,Active,,ASSUMED
-WASHED,Washed and finished jeans,ea,Make,,Active,,ASSUMED
-SEWN,Sewn and trimmed jeans,ea,Make,,Active,,ASSUMED
-PANELS,Cut denim panel set,set,Make,,Active,,ASSUMED
-DENIM,"Rigid 100% cotton indigo denim, 1.50 m usable width",m,Make,,Active,,ASSUMED
-WARP,Cotton warp yarn,kg,Direct,,Active,1,ASSUMED
-WEFT,Cotton weft yarn,kg,Direct,,Active,1,ASSUMED
-INDIGO,"Indigo colourant, active-dye basis",kg,Direct,,Active,,ASSUMED
-POCKET,Cotton pocketing,m,Direct,,Active,1,ASSUMED
-THREAD,Sewing thread,m,Direct,,Active,1,ASSUMED
-ZIP,Jeans zipper,ea,Direct,,Active,1,ASSUMED
-BUTTON,Jeans tack button,ea,Direct,,Active,1,ASSUMED
-RIVET,Jeans rivet fastening set,set,Direct,,Active,1,ASSUMED
-SIZE,Sewn size label,ea,Direct,,Active,1,ASSUMED
-CARE,Sewn care and composition label,ea,Direct,,Active,1,ASSUMED
-TAG,Hangtag and fastener set,set,Packaging,,Active,1,ASSUMED
-BAG,Individual garment bag,ea,Packaging,,Active,1,ASSUMED
-CARTON,20-garment shipping carton,ea,Packaging,,Active,1,ASSUMED
-SIZE_AGENT,Warp sizing agent,kg,Indirect,,Reference,,ASSUMED
-DYE_AUX,Dye bath auxiliaries,kg,Indirect,,Reference,,ASSUMED
-WASH_AUX,Rinse auxiliaries when used,kg,Indirect,,Reference,,ASSUMED
-WATER,Process water,L,Utility,,Reference,,ASSUMED
-POWER,Electricity,kWh,Utility,,Reference,,ASSUMED
-STEAM,Steam,kg,Utility,,Reference,,ASSUMED
-TEST_EXT,Outsourced testing,service,Service,,Reference,,ASSUMED
-WASH_EXT,Outsourced wash overflow,service,Service,,Reference,,ASSUMED
-LOOM_BELT,Loom drive belt,ea,MRO,,Illustrative,,ASSUMED
-FIN_BEARING,Finishing machine bearing,ea,MRO,,Illustrative,,ASSUMED
-CUT_BLADE,Cutter blade,ea,MRO,,Illustrative,,ASSUMED
-NEEDLE,Sewing machine needle,ea,MRO,,Illustrative,,ASSUMED
-SEW_HOOK,Sewing hook,ea,MRO,,Illustrative,,ASSUMED
-PRESS_DIE,Trim press die,ea,MRO,,Illustrative,,ASSUMED
-WASH_SEAL,Washer seal,ea,MRO,,Illustrative,,ASSUMED
-DRY_BELT,Dryer belt,ea,MRO,,Illustrative,,ASSUMED
-DENIM_ALT,Approved equivalent indigo denim candidate,m,Alternate,DENIM,Inactive,,ASSUMED
-ZIP_ALT,Equivalent qualified zipper candidate,ea,Alternate,ZIP,Inactive,,ASSUMED
-POCKET_ALT,Equivalent cotton pocketing candidate,m,Alternate,POCKET,Inactive,,ASSUMED
-BAG_ALT,Equivalent garment bag candidate,ea,Alternate,BAG,Inactive,,ASSUMED
-CARTON_ALT,Equivalent 20-garment carton candidate,ea,Alternate,CARTON,Inactive,,ASSUMED
+﻿material_id,material_name,material_class,stock_uom,unit_cost_PKR,unit_cost_low_PKR,unit_cost_high_PKR,MOQ,order_multiple,lead_time_calendar_days,lead_time_low_days,lead_time_high_days,criticality,supplier_category_id,controlled_substitute,provenance_tag
+DM-DENIM,"Rigid dark-indigo 100% cotton denim, 1.50 m usable width",Direct material,m,930,744,1116,500,50,12,10,16,High,S-DENIM,"Approved substitute with equivalent shade, width, weight and shrinkage",ASSUMED
+DM-POCKET,Natural cotton pocketing,Direct material,m,250,200,300,100,20,11,9,14,High,S-POCKET,"Approve equivalent composition, strength and width",ASSUMED
+TR-ZIP,"Metal jeans zipper, nominal 18 cm",Direct trim,pc,110,88,132,500,100,18,14,23,High,S-METAL,"Approve identical gauge, length and puller finish",ASSUMED
+TR-BUTTON,Jeans tack-button assembly,Direct trim,set,24,19.2,28.8,500,100,15,12,20,High,S-METAL,Approved equivalent tack-button and attachment die,ASSUMED
+TR-RIVET,Jeans rivet assembly,Direct trim,set,9,7.2,10.8,1000,100,15,12,20,Medium,S-METAL,Approved rivet finish and pull strength,ASSUMED
+TR-THREAD,Polyester sewing thread,Direct trim,m,0.2,0.16,0.24,5000,5000,9,7,12,High,S-THREAD,Approved shade and compatible thread ticket,ASSUMED
+TR-CARE,Care and composition label,Direct trim,pc,11,8.8,13.2,500,100,14,11,18,High,S-LABEL,Approved text and fibre labelling,ASSUMED
+TR-BRAND,Buyer-approved brand label,Direct trim,pc,17,13.6,20.4,500,100,14,11,18,Medium,S-LABEL,Approved artwork or authorized supply,ASSUMED
+TR-SIZE,W32 × L32 size label,Direct trim,pc,6,4.8,7.2,500,100,14,11,18,High,S-LABEL,Equivalent approved W32 × L32 label,ASSUMED
+TR-PATCH,Waistband patch,Direct trim,pc,28,22.4,33.6,500,100,17,14,22,Medium,S-LABEL,Approve wash durability and appearance,ASSUMED
+PK-TAG,Hangtag and loop assembly,Packaging,set,16,12.8,19.2,500,100,10,8,13,Medium,S-LABEL,Approve artwork and barcode,ASSUMED
+PK-BAG,Individual garment bag,Packaging,pc,18,14.4,21.6,500,100,8,6,10,Medium,S-PACK,Equivalent buyer-approved pack material,ASSUMED
+PK-CTN,"Corrugated export carton, 20 pairs",Packaging,pc,280,224,336,50,10,11,9,14,Medium,S-PACK,Approve dimensions and stacking strength,ASSUMED
+PK-CASELBL,Carton label,Packaging,pc,12,9.6,14.4,100,10,9,7,12,Medium,S-LABEL,Approved scannable carton label,ASSUMED
+PK-TAPE,Carton sealing tape,Packaging,m,3.2,2.56,3.84,300,100,7,6,9,Low,S-PACK,Equivalent strength and width,ASSUMED
+IC-DETERGENT,Rinse-wash detergent stock allowance,Process consumable,kg,390,312,468,25,25,10,8,13,Medium,S-CHEM,Approved wash-trial compliant detergent,ASSUMED
+IC-SOFTENER,Finishing softener stock allowance,Process consumable,kg,485,388,582,25,25,12,10,16,Medium,S-CHEM,Approved softener meeting buyer requirements,ASSUMED
+MR-BLADE,Cutter blade,MRO spare,pc,450,360,540,5,5,14,11,18,High,S-MRO,OEM-compatible equivalent,ASSUMED
+MR-NEEDLE,Sewing needle,MRO spare,pc,85,68,102,20,10,9,7,12,High,S-MRO,OEM-compatible needle system,ASSUMED
+MR-LOOPER,Overlock looper,MRO spare,pc,3800,3040,4560,2,1,21,17,27,Medium,S-MRO,OEM-compatible equivalent,ASSUMED
+MR-WSEAL,Washer seal kit,MRO spare,kit,9800,7840,11760,1,1,28,22,36,High,S-MRO,OEM-approved compatible kit,ASSUMED
+MR-DBELT,Dryer drive belt,MRO spare,pc,6500,5200,7800,2,1,23,18,30,High,S-MRO,OEM-compatible belt specification,ASSUMED
+MR-DIE,Button/rivet press die set,MRO spare,set,8000,6400,9600,1,1,19,15,25,Medium,S-MRO,Supplier-approved matched die set,ASSUMED
+MR-OIL,Sewing machine service lubricant,MRO consumable,L,1550,1240,1860,2,1,10,8,13,Low,S-MRO,OEM-compatible fluid,ASSUMED
+MR-FILTER,Wash-line strainer/filter,MRO spare,pc,4200,3360,5040,2,1,17,14,22,Medium,S-MRO,Equivalent OEM-approved filter rating,ASSUMED

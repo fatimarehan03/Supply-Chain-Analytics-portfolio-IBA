@@ -1,0 +1,8 @@
+feature_set,features,roc_auc,pr_auc
+Buffer days only,buffer_days,0.7289526726241509,0.5331389228440642
+Buffer + supplier history,"buffer_days, supplier_hist_miss_rate, supplier_hist_late_days, supplier_hist_reject_rate, supplier_id",0.7196485688847853,0.5351506965827804
+Buffer + material history,"buffer_days, material_hist_miss_rate, material_hist_reject_rate, category",0.7290000741937611,0.5512980518648339
+Buffer + order size / split risk,"buffer_days, log_qty, split_eligible",0.7279603310690498,0.5400339646437127
+Buffer + sourcing path,"buffer_days, pr_to_po_days, rfq_to_award_days, bid_count, competitive_flag, contract_applied, sourcing_method, origin",0.7226843302776496,0.5325626241893576
+All features,"buffer_days, promised_lead_days, need_lead_days, supplier_hist_miss_rate, supplier_hist_late_days, supplier_hist_reject_rate, material_hist_miss_rate, material_hist_reject_rate, log_qty, split_eligible, pr_to_po_days, rfq_to_award_days, bid_count, competitive_flag, contract_applied, issue_month_num, category, origin, criticality, sourcing_method, supplier_id",0.7145869056255358,0.5298935253958795
+All features except the date cushion,"supplier_hist_miss_rate, supplier_hist_late_days, supplier_hist_reject_rate, material_hist_miss_rate, material_hist_reject_rate, log_qty, split_eligible, pr_to_po_days, rfq_to_award_days, bid_count, competitive_flag, contract_applied, issue_month_num, category, origin, criticality, sourcing_method, supplier_id",0.5202281045967158,0.35057151783453244

@@ -1,9 +1,9 @@
-﻿equipment_id,component_id,maintenance_trigger,replacement_qty,compatibility_status,provenance_tag
-LOOM,LOOM_BELT,Condition or scheduled inspection,,Verify against OEM model,ASSUMED
-FINISH,FIN_BEARING,Condition or scheduled inspection,,Verify against OEM model,ASSUMED
-CUT,CUT_BLADE,Condition or scheduled inspection,,Verify against OEM model,ASSUMED
-SEW,NEEDLE,Condition or scheduled inspection,,Verify against OEM model,ASSUMED
-SEW,SEW_HOOK,Condition or scheduled inspection,,Verify against OEM model,ASSUMED
-PRESS,PRESS_DIE,Condition or scheduled inspection,,Verify against OEM model,ASSUMED
-WASH,WASH_SEAL,Condition or scheduled inspection,,Verify against OEM model,ASSUMED
-DRY,DRY_BELT,Condition or scheduled inspection,,Verify against OEM model,ASSUMED
+﻿equipment_id,material_id,maintenance_use,demand_pattern,provenance_tag
+EQ-02,MR-BLADE,Cutting edge wear,As needed after inspection,ASSUMED
+EQ-03,MR-NEEDLE,Needle wear or breakage,As needed,ASSUMED
+EQ-03,MR-OIL,Preventive maintenance,Scheduled service,ASSUMED
+EQ-04,MR-LOOPER,Overlock stitch failure,As needed,ASSUMED
+EQ-05,MR-WSEAL,Wash seal replacement,Condition-based,ASSUMED
+EQ-05,MR-FILTER,Wash line maintenance,Scheduled/condition-based,ASSUMED
+EQ-06,MR-DBELT,Dryer drive maintenance,Condition-based,ASSUMED
+EQ-07,MR-DIE,Press tooling change,Style change/damage,ASSUMED

@@ -184,48 +184,67 @@ def procurement_module(f: pd.DataFrame):
 
 
 # --------------------------------------------------------------------------- 4. ML model
-NUM = ["log_qty", "pr_approval_days", "pr_to_po_days", "rfq_to_award_days", "bid_count",
-       "competitive_flag", "contract_applied", "promised_lead_days", "buffer_days",
-       "need_lead_days", "issue_month_num", "supplier_hist_miss_rate"]
-CAT = ["category", "origin", "criticality", "sourcing_method", "supplier_id", "material_id"]
+# Design: a two-stage "hybrid" triage.
+#   Stage 1 (rule): a line promised AFTER its production need date (buffer_days < 0) is flagged
+#            outright. In the training months 88% of such lines missed, so no model is needed.
+#   Stage 2 (model): every other line (buffer_days >= 0) is scored by a classifier trained only on
+#            those lines. The rule calls all of them "safe", yet about 3 in 10 still miss, so this
+#            is where a model can add value over the rule.
+# Every feature is known on the day the PO line is issued. Supplier and material history only use
+# lines whose final receipt was dated before that issue date.
+CUSHION = ["buffer_days", "promised_lead_days", "need_lead_days"]
+SUPPLIER_HIST = ["supplier_hist_miss_rate", "supplier_hist_late_days", "supplier_hist_reject_rate"]
+MATERIAL_HIST = ["material_hist_miss_rate", "material_hist_reject_rate"]
+SIZE = ["log_qty", "split_eligible"]
+SOURCING_NUM = ["pr_to_po_days", "rfq_to_award_days", "bid_count", "competitive_flag", "contract_applied"]
+SEASON = ["issue_month_num"]
+NUM = CUSHION + SUPPLIER_HIST + MATERIAL_HIST + SIZE + SOURCING_NUM + SEASON
+CAT = ["category", "origin", "criticality", "sourcing_method", "supplier_id"]
+FEATURE_SETS = [   # (label, numeric, categorical) for the "what each signal adds" ablation
+    ("Buffer days only", ["buffer_days"], []),
+    ("Buffer + supplier history", ["buffer_days"] + SUPPLIER_HIST, ["supplier_id"]),
+    ("Buffer + material history", ["buffer_days"] + MATERIAL_HIST, ["category"]),
+    ("Buffer + order size / split risk", ["buffer_days"] + SIZE, []),
+    ("Buffer + sourcing path", ["buffer_days"] + SOURCING_NUM, ["sourcing_method", "origin"]),
+    ("All features", NUM, CAT),
+    ("All features except the date cushion", [c for c in NUM if c not in CUSHION], CAT),
+]
+
+
+def _history(d: pd.DataFrame, key: str, col: str, min_n: int = 5) -> pd.Series:
+    """Running mean of `col` over lines of the same `key` whose last receipt happened before
+    each line's issue date (no look-ahead). NaN until `min_n` lines are known."""
+    closed = d[d.open_line == 0][[key, "last_receipt_date", col]].dropna()
+    out = pd.Series(np.nan, index=d.index)
+    for k, grp in d.groupby(key):
+        c = closed[closed[key] == k].sort_values("last_receipt_date")
+        t = c.last_receipt_date.to_numpy()
+        cum = np.concatenate([[0], np.cumsum(c[col].to_numpy(dtype=float))])
+        idx = np.searchsorted(t, grp.issue_date.to_numpy(), side="left")
+        out.loc[grp.index] = np.where(idx >= min_n, cum[idx] / np.maximum(idx, 1), np.nan)
+    return out
 
 
 def build_features(f: pd.DataFrame) -> pd.DataFrame:
     """Only fields known on the day the PO line is issued. Receipt, QA, invoice and payment
-    fields are excluded because they are not available at prediction time (leakage)."""
+    fields of the line itself are excluded because they are not available then (leakage)."""
     d = f.sort_values(["issue_date", "po_line_id"]).reset_index(drop=True).copy()
     d["target_miss_need"] = ((d.required_due == 1) & (d.ready_by_need == 0)).astype(int)
     d["log_qty"] = np.log1p(d.ordered_qty)
+    d["split_eligible"] = (d.ordered_qty >= 4).astype(int)     # large enough to arrive in two lots
     d["promised_lead_days"] = (d.promised_date - d.issue_date).dt.days
     d["buffer_days"] = (d.required_by - d.promised_date).dt.days
     d["need_lead_days"] = (d.required_by - d.issue_date).dt.days
     d["issue_month_num"] = d.issue_date.dt.month
-    # Supplier's historical miss rate, using only lines whose outcome was known before this issue date.
-    closed = d[d.open_line == 0][["supplier_id", "last_receipt_date", "target_miss_need"]].dropna()
-    rates = []
-    for sid, grp in d.groupby("supplier_id"):
-        c = closed[closed.supplier_id == sid].sort_values("last_receipt_date")
-        known_t = c.last_receipt_date.to_numpy()
-        cum = np.concatenate([[0], np.cumsum(c.target_miss_need.to_numpy())])
-        idx = np.searchsorted(known_t, grp.issue_date.to_numpy(), side="left")
-        rate = np.where(idx >= 5, cum[idx] / np.maximum(idx, 1), np.nan)
-        rates.append(pd.Series(rate, index=grp.index))
-    d["supplier_hist_miss_rate"] = pd.concat(rates).sort_index()
-    return d
-
-
-def make_models():
-    pre_lin = ColumnTransformer([
-        ("num", Pipeline([("imp", _Imputer()), ("sc", StandardScaler())]), NUM),
-        ("cat", OneHotEncoder(handle_unknown="ignore"), CAT)])
-    pre_tree = ColumnTransformer([
-        ("num", _Imputer(), NUM),
-        ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), CAT)])
-    return {
-        "Logistic regression": Pipeline([("pre", pre_lin), ("m", LogisticRegression(max_iter=4000))]),
-        "Gradient boosting": Pipeline([("pre", pre_tree), ("m", HistGradientBoostingClassifier(
-            max_depth=3, learning_rate=0.05, max_iter=250, random_state=SEED))]),
-    }
+    # Outcome fields of PAST lines, used only through the no-look-ahead history below.
+    d["_late_days"] = (d.last_receipt_date - d.promised_date).dt.days
+    d["_rejected"] = (d.rejected_qty > 0).astype(int)
+    d["supplier_hist_miss_rate"] = _history(d, "supplier_id", "target_miss_need")
+    d["supplier_hist_late_days"] = _history(d, "supplier_id", "_late_days")
+    d["supplier_hist_reject_rate"] = _history(d, "supplier_id", "_rejected")
+    d["material_hist_miss_rate"] = _history(d, "material_id", "target_miss_need")
+    d["material_hist_reject_rate"] = _history(d, "material_id", "_rejected")
+    return d.drop(columns=["_late_days", "_rejected"])
 
 
 class _Imputer:
@@ -244,11 +263,68 @@ class _Imputer:
         return self
 
 
+def make_model(kind: str, num=None, cat=None):
+    num = NUM if num is None else num
+    cat = CAT if cat is None else cat
+    if kind == "Logistic regression":
+        parts = [("num", Pipeline([("imp", _Imputer()), ("sc", StandardScaler())]), num)]
+        if cat:
+            parts.append(("cat", OneHotEncoder(handle_unknown="ignore"), cat))
+        return Pipeline([("pre", ColumnTransformer(parts)), ("m", LogisticRegression(max_iter=4000))])
+    parts = [("num", _Imputer(), num)]
+    if cat:
+        parts.append(("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), cat))
+    return Pipeline([("pre", ColumnTransformer(parts)), ("m", HistGradientBoostingClassifier(
+        max_depth=3, learning_rate=0.05, max_iter=250, random_state=SEED))])
+
+
+KINDS = ["Logistic regression", "Gradient boosting"]
+PARSIMONY_TOL = 0.01      # validation PR-AUC gap treated as noise when choosing the stage-2 model
+
+
 def pick_threshold(y, p, target_recall=TARGET_RECALL):
-    """Highest threshold that still reaches the target recall on the validation months."""
+    """Highest threshold that still reaches the target recall."""
     prec, rec, thr = precision_recall_curve(y, p)
     ok = np.where(rec[:-1] >= target_recall)[0]
     return float(thr[ok[-1]]) if len(ok) else 0.5
+
+
+RULE_BINS = [-10_000, -7, -4, -2, 0]                    # buffer_days buckets for promised-after-need lines
+RULE_LABELS = ["7+ days late", "4-6 days late", "2-3 days late", "1 day late"]
+
+
+class HybridScorer:
+    """Rule for promised-after-need lines, classifier for the rest. `risk()` returns a probability:
+    rule lines get the training miss rate of their lateness bucket, other lines get the
+    classifier's probability."""
+    def __init__(self, model, feats, rule_rates: dict, threshold: float, name: str):
+        self.model, self.feats, self.rule_rates = model, feats, rule_rates
+        self.threshold, self.name = threshold, name
+
+    def _rule_rate(self, df):
+        b = pd.cut(df.buffer_days, RULE_BINS, right=False, labels=RULE_LABELS)
+        return b.map(self.rule_rates).astype(float).to_numpy()
+
+    def risk(self, df: pd.DataFrame) -> np.ndarray:
+        p = self.model.predict_proba(df[self.feats])[:, 1]
+        return np.where(df.buffer_days < 0, self._rule_rate(df), p)
+
+    def flag(self, df: pd.DataFrame) -> np.ndarray:
+        return ((df.buffer_days < 0) | (self.risk(df) >= self.threshold)).astype(int)
+
+    def trigger(self, df: pd.DataFrame) -> np.ndarray:
+        return np.where(df.buffer_days < 0, "Rule: promised after need",
+                        np.where(self.risk(df) >= self.threshold, "Model", "None"))
+
+
+def _metrics(name, y, flag, score=None, seg_y=None, seg_score=None):
+    return dict(model=name,
+                roc_auc=roc_auc_score(y, score) if score is not None else None,
+                pr_auc=average_precision_score(y, score) if score is not None else None,
+                segment_roc_auc=(roc_auc_score(seg_y, seg_score) if seg_score is not None else 0.5),
+                precision=precision_score(y, flag), recall=recall_score(y, flag),
+                brier=brier_score_loss(y, score) if score is not None else None,
+                flagged_share=float(np.mean(flag)))
 
 
 def ml_module(f: pd.DataFrame):
@@ -258,78 +334,129 @@ def ml_module(f: pd.DataFrame):
     test = known[known.issue_date >= SPLIT_DATE]
     fit_part = train[train.issue_date < VALID_FROM]
     valid = train[train.issue_date >= VALID_FROM]
+    seg = lambda df: df[df.buffer_days >= 0]
     X = lambda df: df[NUM + CAT]
+    y_te = test.target_miss_need.to_numpy()
+    te_seg = seg(test)
+    rule_rate = float(train.loc[train.buffer_days < 0, "target_miss_need"].mean())
+    tr_rule = train[train.buffer_days < 0]
+    rule_rates = (tr_rule.groupby(pd.cut(tr_rule.buffer_days, RULE_BINS, right=False, labels=RULE_LABELS),
+                                  observed=False).target_miss_need.mean().to_dict())
 
-    results, fitted, probs = [], {}, {}
-    # Business-rule baseline: flag any line promised after the production need date.
-    rule_pred = (test.buffer_days < 0).astype(int)
-    results.append(dict(model="Rule: promised after need date", roc_auc=None, pr_auc=None,
-                        threshold=None, precision=precision_score(test.target_miss_need, rule_pred),
-                        recall=recall_score(test.target_miss_need, rule_pred), brier=None,
-                        flagged_share=rule_pred.mean()))
-    for name, model in make_models().items():
-        model.fit(X(fit_part), fit_part.target_miss_need)
-        thr = pick_threshold(valid.target_miss_need, model.predict_proba(X(valid))[:, 1])
-        model.fit(X(train), train.target_miss_need)          # refit on all training months
-        p = model.predict_proba(X(test))[:, 1]
-        pred = (p >= thr).astype(int)
-        results.append(dict(model=name, roc_auc=roc_auc_score(test.target_miss_need, p),
-                            pr_auc=average_precision_score(test.target_miss_need, p), threshold=thr,
-                            precision=precision_score(test.target_miss_need, pred),
-                            recall=recall_score(test.target_miss_need, pred),
-                            brier=brier_score_loss(test.target_miss_need, p), flagged_share=pred.mean()))
-        fitted[name], probs[name] = model, p
-    res = pd.DataFrame(results)
-    best_name = res.dropna(subset=["roc_auc"]).sort_values("pr_auc", ascending=False).iloc[0]["model"]
-    best = fitted[best_name]
-    thr = float(res.loc[res.model == best_name, "threshold"].iloc[0])
-    p = probs[best_name]
-    y = test.target_miss_need.to_numpy()
-    tn, fp, fn, tp = confusion_matrix(y, (p >= thr).astype(int)).ravel()
+    rows, hybrids = [], {}
+    # 0. Business rule on its own
+    rule_flag = (test.buffer_days < 0).astype(int)
+    rows.append(_metrics("Rule only: promised after need date", y_te, rule_flag))
+    # 1. One classifier for all lines (the previous design), kept for comparison
+    for kind in KINDS:
+        m = make_model(kind).fit(X(fit_part), fit_part.target_miss_need)
+        thr = pick_threshold(valid.target_miss_need, m.predict_proba(X(valid))[:, 1])
+        m.fit(X(train), train.target_miss_need)
+        p = m.predict_proba(X(test))[:, 1]
+        rows.append(dict(_metrics(f"Single model, all lines ({kind.lower()})", y_te, (p >= thr).astype(int), p,
+                                  te_seg.target_miss_need, m.predict_proba(X(te_seg))[:, 1]), threshold=thr))
+    # 2. Hybrid: rule + classifier trained only on lines the rule calls safe.
+    #    Candidates differ in features; the winner is picked on the validation months, not the test.
+    val_pos = valid.target_miss_need.sum()
+    val_rule_tp = ((valid.buffer_days < 0) & (valid.target_miss_need == 1)).sum()
+    v_seg = seg(valid)
+    need_seg_recall = min(1.0, max(0.0, (TARGET_RECALL * val_pos - val_rule_tp) / max(v_seg.target_miss_need.sum(), 1)))
+    candidates = [("logistic regression, buffer days only", "Logistic regression", ["buffer_days"], []),
+                  ("logistic regression, all features", "Logistic regression", NUM, CAT),
+                  ("gradient boosting, all features", "Gradient boosting", NUM, CAT)]
+    val_scores, kinds = {}, {}
+    for label, kind, num, cat in candidates:
+        feats = num + cat
+        m = make_model(kind, num, cat).fit(seg(fit_part)[feats], seg(fit_part).target_miss_need)
+        pv = m.predict_proba(v_seg[feats])[:, 1]
+        thr = pick_threshold(v_seg.target_miss_need, pv, need_seg_recall)
+        val_scores[label], kinds[label] = average_precision_score(v_seg.target_miss_need, pv), kind
+        m.fit(seg(train)[feats], seg(train).target_miss_need)
+        h = HybridScorer(m, feats, rule_rates, thr, f"Hybrid: rule + {label}")
+        hybrids[label] = h
+        rows.append(dict(_metrics(h.name, y_te, h.flag(test), h.risk(test), te_seg.target_miss_need,
+                                  m.predict_proba(te_seg[feats])[:, 1]), threshold=thr,
+                         validation_pr_auc=val_scores[label]))
+    res = pd.DataFrame(rows)
+    # Pick on the validation months, never the test. Parsimony rule: take the simplest candidate
+    # (candidates are listed simplest first) whose validation PR-AUC is within 0.01 of the best.
+    top = max(val_scores.values())
+    best_label = next(lbl for lbl, *_ in candidates if val_scores[lbl] >= top - PARSIMONY_TOL)
+    best, best_kind = hybrids[best_label], kinds[best_label]
+    p_all = best.risk(test)
+    tn, fp, fn, tp = confusion_matrix(y_te, best.flag(test)).ravel()
+    rule_tp = int(((test.buffer_days < 0) & (test.target_miss_need == 1)).sum())
 
-    imp = permutation_importance(best, X(test), y, scoring="average_precision", n_repeats=5,
-                                 random_state=SEED)
+    # What each signal adds, measured where the rule is blind (buffer >= 0 lines, test months)
+    abl = []
+    for label, num, cat in FEATURE_SETS:
+        m = make_model(best_kind, num, cat).fit(seg(train)[num + cat], seg(train).target_miss_need)
+        ps = m.predict_proba(te_seg[num + cat])[:, 1]
+        abl.append(dict(feature_set=label, features=", ".join(num + cat),
+                        roc_auc=roc_auc_score(te_seg.target_miss_need, ps),
+                        pr_auc=average_precision_score(te_seg.target_miss_need, ps)))
+    ablation = pd.DataFrame(abl)
+
+    # Importance of every candidate feature, from the all-features model of the same algorithm
+    full = hybrids["logistic regression, all features" if best_kind == "Logistic regression"
+                   else "gradient boosting, all features"].model
+    imp = permutation_importance(full, X(te_seg), te_seg.target_miss_need, scoring="roc_auc",
+                                 n_repeats=10, random_state=SEED)
     importance = (pd.DataFrame({"feature": NUM + CAT, "importance": imp.importances_mean})
                   .sort_values("importance", ascending=False))
 
-    # Lift by risk decile on the test months
-    dec = pd.DataFrame({"p": p, "y": y})
+    # Lift by risk decile among the lines the rule calls safe (test months)
+    ps = best.model.predict_proba(te_seg[best.feats])[:, 1]
+    dec = pd.DataFrame({"p": ps, "y": te_seg.target_miss_need.to_numpy()})
     dec["decile"] = pd.qcut(dec.p.rank(method="first"), 10, labels=False)
     lift = dec.groupby("decile").agg(lines=("y", "size"), miss_rate=("y", "mean"), mean_p=("p", "mean"))
     lift = lift.sort_index(ascending=False).reset_index()
 
-    fpr, tpr, _ = roc_curve(y, p)
+    fpr, tpr, _ = roc_curve(y_te, p_all)
     keep = np.linspace(0, len(fpr) - 1, 60).astype(int)
+    abl_i = ablation.set_index("feature_set")
     card = dict(
         target="PO line not accepted and available by the production need date (required_by)",
+        design=("Two stages. Stage 1 rule: a line promised after its need date is flagged outright "
+                f"({r(rule_rate * 100)}% of such training lines missed). Stage 2 model: "
+                f"{best_label} trained only on lines with buffer >= 0, the lines the rule calls safe. "
+                f"Richer feature sets were within {PARSIMONY_TOL} validation PR-AUC, so the simplest was kept."),
         positive_rate_train=r(train.target_miss_need.mean() * 100),
         positive_rate_test=r(test.target_miss_need.mean() * 100),
-        train_rows=len(train), test_rows=len(test),
+        segment_positive_rate_test=r(te_seg.target_miss_need.mean() * 100),
+        segment_share_test=r(len(te_seg) / len(test) * 100),
+        train_rows=len(train), test_rows=len(test), segment_test_rows=len(te_seg),
         train_period=f"{train.issue_date.min():%d %b %Y} - {train.issue_date.max():%d %b %Y}",
         test_period=f"{test.issue_date.min():%d %b %Y} - {test.issue_date.max():%d %b %Y}",
-        algorithm=best_name, threshold=r(thr, 3),
+        algorithm=best.name, stage2_algorithm=best_label, stage2_features=best.feats,
+        threshold=r(best.threshold, 3), rule_rates={k: r(v * 100) for k, v in rule_rates.items()},
+        rule_hit_rate_train=r(rule_rate * 100),
         confusion=dict(tp=int(tp), fp=int(fp), fn=int(fn), tn=int(tn)),
+        caught_by_rule=rule_tp, caught_by_model=int(tp) - rule_tp,
+        segment_auc_buffer_only=r(abl_i.loc["Buffer days only", "roc_auc"], 3),
+        segment_auc_all=r(abl_i.loc["All features", "roc_auc"], 3),
+        segment_auc_without_cushion=r(abl_i.loc["All features except the date cushion", "roc_auc"], 3),
         features=NUM + CAT,
-        excluded=["last_receipt_date", "received/accepted/rejected qty", "lead_variance_days",
+        validation_pr_auc={k: r(v, 3) for k, v in val_scores.items()},
+        excluded=["the line's own last_receipt_date", "received/accepted/rejected qty", "lead_variance_days",
                   "delay_driver", "ready_by_need", "otif_pass", "NCR, invoice and payment fields"],
         roc=[dict(fpr=r(fpr[i], 3), tpr=r(tpr[i], 3)) for i in keep])
 
-    # Score open lines -> prioritised risk register
     open_ = d[d.open_line == 1].copy()
-    open_["risk"] = best.predict_proba(X(open_))[:, 1]
-    return d, res, card, importance, lift, open_, best, thr
+    open_["risk"] = best.risk(open_)
+    return d, res, card, importance, lift, ablation, open_, best
 
 
 def risk_register(open_: pd.DataFrame, inv: pd.DataFrame, thr: float):
     cover = inv.set_index("sku")[["days_supply", "status", "position", "rop"]]
     reg = open_.merge(cover, left_on="material_id", right_index=True, how="left")
     reg["past_need"] = reg.required_by <= AS_OF
-    high_cut = max(0.70, thr)
+    high_cut = ML_HIGH_CUT
 
     def band(row):
         if row.past_need:
             return "Critical"
-        if row.risk >= high_cut:
+        if row.buffer_days < 0 or row.risk >= high_cut:
             return "High"
         if row.risk >= thr:
             return "Medium"
@@ -365,17 +492,20 @@ def risk_register(open_: pd.DataFrame, inv: pd.DataFrame, thr: float):
 
 
 EW_DATE = pd.Timestamp("2026-09-30")        # back-test decision date for the early-warning register
+ML_HIGH_CUT = 0.50                          # model probability treated as High (rule lines are always High)
 
 
-def early_warning(d: pd.DataFrame, model, thr: float, inv: pd.DataFrame):
+def early_warning(d: pd.DataFrame, scorer: HybridScorer, inv: pd.DataFrame):
     """What the register would have shown on 30 Sep 2026 for lines due in the next 31 days.
     The model never saw these lines (trained on lines issued before May 2026), and the
-    supplier-history feature only uses receipts dated before each issue date."""
+    history features only use receipts dated before each issue date."""
+    thr = scorer.threshold
     w = d[(d.issue_date <= EW_DATE) & (d.required_by > EW_DATE)
           & (d.required_by <= EW_DATE + pd.Timedelta(days=31))].copy()
-    w["risk"] = model.predict_proba(w[NUM + CAT])[:, 1]
-    high_cut = max(0.70, thr)
-    w["band"] = np.select([w.risk >= high_cut, w.risk >= thr], ["High", "Medium"], "Low")
+    w["risk"] = scorer.risk(w)
+    w["trigger"] = scorer.trigger(w)
+    high_cut = ML_HIGH_CUT
+    w["band"] = np.select([w.buffer_days < 0, w.risk >= high_cut, w.risk >= thr], ["High", "High", "Medium"], "Low")
     crit = w.criticality == "High"
     w["action"] = np.select(
         [(w.band == "High") & crit, w.band == "High", w.band == "Medium"],
@@ -386,8 +516,12 @@ def early_warning(d: pd.DataFrame, model, thr: float, inv: pd.DataFrame):
     w["actual_outcome"] = np.where(w.target_miss_need == 1, "Missed need date", "Ready by need")
     w = w.merge(inv.set_index("sku")[["days_supply"]], left_on="material_id", right_index=True, how="left")
     w = w.sort_values("risk", ascending=False).reset_index(drop=True)
-    y, pred = w.target_miss_need, (w.risk >= thr).astype(int)
+    y, pred = w.target_miss_need, scorer.flag(w)
     summary = dict(decision_date=EW_DATE.strftime("%d %b %Y"), lines=len(w),
+                   by_rule=int((w.trigger == "Rule: promised after need").sum()),
+                   by_model=int((w.trigger == "Model").sum()),
+                   misses_caught_by_rule=int(((w.trigger == "Rule: promised after need") & (y == 1)).sum()),
+                   misses_caught_by_model=int(((w.trigger == "Model") & (y == 1)).sum()),
                    high=int((w.band == "High").sum()), medium=int((w.band == "Medium").sum()),
                    low=int((w.band == "Low").sum()),
                    recall=r(recall_score(y, pred) * 100), precision=r(precision_score(y, pred) * 100),
@@ -396,7 +530,7 @@ def early_warning(d: pd.DataFrame, model, thr: float, inv: pd.DataFrame):
                    missed_by_model=int(((pred == 0) & (y == 1)).sum()))
     cols = ["po_line_id", "po_id", "material_id", "category", "supplier_id", "origin", "criticality",
             "issue_date", "promised_date", "required_by", "days_to_need", "buffer_days", "ordered_qty",
-            "risk", "band", "action", "days_supply", "actual_outcome"]
+            "risk", "trigger", "band", "action", "days_supply", "actual_outcome"]
     return w[cols], summary
 
 
@@ -446,7 +580,7 @@ def risk_esg_module(kpi, inv, reg, fc, card, f):
     # ---- ESG: transport emissions from the M3 base network plan
     flows = read(M3 / "outputs" / "plan_flows.csv")
     base = flows[flows.scenario == "Base"]
-    pair_kg = 0.75          # ASSUMED packed pair incl. bag and carton share (range 0.6-0.9 kg)
+    pair_kg = 0.85          # ASSUMED packed pair incl. bag and carton share; same as Milestone 3 (range 0.6-0.9 kg)
     ef = 0.10               # ASSUMED kg CO2e per tonne-km, road LTL (range 0.06-0.15)
     esg_rows = []
     plans = {}
@@ -457,7 +591,7 @@ def risk_esg_module(kpi, inv, reg, fc, card, f):
         esg_rows.append(dict(pillar="Environmental", indicator=f"Outbound road CO2e, {plan} plan (24 months)",
                              value=r(v["co2_t"], 1), unit="t CO2e",
                              per_unit=r(v["co2_t"] * 1e6 / v["pairs"], 1), per_unit_label="g CO2e per pair",
-                             basis="M3 plan_flows pairs x road km x 0.75 kg/pair x 0.10 kg CO2e/t-km",
+                             basis="M3 plan_flows pairs x road km x 0.85 kg/pair x 0.10 kg CO2e/t-km",
                              provenance="DERIVED from SYNTHETIC flows + ASSUMED factors"))
     ext = f[f.origin != "Interunit"]
     local_share = ext.loc[ext.origin == "Local", "external_commitment_PKR"].sum() / ext.external_commitment_PKR.sum()
@@ -562,16 +696,16 @@ def main():
     inv, inv_trend = inventory_module(fc["weekly_forecast_pairs"])
     f = load_fact()
     kpi, monthly, by_cat, sc = procurement_module(f)
-    d, res, card, importance, lift, open_, model, thr = ml_module(f)
-    reg = risk_register(open_, inv, thr)
-    ew, ew_sum = early_warning(d, model, thr, inv)
+    d, res, card, importance, lift, ablation, open_, scorer = ml_module(f)
+    reg = risk_register(open_, inv, scorer.threshold)
+    ew, ew_sum = early_warning(d, scorer, inv)
     ew.to_csv(OUT / "early_warning_register_2026-09-30.csv", index=False)
     scen, base_below = scenario_module(inv, reg, kpi)
     esg, rr, plans = risk_esg_module(kpi, inv, reg, fc, card, f)
 
     # Supplier risk ranking: blend of observed late share, quality and spend exposure
     test_mask = (d.open_line == 0) & (d.issue_date >= SPLIT_DATE)
-    sup_risk = (d[test_mask].assign(p=model.predict_proba(d[test_mask][NUM + CAT])[:, 1])
+    sup_risk = (d[test_mask].assign(p=scorer.risk(d[test_mask]))
                 .groupby("supplier_id").p.mean().rename("model_risk"))
     sc = sc.merge(sup_risk, left_on="supplier_id", right_index=True, how="left")
     sc["risk_index"] = (0.5 * (1 - sc.otif) + 0.3 * sc.model_risk.fillna(sc.model_risk.mean())
@@ -581,6 +715,7 @@ def main():
     # ---- files
     res.to_csv(OUT / "model_comparison.csv", index=False)
     importance.to_csv(OUT / "feature_importance.csv", index=False)
+    ablation.to_csv(OUT / "ml_signal_ablation.csv", index=False)
     lift.to_csv(OUT / "lift_by_decile.csv", index=False)
     reg.to_csv(OUT / "po_risk_register.csv", index=False)
     scen.to_csv(OUT / "decision_challenge_scenarios.csv", index=False)
@@ -643,6 +778,8 @@ def main():
                 comparison=[{k: (r(v, 3) if isinstance(v, float) else v) for k, v in row.items()}
                             for row in res.to_dict("records")],
                 importance=[dict(feature=a, value=r(b, 4)) for a, b in importance.head(10).itertuples(index=False)],
+                ablation=[dict(set=x.feature_set, features=x.features, auc=r(x.roc_auc, 3), pr_auc=r(x.pr_auc, 3))
+                          for x in ablation.itertuples(index=False)],
                 lift=[dict(decile=int(i) + 1, lines=int(n), miss=r(m * 100), p=r(pp * 100))
                       for i, (dd, n, m, pp) in enumerate(lift.itertuples(index=False))]),
         register=[dict(line=x.po_line_id, po=x.po_id, material=x.material_id, category=x.category,
@@ -656,7 +793,7 @@ def main():
             line=x.po_line_id, po=x.po_id, material=x.material_id, category=x.category, supplier=x.supplier_id,
             origin=x.origin, criticality=x.criticality, promised=x.promised_date.strftime("%Y-%m-%d"),
             need=x.required_by.strftime("%Y-%m-%d"), days_to_need=int(x.days_to_need), buffer=int(x.buffer_days),
-            qty=r(x.ordered_qty, 0), risk=r(x.risk * 100), band=x.band, action=x.action,
+            qty=r(x.ordered_qty, 0), risk=r(x.risk * 100), trigger=x.trigger, band=x.band, action=x.action,
             cover=r(x.days_supply, 1) if not pd.isna(x.days_supply) else None, outcome=x.actual_outcome)
             for x in ew.itertuples(index=False)]),
         scenarios=[{k: (r(v, 0) if isinstance(v, float) else v) for k, v in row.items()}
@@ -669,6 +806,8 @@ def main():
     (OUT / "control_tower_data.json").write_text(json.dumps(clean(data), indent=1, default=str, allow_nan=False))
     print("Forecast holdout:", fc["metrics"])
     print(res.round(3).to_string(index=False))
+    print(ablation.round(3).to_string(index=False))
+    print(importance.head(8).round(4).to_string(index=False))
     print("Risk register bands:", reg.band.value_counts().to_dict())
     print("Early warning:", ew_sum)
     print(scen[["scenario", "materials_below_rop", "change_vs_base", "extra_rop_value_PKR"]].to_string(index=False))

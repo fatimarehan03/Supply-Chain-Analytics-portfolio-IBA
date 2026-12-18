@@ -37,7 +37,7 @@ Cotton & yarn ─► N-Denim (Bhikki) ─► Garment unit (cut, sew, wash, finis
 | M3 plan flows | plant-DC-zone-month | per scenario | Transport emissions, network risk |
 | M4 PO line fact | PO line | 10,000 | Procurement KPIs, supplier ranking, ML |
 
-Joins use the material ID shared by the BOM, M2 and M4. **Data integrity notes:** M4 volumes use an 18× throughput teaching scale, so cross-module comparisons use rates, not raw quantities. M3 used a crosswalked SKU ID (NML-JEAN-IND-3232) for the same jeans family; it supplies only emissions and network context here. All randomness uses seed 42, and every milestone ships its own validation file.
+Joins use the material ID shared by the BOM, M2 and M4. **Data integrity notes:** M4 volumes use an 18× throughput teaching scale, so cross-module comparisons use rates, not raw quantities. M3 uses the same SKU and BOM v1.0; it supplies emissions and network context here. All randomness uses seed 42, and every milestone ships its own validation file.
 
 ## 4. Analytical methods
 
@@ -45,7 +45,7 @@ Joins use the material ID shared by the BOM, M2 and M4. **Data integrity notes:*
 * **Inventory (M2):** σDLT = √(Lσd² + d̄²σL²), service-level z, EOQ with MOQ and pack multiples, ABC/XYZ, 182-day backtest, sensitivity.
 * **Network (M3):** transportation LP and location-allocation MILP in PuLP with five scenarios.
 * **Procurement (M4):** source-to-pay reconstruction, OTIF, PPV, savings and leakage, three-way match, AP ageing, supplier segmentation, stress tests.
-* **Capstone:** PO miss-need classifier (logistic regression vs gradient boosting vs business rule) on a time-based split; risk register; ESG indicators; live ROP scenario engine.
+* **Capstone:** two-stage PO miss-need triage (business rule, then a classifier for lines the rule calls safe), chosen from logistic regression and gradient boosting candidates on a time-based split, with a signal ablation; risk register; ESG indicators; live ROP scenario engine.
 
 ## 5. Key results
 
@@ -58,13 +58,13 @@ Joins use the material ID shared by the BOM, M2 and M4. **Data integrity notes:*
 | Items at or below ROP | 19 of 26 | Release PKR 1.37m of lots |
 | Committed / invoiced / paid | PKR 1,517m / 1,501m net / 1,610m incl. GST | Prices close to contract |
 | Overdue payables | PKR 60.3m of 154.9m open | Clear invoices on hold |
-| PO model (test months) | ROC-AUC 0.856, recall 79%, precision 80% | Useful for ranking at PO release |
+| PO rule + model (test months) | Recall 82%, precision 77%; model adds 254 catches the rule misses | Only the buffer between promised and need date carries signal |
 
 ## 6. Recommendations and potential value
 
 1. **Expedite the 26 open lines already past need date** (11 line-stopping). Value: avoids line stoppage on the SKU; each day of lost output at ~90 pairs/day is roughly PKR 0.2m of finished-goods value at the M2 standard cost of PKR 2,312 a pair.
 2. **Move to the daily inventory-position trigger and release 19 lots (PKR 1.37m).** Value (M2 backtest): fill 66.9% → 98.7% and PKR 3.56m lower relevant cost over 182 days for PKR 1.91m more average stock.
-3. **Gate PO release on the model's risk band.** High band: confirm dispatch and line up an alternate source; never release a line with less than about 5 days of buffer without a confirmed date. Value: the model catches ~80% of misses versus 61% for the current "promised after need" check.
+3. **Gate PO release on the model's risk band.** High band: confirm dispatch and line up an alternate source; never release a line with less than about 5 days of buffer without a confirmed date. Value: rule + model catch 82% of misses versus 61% for the "promised after need" check alone.
 4. **Pilot a qualified local backup source (55/45) for denim, metal trims and critical MRO** (M4). Judge the pilot on ready-by-need, not price.
 5. **Clear 61+ day invoices on hold** to protect supplier goodwill (PKR 31.5m in the 61+ bucket).
 
@@ -76,8 +76,8 @@ See the "Method & data" tab of the control tower and each milestone's KPI catalo
 
 ## 8. Limitations
 
-Synthetic data, one SKU, rule-based prescriptions, normal-approximation scenarios and assumed emission factors. To validate: ERP PO history with need dates, receipt and QA timestamps, real stock positions, line-stoppage logs, and freight weights.
+Synthetic data, one SKU, rule-based prescriptions, normal-approximation scenarios and assumed emission factors. The PO model can only use the date cushion: 18 other tested signals carry no information because the synthetic generator draws rejections and delivery noise at random. To validate: ERP PO history with need dates, receipt and QA timestamps, real stock positions, line-stoppage logs, and freight weights.
 
-## 9. Contributions
+## 9. Authorship
 
-Individual portfolio by Fatima Rehan. AI assistance is disclosed in each milestone's AI log and in [AI_Use_Log.md](AI_Use_Log.md).
+Prepared by Fatima Rehan. AI assistance is disclosed in each milestone's AI log and in [AI_Use_Log.md](AI_Use_Log.md).

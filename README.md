@@ -20,8 +20,8 @@ Demand is forecastable (82.6% accuracy), and prices hold to contract, but **only
 | 2 | [Inventory management](02-Inventory/) | Which reorder trigger and lot size? | A daily inventory-position trigger for critical materials lifts modelled fill from 66.9% to 98.7% at PKR 3.56m lower relevant cost | [Dashboard](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/02-Inventory/M2-Inventory-Management/03_Dashboards/Inventory_Dashboard.html) · [Memo](02-Inventory/M2-Inventory-Management/04_Documentation/Management_Recommendation.pdf) |
 | 3 | [Distribution network](03-%20Network-Sourcing/) | Which DC footprint and lanes? | Lahore east saves only 0.4% of landed cost, so pilot it with Sheikhupura as fallback | [CEO dashboard](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/03-%20Network-Sourcing/M3-Distribution-Network/dashboards/CEO.html) · [Memo](03-%20Network-Sourcing/M3-Distribution-Network/docs/Management_Recommendation.pdf) |
 | 4 | [Procurement & sourcing](03-%20Network-Sourcing/) | Where does source-to-pay lose money and time? | Losses come from late supply (51.2% OTIF), not price; pilot a qualified local backup source | [CEO dashboard](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/03-%20Network-Sourcing/M4-Procurement-Sourcing/03_Dashboards/CEO.html) · [Memo](03-%20Network-Sourcing/M4-Procurement-Sourcing/04_Documentation/Management_Recommendation.pdf) |
-| — | [Risk & ESG](04-risk-esg/) | Which risks matter most? | Supply timing scores 25/25; outbound transport is only ~55 g CO2e per pair | [Risk register](04-risk-esg/outputs/risk_register.csv) |
-| ★ | [Capstone: Control Tower](05-Capstone/) | Which POs will miss production, and what do we do this week? | PO model ranks lines at release (ROC-AUC 0.856, ~80% recall); expedite 26 overdue lines, release 19 lots, gate PO release on risk | [Control Tower](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/dashboard/Control_Tower.html) · [ML notebook](05-Capstone/notebooks/PO_Delay_Risk_Model.ipynb) |
+| — | [Risk & ESG](04-risk-esg/) | Which risks matter most? | Supply timing scores 25/25; outbound transport is only ~62 g CO2e per pair | [Risk register](04-risk-esg/outputs/risk_register.csv) |
+| ★ | [Capstone: Control Tower](05-Capstone/) | Which POs will miss production, and what should management do this week? | Rule + model triage catches 82% of PO misses on unseen months; expedite 26 overdue lines, release 19 lots, gate PO release on risk | [Control Tower](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/dashboard/Control_Tower.html) · [ML notebook](05-Capstone/notebooks/PO_Delay_Risk_Model.ipynb) |
 
 ## How the modules connect
 
@@ -61,8 +61,8 @@ Public context (annual report, company website, PSX listing) is cited in each mi
 
 ## Limitations
 
-The models show that the decision logic works on calibrated synthetic data, not that it would work at the mill. Milestone 4 uses an 18× plant-throughput teaching scale, and Milestone 3 used a crosswalked SKU ID for the same jeans family. Validating any recommendation would need Nishat Mills ERP history (orders, receipts, stock, need dates) and line-stoppage logs.
+The models show that the decision logic works on calibrated synthetic data, not that it would work at the mill. Milestone 4 uses an 18× plant-throughput teaching scale, so compare rates across modules rather than raw quantities. Validating any recommendation would need Nishat Mills ERP history (orders, receipts, stock, need dates) and line-stoppage logs.
 
-## Contributions and AI use
+## Authorship and AI use
 
-Individual portfolio by Fatima Rehan. AI tools were used as accelerators for data synthesis, code and dashboard drafting, as the course requires; each milestone includes an AI-use and corrections log stating what was generated and what was checked by hand.
+Prepared by Fatima Rehan. AI tools were used as accelerators for data synthesis, code and dashboard drafting, as the course requires; each milestone includes an AI-use and corrections log stating what was generated and what was checked by hand.
