@@ -3,7 +3,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 root = Path(__file__).resolve().parent
-target = root.parent / "MGT353_M3_Fatima_Rehan_29142_NishatMills.zip"
+target = root.parent / "MGT353_M3_Fatima_Rehan_NishatMills.zip"
 exclude = {"__pycache__", ".git"}
 with ZipFile(target, "w", compression=ZIP_DEFLATED, compresslevel=7) as archive:
     for file in sorted(root.rglob("*")):

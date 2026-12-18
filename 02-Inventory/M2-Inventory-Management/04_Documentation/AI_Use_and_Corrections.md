@@ -1,6 +1,6 @@
 # AI use and corrections
 
-Fatima Rehan · ERP 29142 · MGT-353
+Fatima Rehan · MGT-353
 
 The student specified the company and product, supplied the Milestone 2 brief, requested the corrected name and ERP, requested evidence-based BOM revisions, and approved the revised BOM. The model generated the code and artifacts below. Checks reported here are tool-assisted; the files show the arithmetic for a student to reproduce independently.
 

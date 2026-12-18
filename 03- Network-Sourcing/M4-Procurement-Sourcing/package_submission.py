@@ -3,7 +3,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 root = Path(__file__).resolve().parent
-name = 'MGT353_M4_Fatima_Rehan_29142_NishatMills'
+name = 'MGT353_M4_Fatima_Rehan_NishatMills'
 destination = root.parent / (name + '.zip')
 with ZipFile(destination, 'w', compression=ZIP_DEFLATED, compresslevel=6) as archive:
     for f in sorted(root.rglob('*')):

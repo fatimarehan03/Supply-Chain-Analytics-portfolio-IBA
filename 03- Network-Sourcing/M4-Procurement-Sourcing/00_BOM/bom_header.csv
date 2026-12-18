@@ -1,2 +1,2 @@
 ﻿bom_id,version,status,effective_from,effective_to,primary_parent_sku,base_output_qty,output_uom,source_scope,student,erp,disclosure
-NML-BOM-MJ-001,1.0,APPROVED_BY_STUDENT,2024-10-07,,NML-MJ-IND-ST-W32L32,1000,pair,Model-only effective date; no actual SKU build records,Fatima Rehan,29142,Illustrative model built from public information and synthetic data. Not company internal data.
+NML-BOM-MJ-001,1.0,APPROVED_BY_STUDENT,2024-10-07,,NML-MJ-IND-ST-W32L32,1000,pair,Model-only effective date; no actual SKU build records,Fatima Rehan,,Illustrative model built from public information and synthetic data. Not company internal data.

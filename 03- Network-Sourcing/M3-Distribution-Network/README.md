@@ -1,6 +1,6 @@
 # Nishat Mills Limited | Distribution network optimisation
 
-**Fatima Rehan · ERP 29142 · IBA Karachi · MGT-353 · Portfolio Milestone 3**  
+**Fatima Rehan · IBA Karachi · MGT-353 · Portfolio Milestone 3**  
 **SKU** NML-JEAN-IND-3232, one packed pair of men's W32 × L32 100% cotton indigo jeans  
 **Planning horizon** January 2027 to December 2028  
 **GitHub repository** [Supply Chain Analytics Portfolio](https://github.com/fatimarehan03/Supply-Chain-Analytics-portfolio-IBA/tree/main)

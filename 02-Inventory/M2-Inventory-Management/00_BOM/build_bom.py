@@ -14,7 +14,7 @@ from decimal import Decimal as Dec, ROUND_CEILING, ROUND_HALF_UP
 from pathlib import Path
 
 STUDENT = "Fatima Rehan"
-ERP = "29142"
+ERP = ""
 LABEL = "Illustrative model built from public information and synthetic data. Not company internal data."
 SKU = "NML-MJ-IND-ST-W32L32"
 BOM_ID = "NML-BOM-MJ-001"

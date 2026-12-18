@@ -539,7 +539,7 @@ write(AN/"independent_checks.csv",[
     {"check":"Denim coefficient","inputs":"1.25 / 0.875 / 0.975","independent_result":round(1.25/.875/.975,6),"model_result":coeff["DM-DENIM"],"status":"PASS"},
 ])
 validation={
-    "student":"Fatima Rehan","erp":"29142","disclosure":LABEL,"seed":SEED,"status":"PASS",
+    "student":"Fatima Rehan","erp":"","disclosure":LABEL,"seed":SEED,"status":"PASS",
     "demand_rows":len(D),"inventory_rows":len(I),"series":len(items),"from":daytext(0),"through":daytext(DAYS-1),
     "train_through":daytext(CUT-1),"test_from":daytext(CUT),"test_days":DAYS-CUT,
     "purchase_orders":len(orders),"receipt_lines":len(receipts),"open_purchase_orders":sum(o["open_qty"]>0 for o in orders),

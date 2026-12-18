@@ -1,6 +1,6 @@
 # Model design and validation
 
-Fatima Rehan · ERP 29142 · Nishat Mills Limited (NML)
+Fatima Rehan · Nishat Mills Limited (NML)
 
 Illustrative model built from public information and synthetic data. Not company internal data.
 

@@ -183,7 +183,7 @@ def recommendation():
     c=canvas.Canvas(str(DOC/'Management_Recommendation.pdf'),pagesize=A4)
     c.setTitle('Management Recommendation | Nishat Mills Limited | Milestone 4')
     p=Page(c,A4)
-    p.header('Management recommendation','IBA KARACHI | MGT-353 | FATIMA REHAN | ERP 29142')
+    p.header('Management recommendation','IBA KARACHI | MGT-353 | FATIMA REHAN')
     width=p.w-56
     threshold=pd.read_csv(OUT/'recommendation_threshold.csv').iloc[0]
     base, fail=comparison()[:2]
@@ -213,7 +213,7 @@ def recommendation():
     p.footer(1,'Milestone 4 | Synthetic transaction snapshot and separate sourcing stress model')
     c.showPage()
     p=Page(c,A4)
-    p.header('Pilot controls and decision limits','IBA KARACHI | MGT-353 | FATIMA REHAN | ERP 29142')
+    p.header('Pilot controls and decision limits','IBA KARACHI | MGT-353 | FATIMA REHAN')
     y=126
     blocks=[
         ('Procurement Manager | First 30 days',

@@ -116,7 +116,7 @@ def repo(c,y):
 def recommendation():
     c=canvas.Canvas(str(ROOT/"docs/Management_Recommendation.pdf"),pagesize=A4)
     c.setTitle("Nishat Mills | Distribution network recommendation")
-    title(c,A4W,A4H,"Pilot Lahore east with a fallback","Fatima Rehan  /  ERP 29142  /  Portfolio Milestone 3",1)
+    title(c,A4W,A4H,"Pilot Lahore east with a fallback","Fatima Rehan  /  Portfolio Milestone 3",1)
     cards(c,38,713,519,[("Annual run-rate savings",pkr(annual)),("Year 1 after setup",pkr(annual-cash)),
                         ("Base scenario fill",pct(opt.fill_rate))])
     y=632

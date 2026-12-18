@@ -1,7 +1,7 @@
 // Paste into a blank query named InventoryModel.
 // Change Root to the absolute path of the unzipped Milestone 2 directory.
 let
-    Root = "C:\MGT353_M2_Fatima_Rehan_29142",
+    Root = "C:\MGT353_M2_Fatima_Rehan",
     ReadCsv = (directory as text, filename as text) as table =>
         Table.PromoteHeaders(
             Csv.Document(File.Contents(Root & "\" & directory & "\" & filename),

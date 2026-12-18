@@ -40,7 +40,7 @@ def workbook():
         view=w.add_worksheet('Excel KPI filter')
         labelled(index,'Nishat Mills Limited | Procurement and sourcing',title)
         for r,line in enumerate([
-            'Fatima Rehan | ERP 29142 | MGT-353 | Faisal Jalal',
+            'Fatima Rehan | MGT-353 | Faisal Jalal',
             "Men’s 100% cotton indigo denim jeans | NML-MJ-IND-ST-W32L32 | BOM v1.0",
             'Model snapshot 31 October 2026 | 24 demand months | PKR',
             'Excel KPI filter: select a demand month in cell C7.',

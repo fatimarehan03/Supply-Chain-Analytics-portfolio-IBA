@@ -1,6 +1,6 @@
 # BOM approval and AI dialogue
 
-Fatima Rehan · ERP 29142 · Nishat Mills Limited (NML) · MGT-353
+Fatima Rehan · Nishat Mills Limited (NML) · MGT-353
 
 Illustrative model built from public information and synthetic data. Not company internal data.
 

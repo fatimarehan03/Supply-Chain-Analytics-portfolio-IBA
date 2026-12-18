@@ -1,6 +1,6 @@
 # Load the inventory model in desktop Excel
 
-Fatima Rehan · ERP 29142 · MGT-353
+Fatima Rehan · MGT-353
 
 1. Extract the ZIP and copy the full path of the folder containing `00_BOM` and `01_Data`.
 2. In desktop Excel, open `02_Analysis/Inventory_Analytics.xlsx`. Use Data → Get Data → From Other Sources → Blank Query. In Power Query Editor, open Advanced Editor, paste `02_Analysis/Power_Query.m`, set `Root` to the extracted folder, and save the query as `InventoryModel` (connection only).

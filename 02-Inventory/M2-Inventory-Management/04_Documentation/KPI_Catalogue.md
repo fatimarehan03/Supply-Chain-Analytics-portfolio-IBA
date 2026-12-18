@@ -1,6 +1,6 @@
 # KPI catalogue
 
-Fatima Rehan · ERP 29142 · MGT-353
+Fatima Rehan · MGT-353
 
 | KPI | Formula and grain | Filters / exclusions / double-count checks |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Milestone 4 · Procurement and Sourcing Management Analytics
 
-**Fatima Rehan · ERP 29142 · IBA Karachi · MGT-353 · Faisal Jalal**  
+**Fatima Rehan · IBA Karachi · MGT-353 · Faisal Jalal**  
 **Nishat Mills Limited (PSX: NML)**  
 **SKU NML-MJ-IND-ST-W32L32 · Men's 100% cotton indigo denim jeans**  
 Straight fit, W32 × L32, dark indigo. One good packed pair, 20 pairs per export carton. BOM NML-BOM-MJ-001 v1.0.

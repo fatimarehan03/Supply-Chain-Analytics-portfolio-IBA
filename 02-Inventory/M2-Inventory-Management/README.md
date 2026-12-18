@@ -1,6 +1,6 @@
 # Nishat Mills Limited · Inventory Management Analytics
 
-**Fatima Rehan · ERP 29142 · IBA Karachi**  
+**Fatima Rehan · IBA Karachi**  
 MGT-353 Supply Chain Analytics | Portfolio Milestone 2  
 Selected SKU: men’s 100% cotton indigo denim jeans, NML-MJ-IND-ST-W32L32  
 **GitHub repository URL:** Add the public repository URL here and in the management recommendation before the LMS hand-in.

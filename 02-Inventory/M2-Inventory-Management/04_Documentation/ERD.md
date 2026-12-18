@@ -1,6 +1,6 @@
 # Inventory model relationships
 
-Fatima Rehan · ERP 29142 · MGT-353
+Fatima Rehan · MGT-353
 
 ```mermaid
 erDiagram
