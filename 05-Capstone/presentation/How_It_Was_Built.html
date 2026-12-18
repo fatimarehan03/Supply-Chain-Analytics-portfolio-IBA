@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the portfolio was built · Fatima Rehan</title>
+<meta name="description" content="How the MGT-353 supply chain analytics portfolio was built: the data spine, the build pipeline, where AI was used, what it got wrong and how each mistake was caught. Prepared by Fatima Rehan.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/portfolio.css">
+<style>
+:root { --bar: 56px; --notes-h: 0px; }
+html, body { height: 100%; }
+body.deck { background: #0a1220; overflow: hidden; }
+.viewport { position: fixed; left: 0; right: 0; top: 0; bottom: calc(var(--bar) + var(--notes-h)); }
+.stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform-origin: center center; }
+.slide { position: absolute; inset: 0; display: none; overflow: hidden; background: #f7f9fc; color: var(--ink); padding: 54px 72px 70px; box-shadow: 0 30px 80px -20px rgba(0,0,0,.6); font-size: 20px; line-height: 1.5; }
+.slide.active { display: block; }
+.slide h2 { font-size: 40px; line-height: 1.12; letter-spacing: -.025em; margin: 0 0 10px; max-width: 1080px; }
+.slide .lead { font-size: 21px; color: var(--ink-2); max-width: 1040px; margin: 0 0 24px; }
+.slide .kicker { font-size: 13px; margin-bottom: 14px; }
+.sf { position: absolute; left: 72px; right: 72px; bottom: 22px; display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-3); border-top: 2px dashed color-mix(in srgb, var(--stitch) 55%, transparent); padding-top: 10px; }
+.sf b { font-weight: 600; color: var(--ink-2); }
+.note-line { margin-top: 18px; font-size: 16px; color: var(--ink-2); }
+.m1 { --c: var(--m1); --cd: var(--m1d); } .m2 { --c: var(--m2); --cd: var(--m2d); } .m3 { --c: var(--m3); --cd: var(--m3d); } .m4 { --c: var(--m4); --cd: var(--m4d); } .mr { --c: var(--risk); --cd: var(--riskd); } .mcap { --c: var(--cap); --cd: var(--cap); } .mbom { --c: #8a96ab; --cd: #4a5568; }
+
+/* dark slides */
+.slide.dark { background: radial-gradient(1200px 600px at 85% 10%, #1b4580 0%, transparent 60%), linear-gradient(160deg, #0b1f3a 0%, #071427 100%); color: #fff; }
+.slide.dark::before { content: ""; position: absolute; inset: 0; background: var(--twill); pointer-events: none; }
+.slide.dark > * { position: relative; }
+.slide.dark .sf { position: absolute; color: #9fb2cf; border-top-color: rgba(244,114,48,.55); }
+.slide.dark .sf b { color: #d5e0f0; }
+.slide.dark .kicker { color: #ffb48a; }
+
+/* title */
+.title-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; height: 100%; }
+.s-title h1 { font-size: 70px; line-height: 1.03; letter-spacing: -.035em; font-weight: 800; margin: 0 0 22px; }
+.s-title h1 em { font-style: normal; color: #ffb48a; }
+.s-title p.sub { font-size: 21px; color: #cfdaea; margin: 0 0 26px; max-width: 580px; }
+.s-title .by { font-size: 16px; color: #a9bbd6; line-height: 1.6; }
+.s-title .by b { color: #fff; font-weight: 600; }
+.disc { display: inline-block; margin-top: 22px; font-size: 13px; color: #1d1404; background: #fde9b0; border-radius: 8px; padding: 6px 10px; }
+.stack { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+.stack li { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 11px 16px; }
+.stack li i { font-style: normal; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font: 800 16px/1 var(--font-head); color: #fff; border: 2.5px solid var(--stitch); }
+.stack li span { display: block; font-size: 15px; color: #cfdaea; line-height: 1.35; }
+.stack li span b { display: block; font: 700 19px/1.25 var(--font-head); color: #fff; }
+.stack li em { font: 700 11px/1 var(--font-body); font-style: normal; letter-spacing: .12em; text-transform: uppercase; color: #1d1404; background: #ffb48a; border-radius: 6px; padding: 5px 7px; }
+.stack li.gate { background: rgba(244,114,48,.14); border-color: rgba(244,114,48,.55); }
+
+/* tiles and question */
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.tile { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; box-shadow: var(--shadow-sm); border-top: 5px solid var(--c, var(--accent)); }
+.tile .lbl { font-size: 14px; font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: .08em; }
+.tile .val { font: 800 46px/1.1 var(--font-head); letter-spacing: -.02em; margin: 8px 0 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tile .txt { font-size: 16px; color: var(--ink-2); line-height: 1.45; }
+.chip { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; font: 700 13px/1 var(--font-body); padding: 6px 10px; border-radius: 999px; background: var(--surface-2); color: var(--ink); }
+.chip::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--dotc, var(--good)); }
+.chip.good { --dotc: var(--good); } .chip.warn { --dotc: #d69e2e; } .chip.crit { --dotc: var(--crit); }
+.question { margin-top: 28px; display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; background: #0b1f3a; color: #fff; border-radius: 16px; padding: 24px 30px; }
+.question .q { font: 700 27px/1.3 var(--font-head); letter-spacing: -.015em; }
+.question .tag { font: 700 12px/1.3 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: #ffb48a; }
+.question small { display: block; margin-top: 6px; font: 400 16px/1.5 var(--font-body); color: #b9c8de; }
+
+/* building blocks */
+.blocks { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.blk { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 16px; border-top: 5px solid var(--c); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 10px; min-height: 330px; }
+.blk .k { font: 700 12.5px/1.3 var(--font-body); text-transform: uppercase; letter-spacing: .07em; color: var(--cd); }
+.blk .q { font: 700 19px/1.3 var(--font-head); color: var(--ink); }
+.blk .m { font-size: 15px; color: var(--ink-2); line-height: 1.45; }
+.blk .r { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line); font: 800 22px/1.2 var(--font-head); letter-spacing: -.01em; }
+.blk .r small { display: block; font: 400 14px/1.4 var(--font-body); color: var(--ink-2); margin-top: 4px; letter-spacing: 0; }
+
+/* data spine */
+.spine { position: relative; width: 1136px; height: 420px; }
+.spine svg.wires { position: absolute; left: 0; top: 0; width: 1136px; height: 420px; overflow: visible; }
+.node { position: absolute; background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--c, #8a96ab); border-radius: 12px; padding: 11px 13px; box-shadow: var(--shadow-sm); }
+.node b { display: block; font: 700 16px/1.25 var(--font-head); margin-bottom: 4px; color: var(--ink); }
+.node span { display: block; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); }
+.node.hub { background: #0b1f3a; border-color: #0b1f3a; border-left-color: var(--stitch); }
+.node.hub b { color: #fff; font-size: 18px; } .node.hub span { color: #cfdaea; font-size: 14px; margin-bottom: 6px; }
+.wlab { position: absolute; font: 600 13px/1.2 var(--font-body); color: var(--ink-3); white-space: nowrap; }
+
+/* pipeline */
+.pipe { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+.ps { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 14px; box-shadow: var(--shadow-sm); min-height: 214px; }
+.ps:not(:last-child)::after { content: "→"; position: absolute; right: -15px; top: 30px; font: 700 16px/1 var(--font-body); color: var(--ink-3); }
+.ps .n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 800 16px/1 var(--font-head); border: 2.5px solid var(--stitch); margin-bottom: 10px; color: var(--ink); }
+.ps h3 { font-size: 20px; margin: 0 0 6px; }
+.ps p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.ps.gate { background: #0b1f3a; border-color: #0b1f3a; }
+.ps.gate h3 { color: #fff; } .ps.gate p { color: #cfdaea; } .ps.gate .n { color: #fff; }
+.gtag { font: 700 11px/1 var(--font-body); font-style: normal; letter-spacing: .12em; text-transform: uppercase; color: #1d1404; background: #ffb48a; border-radius: 6px; padding: 4px 6px; margin-left: 6px; vertical-align: 3px; }
+.halts { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin-top: 14px; }
+.halt { font-size: 15px; color: var(--ink-2); line-height: 1.45; border-left: 3px solid var(--crit); padding-left: 12px; }
+.halt b { color: var(--ink); display: block; font-size: 15.5px; }
+.repro { margin-top: 20px; display: flex; gap: 18px; align-items: center; background: #0b1f3a; color: #dfe7f2; border-radius: 14px; padding: 15px 22px; font-size: 16px; line-height: 1.5; }
+.repro b { color: #ffb48a; font-weight: 700; white-space: nowrap; }
+.repro code { font: 600 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #fff; }
+
+/* tables */
+table.dt { width: 100%; border-collapse: collapse; font-size: 16px; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+table.dt th { text-align: left; font: 700 13px/1.3 var(--font-body); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); background: var(--surface-2); padding: 10px 14px; }
+table.dt td { padding: 10px 14px; border-top: 1px solid var(--line); vertical-align: top; line-height: 1.42; }
+table.dt td b { font-weight: 700; }
+.mod { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-right: 8px; vertical-align: 1px; }
+table.ai td:first-child { width: 19%; white-space: nowrap; } table.ai td:nth-child(2) { width: 33%; }
+table.rules td:first-child { width: 52%; } table.rules q { font-style: italic; color: var(--ink); quotes: "\201C" "\201D"; }
+table.rules .src { display: inline-block; margin-left: 6px; font: 700 11px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); background: var(--surface-2); border-radius: 5px; padding: 4px 6px; vertical-align: 2px; font-style: normal; }
+
+/* corrections */
+.errs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.err { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px 16px; box-shadow: var(--shadow-sm); border-top: 4px solid var(--c); }
+.err .k { font: 700 12.5px/1.3 var(--font-body); text-transform: uppercase; letter-spacing: .07em; color: var(--cd); }
+.err h3 { font-size: 20px; margin: 6px 0 8px; line-height: 1.28; }
+.err p { margin: 0 0 8px; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.err p:last-child { margin: 0; padding-top: 7px; border-top: 1px dashed var(--line); }
+.err p b { color: var(--ink); }
+
+/* decisions */
+.dec { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+.dec li { display: grid; grid-template-columns: 40px 360px 1fr; gap: 18px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 15px 20px; box-shadow: var(--shadow-sm); }
+.rn { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #0b1f3a; color: #fff; font: 800 15px/1 var(--font-head); }
+.dec .what { font: 700 19px/1.3 var(--font-head); }
+.dec .why { font-size: 17px; color: var(--ink-2); line-height: 1.45; }
+
+/* guardrails */
+.g6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.g6 .tile { padding: 22px 24px; min-height: 176px; }
+.g6 h3 { font-size: 21px; margin: 0 0 6px; }
+.g6 p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+
+/* recompute */
+.calc { display: grid; grid-template-columns: 1.05fr 1.4fr 1.15fr; gap: 16px; }
+.calc .tile { padding: 18px 20px; }
+.calc h3 { font-size: 21px; margin: 0 0 2px; }
+.calc .src { font-size: 13.5px; color: var(--ink-3); margin: 0 0 12px; }
+.calc .eq { font-size: 15.5px; line-height: 1.8; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.calc .eq b { font-weight: 800; }
+.calc .so { margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 15px; color: var(--ink-2); line-height: 1.45; }
+
+/* limits */
+.lims { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.lims div { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px; min-height: 176px; font-size: 17px; line-height: 1.5; color: var(--ink-2); box-shadow: var(--shadow-sm); border-left: 4px solid var(--stitch); }
+.lims b { display: block; color: var(--ink); font: 700 20px/1.3 var(--font-head); margin-bottom: 6px; }
+.lims .real { background: #0b1f3a; border-color: #0b1f3a; border-left-color: var(--stitch); color: #cfdaea; }
+.lims .real b { color: #ffb48a; }
+
+/* Q&A */
+.qa-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 44px; align-items: center; height: 100%; }
+.s-qa h2 { font-size: 64px; letter-spacing: -.035em; margin-bottom: 18px; }
+.links { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+.links a { display: flex; flex-direction: column; color: #fff; text-decoration: none; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 11px 16px; font-size: 18px; font-weight: 600; }
+.links a span { font-size: 14px; font-weight: 400; color: #a9bbd6; }
+.links a:hover { background: rgba(255,255,255,.12); }
+.qrbox { background: #fff; border-radius: 18px; padding: 18px; width: 300px; justify-self: center; text-align: center; color: #0b1f3a; font-size: 15px; font-weight: 600; }
+.qrbox .qr { width: 100%; height: auto; display: block; margin-bottom: 8px; }
+
+/* controls */
+.controls { position: fixed; left: 0; right: 0; bottom: 0; height: var(--bar); display: flex; align-items: center; gap: 10px; padding: 0 16px; background: #071427; color: #cfdaea; border-top: 1px solid rgba(255,255,255,.08); font-size: 14px; z-index: 5; }
+.controls .prog { position: absolute; left: 0; top: -3px; height: 3px; background: var(--stitch); transition: width .25s ease; }
+.controls a, .controls button { font: 600 14px/1 var(--font-body); color: #e6edf7; background: transparent; border: 1px solid rgba(255,255,255,.18); border-radius: 9px; padding: 9px 12px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.controls a:hover, .controls button:hover { background: rgba(255,255,255,.08); }
+.controls button[disabled] { opacity: .35; cursor: default; }
+.controls button[aria-pressed="true"] { background: rgba(244,114,48,.18); border-color: rgba(244,114,48,.6); }
+.controls .mid { margin: 0 auto; display: flex; align-items: center; gap: 10px; }
+.controls .count { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; color: #fff; }
+.controls kbd { font: 600 11px/1 var(--font-body); border: 1px solid rgba(255,255,255,.3); border-radius: 4px; padding: 2px 4px; color: #a9bbd6; }
+.notes-panel { position: fixed; left: 0; right: 0; bottom: var(--bar); height: var(--notes-h); overflow: auto; background: #0d1a2e; color: #dfe7f2; border-top: 1px solid rgba(255,255,255,.1); padding: 14px 24px; font-size: 16px; line-height: 1.55; display: none; }
+body.show-notes { --notes-h: 200px; }
+body.show-notes .notes-panel { display: block; }
+.notes-panel h4 { margin: 0 0 4px; font: 700 12px/1.3 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: #ffb48a; }
+.notes-panel p { margin: 0 0 8px; max-width: 1100px; }
+.notes-panel em { font-style: normal; color: #ffb48a; }
+.slide .notes { display: none; }
+@media (max-width: 640px) { .controls .hide-sm { display: none; } }
+
+@page { size: 1280px 720px; margin: 0; }
+@media print {
+  html, body { height: auto; }
+  body.deck { overflow: visible; background: #fff; }
+  .viewport { position: static; }
+  .stage { position: static; transform: none !important; width: 1280px; height: auto; }
+  .slide { display: block !important; position: relative; width: 1280px; height: 720px; box-shadow: none; break-after: page; page-break-after: always; }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+  .controls, .notes-panel, .skip { display: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body class="deck">
+<a class="skip" href="#deck">Skip to slides</a>
+<div class="viewport">
+<main class="stage" id="deck" aria-roledescription="slide deck" aria-label="How the portfolio was built">
+
+<!-- 1 · Title -->
+<section class="slide dark s-title" aria-label="How the portfolio was built">
+ <div class="title-grid">
+  <div>
+   <div class="kicker">MGT-353 · Portfolio method · IBA Karachi</div>
+   <h1>How the portfolio was <em>built<span class="stop">.</span></em></h1>
+   <p class="sub">One denim SKU, four milestones and a capstone: how the data moves, how the pipeline runs, where AI helped, and how its mistakes were caught.</p>
+   <div class="by"><b>Prepared by Fatima Rehan</b><br>Faculty: Faisal Jalal · December 2026<br>Nishat Mills Limited (PSX: NML) · Men's indigo denim jeans<br>SKU NML-MJ-IND-ST-W32L32 · BOM v1.0</div>
+   <div class="disc"><b>Illustrative model built from public information and synthetic data.</b> Not company internal data.</div>
+  </div>
+  <ol class="stack">
+   <li><i>1</i><span><b>Generate</b>Synthetic data from fixed seeds</span></li>
+   <li class="gate"><i>2</i><span><b>Validate</b>Any failed check stops the build</span><em>Gate</em></li>
+   <li><i>3</i><span><b>Analyse</b>Forecast, stock, network, sourcing, risk</span></li>
+   <li><i>4</i><span><b>Build</b>Each dashboard filled from its data file</span></li>
+   <li class="gate"><i>5</i><span><b>Check</b>Slide figures and links are tested</span><em>Gate</em></li>
+   <li><i>6</i><span><b>Publish</b>GitHub Pages, from the main branch</span></li>
+  </ol>
+ </div>
+ <footer class="sf"><span><b>How it was built</b> · MGT-353 portfolio, Fatima Rehan</span><span class="pg"></span></footer>
+ <aside class="notes"><p>“Good morning. I'm Fatima Rehan, and this is my MGT-353 portfolio. This talk is about how it was built, not only what it found. One product runs through all of it: a pair of Nishat Mills men's indigo denim jeans, waist 32, length 32. I'll show how the data moves, how the pipeline runs, where AI helped, what AI got wrong, and how each mistake was caught.”</p><p><em>[About 30 seconds.]</em></p></aside>
+</section>
+
+<!-- 2 · The question -->
+<section class="slide" aria-label="One question runs through all of it">
+ <div class="kicker">01 · The question</div>
+ <h2>Demand is predictable<span class="stop">.</span> Supply is not<span class="stop">.</span></h2>
+ <p class="lead">Every milestone asks one thing: will the materials be there when production needs them?</p>
+ <div class="tiles">
+  <div class="tile m1"><div class="lbl">Demand · Milestone 1</div><div class="val">82.6%</div><div class="txt">forecast accuracy (100 − WAPE) on a 12-week holdout</div><span class="chip good">Holds</span></div>
+  <div class="tile m4"><div class="lbl">Supplier · Milestone 4</div><div class="val">51.2%</div><div class="txt">on time in full, measured against the supplier's own promise</div><span class="chip warn">Below target</span></div>
+  <div class="tile mr"><div class="lbl">Production · Milestone 4</div><div class="val">48.5%</div><div class="txt">of purchase-order lines ready by the date production needs them</div><span class="chip crit">Critical gap</span></div>
+ </div>
+ <div class="question"><div class="tag">So the capstone asks</div><div class="q">Which purchase orders will miss production, and what should management do this week?<small>The answer is a control tower that flags late lines before they stop the cutting floor.</small></div></div>
+ <footer class="sf"><span><b>The question</b> · Milestone 1 holdout, Milestone 4 PO-line fact, capstone integration</span><span class="pg"></span></footer>
+ <aside class="notes"><p>“Every milestone asks one thing: will the materials be there when production needs them? The forecast is not the problem. On a 12-week holdout it was 82.6% accurate. Supply is the problem. Only 48.5% of purchase-order lines were ready by the date production needed them, and on-time-in-full was 51.2%. So the portfolio ends in a control tower that flags late lines before they stop the cutting floor. The rest of this talk is how I got there and why you can trust it.”</p><p><em>[About 1 minute.]</em></p></aside>
+</section>
+
+<!-- 3 · Building blocks -->
+<section class="slide" aria-label="Five building blocks, one product">
+ <div class="kicker">02 · The building blocks</div>
+ <h2>Five building blocks, one product</h2>
+ <p class="lead">The course set four milestones and a capstone. I built them as one chain around the same jean, so each answer feeds the next question.</p>
+ <div class="blocks">
+  <div class="blk m1"><div class="k">Milestone 1 · Forecast</div><div class="q">How many pairs to plan?</div><div class="m">Six methods trained on earlier weeks and scored on the same 12-week holdout.</div><div class="r">636 pairs a week<small>82.6% accurate on the holdout</small></div></div>
+  <div class="blk m2"><div class="k">Milestone 2 · Inventory</div><div class="q">When to reorder, and how much buffer?</div><div class="m">Reorder points from demand and lead-time variability, replayed over 182 days.</div><div class="r">Fill rate 98.7%<small>up from 66.9%; stockout days 72 → 4</small></div></div>
+  <div class="blk m3"><div class="k">Milestone 3 · Network</div><div class="q">Which distribution centre?</div><div class="m">Mixed-integer location model with outage and sensitivity tests.</div><div class="r">0.4% lower cost<small>so pilot it, with a fallback</small></div></div>
+  <div class="blk m4"><div class="k">Milestone 4 · Procurement</div><div class="q">Which orders put production at risk?</div><div class="m">10,000 PO lines from 27 suppliers: scorecards, OTIF, payables and a sourcing model.</div><div class="r">48.5% ready<small>by the production need date</small></div></div>
+  <div class="blk mcap"><div class="k">Capstone · Control tower</div><div class="q">Which lines will be late, and what now?</div><div class="m">One script joins Milestones 2, 3 and 4; a rule plus a logistic regression flags late lines.</div><div class="r">82% caught<small>of late lines, at 77% precision</small></div></div>
+ </div>
+ <p class="note-line">Risk and ESG come out of the same capstone script and the same data: 10 risks, and about 62 g CO₂e a pair for outbound road transport.</p>
+ <footer class="sf"><span><b>Building blocks</b> · each milestone's README and decision memo</span><span class="pg"></span></footer>
+ <aside class="notes"><p>“The course set four milestones and a capstone, and I built them as one chain. Milestone 1 forecasts demand: about 636 pairs a week. Milestone 2 turns that into material needs through the bill of materials and sets reorder points for 26 stocked items. Milestone 3 chooses the distribution network. Milestone 4 models procurement: 10,000 purchase-order lines from 27 suppliers. The capstone joins them and adds the risk model. Risk and ESG come out of the same capstone script, from the same data.”</p><p><em>[About 1 minute.]</em></p></aside>
+</section>
+
+<!-- 4 · Data spine -->
+<section class="slide" aria-label="The data spine">
+ <div class="kicker">03 · The data spine</div>
+ <h2>One material ID carries the forecast to the PO risk model</h2>
+ <p class="lead">Each arrow is a file that the next step reads.</p>
+ <div class="spine">
+  <svg class="wires" viewBox="0 0 1136 420" aria-hidden="true">
+   <defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a96ab"/></marker></defs>
+   <g fill="none" stroke="#8a96ab" stroke-width="1.6">
+    <path d="M190 60H234" marker-end="url(#arw)"/>
+    <path d="M426 60H471" marker-end="url(#arw)"/>
+    <path d="M663 60H707" marker-end="url(#arw)"/>
+    <path d="M899 60H944" marker-end="url(#arw)"/>
+    <path d="M95 120V250H234" marker-end="url(#arw)"/>
+    <path d="M568 120V160H944" marker-end="url(#arw)"/>
+    <path d="M663 250H944" marker-end="url(#arw)"/>
+    <path d="M1041 300V332" marker-end="url(#arw)"/>
+    <path d="M1041 316H568V332" marker-end="url(#arw)"/>
+    <path d="M804 316V332" marker-end="url(#arw)"/>
+   </g>
+  </svg>
+  <div class="node m1" style="left:0;top:0;width:190px;height:120px"><b>M1 · Forecast</b><span>104 weeks, seed 353</span><span>About 636 pairs a week</span></div>
+  <div class="node mbom" style="left:236px;top:0;width:190px;height:120px"><b>BOM v1.0</b><span>1.465 m of denim a pair</span><span>About 932 m a week</span></div>
+  <div class="node m2" style="left:473px;top:0;width:190px;height:120px"><b>M2 · Inventory</b><span>26 stock streams</span><span>Reorder points</span><span>Seed 42</span></div>
+  <div class="node m4" style="left:709px;top:0;width:190px;height:120px"><b>M4 · Procurement</b><span>M2 plan × 18</span><span>10,000 PO lines</span><span>27 suppliers, seed 42</span></div>
+  <div class="node hub" style="left:946px;top:0;width:190px;height:300px"><b>Capstone</b><span>capstone.py reads M2, M3 and M4 in place</span><span>Joins them on the BOM's material ID</span><span>A rule plus a logistic regression flags late lines</span><span>Writes every output file</span></div>
+  <div class="node m3" style="left:236px;top:200px;width:427px;height:100px"><b>M3 · Network</b><span>Location model, seed 42 · 33,078 pairs a year</span><span>Also uses Milestone 2's finished-goods policy</span></div>
+  <div class="node mcap" style="left:473px;top:334px;width:190px;height:86px"><b>Control Tower</b><span>7 tabs, one data file</span></div>
+  <div class="node mr" style="left:709px;top:334px;width:190px;height:86px"><b>Risk and ESG</b><span>In 04-risk-esg</span></div>
+  <div class="node mbom" style="left:946px;top:334px;width:190px;height:86px"><b>Decks and site</b><span>Charts from the data</span></div>
+  <span class="wlab" style="left:671px;top:38px">× 18</span>
+  <span class="wlab" style="left:104px;top:176px">forecast</span>
+  <span class="wlab" style="left:690px;top:138px">stock positions and reorder points</span>
+  <span class="wlab" style="left:690px;top:228px">network flows for CO₂e</span>
+ </div>
+ <footer class="sf"><span><b>Data spine</b> · 05-Capstone/src/capstone.py and each milestone's input folder</span><span class="pg"></span></footer>
+ <aside class="notes"><p>“This is what makes it one project instead of five. The forecast feeds Milestone 2 as a file. The approved bill of materials, version 1.0, says each pair uses 1.465 metres of denim, so 636 pairs a week becomes about 932 metres of denim a week. Milestone 2's production plan feeds Milestone 4, scaled by 18 to reach plant-level purchasing. That scale is disclosed wherever it matters. Milestone 3 takes the forecast and the finished-goods policy. The bill of materials, Milestone 2 and Milestone 4 share the same material IDs, so the capstone reads all three milestones in place and nothing is copied by hand.”</p><p><em>[About 1 minute 15 seconds. Trace one arrow with the pointer: forecast, then BOM, then reorder point.]</em></p></aside>
+</section>
+
+<!-- 5 · Build pipeline -->
+<section class="slide" aria-label="The build pipeline">
+ <div class="kicker">04 · The build pipeline</div>
+ <h2>Nothing ships until two automatic gates pass</h2>
+ <p class="lead">AI drafted the code for every step. The gates decide what ships, and both have stopped a build in this project.</p>
+ <div class="pipe">
+  <div class="ps"><div class="n">1</div><h3>Generate</h3><p>Python writes the synthetic data from fixed seeds: 353 for Milestone 1, 42 for the rest.</p></div>
+  <div class="ps gate"><div class="n">2</div><h3>Validate <em class="gtag">Gate</em></h3><p>Row counts, keys and reconciliations are asserted. Any failure stops the build.</p></div>
+  <div class="ps"><div class="n">3</div><h3>Analyse</h3><p>Forecasts, reorder points, network and sourcing models, then the PO risk model.</p></div>
+  <div class="ps"><div class="n">4</div><h3>Build</h3><p>Each dashboard is filled from its own data file and works offline.</p></div>
+  <div class="ps gate"><div class="n">5</div><h3>Check <em class="gtag">Gate</em></h3><p>build_site.py matches slide figures to the data; check_links.py finds broken links.</p></div>
+  <div class="ps"><div class="n">6</div><h3>Publish</h3><p>GitHub Pages serves the main branch after each merge.</p></div>
+ </div>
+ <div class="halts">
+  <div class="halt" style="grid-column: 2 / span 2"><b>Gate 1 stopped a build</b>Milestone 4's first generator failed its own quantity and payables tests, so it could not finish until it was fixed.</div>
+  <div class="halt" style="grid-column: 5 / span 2"><b>Gate 2 stopped a build</b>A scenario figure was missing from a slide, so the export stopped until the slide was reworded.</div>
+ </div>
+ <div class="repro"><b>Rebuild it</b><span><code>python 05-Capstone/src/capstone.py</code> → <code>build_control_tower.py</code> → <code>tools/build_site.py</code> → <code>tools/check_links.py</code></span></div>
+ <footer class="sf"><span><b>Build pipeline</b> · tools/README.md and each milestone's README</span><span class="pg"></span></footer>
+ <aside class="notes"><p>“Every milestone runs the same six steps. Generate: Python creates the synthetic data from a fixed seed, 353 in Milestone 1 and 42 everywhere else, so every run gives identical numbers. Validate: the scripts check row counts, keys and reconciliations, and stop if anything fails. Analyse: the models run. Build: each dashboard is generated from its own data file. Check: a script compares the key figures on the slides with the data and stops the build if they drift, and a link check catches broken links. Publish: GitHub Pages serves the site. The capstone rebuilds with one command.”</p><p><em>[About 1 minute 15 seconds. Point at the two dark gate boxes and the red notes under them.]</em></p></aside>
+</section>
+
+<!-- 6 · AI use -->
+<section class="slide" aria-label="Where AI was used">
+ <div class="kicker">05 · AI use</div>
+ <h2>AI wrote the drafts<span class="stop">.</span> The logs say where<span class="stop">.</span></h2>
+ <p class="lead">Tools named in the logs: ChatGPT and Codex for Milestone 1, a Codex runtime for the Milestone 3 workbook, and Claude (Anthropic) for the capstone, the site and these decks.</p>
+ <table class="dt ai">
+  <thead><tr><th>Where</th><th>What AI produced</th><th>What was checked or corrected</th></tr></thead>
+  <tbody>
+   <tr class="m1"><td><span class="mod"></span><b>M1 · Forecast</b></td><td>Research, analysis code, dashboard and writing</td><td>Revenue checked against PSX filings; data fixed at seed 353 with its hash archived; holdout actuals perturbed to prove no leakage</td></tr>
+   <tr class="m2"><td><span class="mod"></span><b>M2 · Inventory</b></td><td>Code, BOM tables and 730 days of data</td><td>Cutting efficiency, yield and zipper spec corrected; open POs dropped from lead-time estimates</td></tr>
+   <tr class="m3"><td><span class="mod"></span><b>M3 · Network</b></td><td>Location model and reports</td><td>Rebuilt on BOM v1.0; a solver closure error fixed; a missed storage allowance restored</td></tr>
+   <tr class="m4"><td><span class="mod"></span><b>M4 · Procurement</b></td><td>Generator for 10,000 PO lines, analysis and dashboards</td><td>Generator failed its quantity and payables tests and was fixed; a service penalty added</td></tr>
+   <tr class="mcap"><td><span class="mod"></span><b>Capstone</b></td><td>Integration, risk model, Control Tower, site and decks</td><td>OTIF target rejected; model rebuilt; leakage fields removed; slide figures checked by script</td></tr>
+  </tbody>
+ </table>
+ <footer class="sf"><span><b>AI use</b> · the AI-use log in each milestone folder and 05-Capstone/docs/AI_Use_Log.md</span><span class="pg"></span></footer>
+ <aside class="notes"><p>“AI was used in every milestone, as the course asks, and every folder has a log. In Milestone 1 it was ChatGPT and Codex, for research, code, the dashboard and writing. <em>[Name the tool you used for Milestones 2 to 4; those logs do not name it.]</em> The capstone, the site and these decks were drafted with Claude, from Anthropic. In every case AI produced code and first drafts. I set the questions, chose the product, approved the bill of materials, and decided what to change when a check failed.”</p><p><em>[About 1 minute.]</em></p></aside>
+</section>
+
+<!-- 7 · Corrections -->
+<section class="slide" aria-label="What AI got wrong">
+ <div class="kicker">06 · Corrections</div>
+ <h2>What AI got wrong, and how each one was caught</h2>
+ <p class="lead">Six errors recorded in the logs, and the test, audit or cross-check that caught each one.</p>
+ <div class="errs">
+  <div class="err m3"><div class="k">Milestone 3 · Network</div><h3>The wrong bill of materials</h3><p>The first build borrowed another product's BOM through a crosswalk.</p><p><b>Caught by</b> integration review. <b>Fix:</b> rebuilt on BOM v1.0.</p></div>
+  <div class="err m4"><div class="k">Milestone 4 · Procurement</div><h3>A generator that failed its own tests</h3><p>Quantities and payables did not reconcile.</p><p><b>Caught by</b> the validation gate. <b>Fix:</b> generator corrected.</p></div>
+  <div class="err m3"><div class="k">Milestone 3 · Network</div><h3>A cost left out</h3><p>The cost audit missed a PKR 92.47 per-pair storage allowance.</p><p><b>Caught by</b> the cost reconciliation. <b>Fix:</b> restored.</p></div>
+  <div class="err mcap"><div class="k">Capstone · Model</div><h3>A model that re-learned the rule</h3><p>The first classifier added little beyond “promised after the need date”.</p><p><b>Caught by</b> comparing it with the rule alone. <b>Fix:</b> rule plus a model for rule-safe lines.</p></div>
+  <div class="err mcap"><div class="k">Capstone · Target</div><h3>A target that scored like a coin</h3><p>Predicting on-time-in-full to the supplier's promise gave an AUC of about 0.52.</p><p><b>Caught by</b> the holdout test. <b>Fix:</b> target is now ready by need date.</p></div>
+  <div class="err mcap"><div class="k">Capstone · Scenarios</div><h3>Two numbers for one thing</h3><p>The scenario counted 15 items below reorder point; Milestone 2 said 19.</p><p><b>Caught by</b> a cross-check between modules. <b>Fix:</b> scenarios move M2's own reorder points.</p></div>
+ </div>
+ <footer class="sf"><span><b>Corrections</b> · milestone AI-use logs and 05-Capstone/docs/AI_Use_Log.md</span><span class="pg"></span></footer>
+ <aside class="notes"><p>“This is the slide that matters most, because it shows the checks working. The first network model used another product's bill of materials through a crosswalk, so it was rebuilt on version 1.0. The procurement generator failed its own quantity and payables tests, so it could not finish until it was fixed. The network cost audit missed a storage allowance of PKR 92.47 a pair, and it was restored. The first risk model just re-learned a simple rule and added nothing, so it was rebuilt as the rule plus a model that only scores the lines the rule calls safe. Predicting on-time-in-full directly scored an AUC of 0.52, a coin flip, so that target was dropped. And the dashboard's scenario counted 15 items below reorder point while Milestone 2 said 19; the scenario now moves Milestone 2's own reorder points, so the two agree.”</p><p><em>[About 1 minute 30 seconds. This is the slide to slow down on.]</em></p></aside>
+</section>
+
+<!-- 8 · Decisions -->
+<section class="slide" aria-label="Decisions that were mine">
+ <div class="kicker">07 · Decisions</div>
+ <h2>AI drafted<span class="stop">.</span> These calls were mine<span class="stop">.</span></h2>
+ <p class="lead">Each of these is recorded in a milestone file or an AI-use log.</p>
+ <ol class="dec">
+  <li><span class="rn">1</span><span class="what">One company, one product</span><span class="why">Chose Nishat Mills, its N-Denim &amp; Garments segment and one men's denim jean, so every milestone could share data.</span></li>
+  <li><span class="rn">2</span><span class="what">Approved the bill of materials</span><span class="why">Asked for evidence-based revisions, then approved BOM v1.0 for Milestones 2, 3 and 4.</span></li>
+  <li><span class="rn">3</span><span class="what">Rebuilt the network model</span><span class="why">When Milestone 3 used another product's BOM, asked for the rebuild on v1.0.</span></li>
+  <li><span class="rn">4</span><span class="what">Fixed the risk model</span><span class="why">When the model leaned on one rule, asked for a design in which the model adds something.</span></li>
+  <li><span class="rn">5</span><span class="what">Kept the data honest</span><span class="why">Refused to plant a supplier pattern in the synthetic data to flatter the model, and shipped its limits instead.</span></li>
+ </ol>
+ <footer class="sf"><span><b>Decisions</b> · M1 AI-use log, M2 BOM approval dialogue, 05-Capstone/docs/AI_Use_Log.md</span><span class="pg"></span></footer>
+ <aside class="notes"><p>“AI drafts. The decisions stay with me, and these are on record. I chose Nishat Mills, its denim segment and this one jean. I approved the bill of materials after asking for evidence-based revisions. When the network model used the wrong bill of materials, I asked for the rebuild. When the risk model leaned on one rule, I asked for it to be fixed. And when one option was to add a supplier pattern to the synthetic data so the model would look smarter, I said no. I kept the data as generated and shipped the honest model, which states its own limits.”</p><p><em>[About 1 minute.]</em></p></aside>
+</section>
+
+<!-- 9 · Guardrails -->
+<section class="slide" aria-label="Guardrails">
+ <div class="kicker">08 · Guardrails</div>
+ <h2>Six guardrails that run on every build</h2>
+ <p class="lead">They are code, not promises, so they run again whenever anything is rebuilt.</p>
+ <div class="g6">
+  <div class="tile m1"><h3>Fixed seeds</h3><p>353 for Milestone 1, 42 for everything else. Same inputs, same numbers, every run.</p></div>
+  <div class="tile m2"><h3>Builds stop on failure</h3><p>The Milestone 2, 3 and 4 generators assert row counts, keys and reconciliations, and stop when one fails.</p></div>
+  <div class="tile m3"><h3>A time split</h3><p>The risk model learns from 7,647 lines issued before 1 May 2026 and is tested on 2,327 lines issued after.</p></div>
+  <div class="tile m4"><h3>No look-ahead</h3><p>Nothing recorded after a PO is issued is used. The 0.435 threshold was set on February to April 2026 data, then frozen.</p></div>
+  <div class="tile mr"><h3>Labelled inputs</h3><p>Milestones 2 to 4 tag their data REAL, DERIVED, ASSUMED or SYNTHETIC, so assumptions are visible.</p></div>
+  <div class="tile mcap"><h3>Checked slides and links</h3><p>build_site.py matches slide figures to the data, and check_links.py finds broken links.</p></div>
+ </div>
+ <footer class="sf"><span><b>Guardrails</b> · capstone.py, outputs/model_card.json, tools/build_site.py, tools/check_links.py</span><span class="pg"></span></footer>
+ <aside class="notes"><p>“These run on every build, not once. Fixed seeds. Validation files that stop the build. A time split: the model learns from 7,647 lines issued before 1 May 2026 and is tested on 2,327 lines issued after. Fields that give away the answer, like receipt dates, were removed. The alert threshold was chosen on earlier months and frozen before testing. Milestones 2 to 4 tag their data real, derived, assumed or synthetic, so assumptions are visible. And a script checked this deck's key figures against the data before it was exported.”</p><p><em>[About 1 minute.]</em></p></aside>
+</section>
+
+<!-- 10 · Recompute -->
+<section class="slide" aria-label="Three numbers I can recompute">
+ <div class="kicker">09 · Proof</div>
+ <h2>Three numbers I can recompute in front of you</h2>
+ <p class="lead">Each one takes a calculator and a file from the repository.</p>
+ <div class="calc">
+  <div class="tile mcap"><h3>Recall and precision</h3><p class="src">05-Capstone/outputs/model_card.json</p>
+   <div class="eq">Recall = 990 ÷ 1,208 = <b>82.0%</b><br>Precision = 990 ÷ 1,286 = <b>77.0%</b><br>Rule alone = 736 ÷ 1,208 = <b>60.9%</b></div>
+   <p class="so">The model adds 254 late lines the rule misses. 296 flags are false alarms.</p></div>
+  <div class="tile m2"><h3>The denim reorder point</h3><p class="src">ROP = d × L + z × √(L × σd² + d² × σL²)</p>
+   <div class="eq">d × L = 180.458 × 13.47 = <b>2,430.8 m</b><br>√(41,204 + 367,647) = 639.4<br>Safety stock = 2.054 × 639.4 = <b>1,313 m</b><br>ROP = <b>3,744 m</b> · Milestone 2 publishes 3,743 m</div>
+   <p class="so">About 90% of the variance is lead-time variability, not demand. The one-metre gap is rounding.</p></div>
+  <div class="tile m3"><h3>The network saving</h3><p class="src">Milestone 3 README and memo</p>
+   <div class="eq">311,690 ÷ 80,055,000 = <b>0.39%</b><br>311,690 − 110,000 = <b>PKR 201,690</b><br>110,000 ÷ 311,690 × 12 = <b>4.2 months</b></div>
+   <p class="so">Share of landed cost, year-one saving after setup, and payback. Small, so the recommendation is a pilot with a fallback.</p></div>
+ </div>
+ <p class="note-line">Reorder-point inputs from control_tower_data.json: d = 180.458 m a day, σd = 55.308 m, L = 13.47 days, σL = 3.36 days, z = 2.054 (98% cycle service).</p>
+ <footer class="sf"><span><b>Proof</b> · model_card.json, control_tower_data.json, Milestone 3 README</span><span class="pg"></span></footer>
+ <aside class="notes"><p>“Here are three numbers you can ask me to redo. Recall: 990 caught out of 1,208 late lines, 82%. Precision: 990 real out of 1,286 flags, 77%. The denim reorder point: 180 metres a day over a 13.5-day lead time is 2,431 metres, plus 1,313 metres of safety stock, so 3,744 metres, against 3,743 in Milestone 2; the gap is rounding. About 90% of the variance behind that safety stock comes from lead-time variability, not demand. And the network saving: PKR 311,690 a year on 80 million is 0.4%, which is why I recommend a pilot, not a move.”</p><p><em>[About 1 minute 15 seconds. Say “I redid these by hand” only after you have.]</em></p></aside>
+</section>
+
+<!-- 11 · Course rules -->
+<section class="slide" aria-label="How this meets the course AI rules">
+ <div class="kicker">10 · Course rules</div>
+ <h2>How this meets the course's AI rules</h2>
+ <p class="lead">The briefs do not ban AI. They require it, with conditions.</p>
+ <table class="dt rules">
+  <thead><tr><th>The brief says</th><th>Where this project meets it</th></tr></thead>
+  <tbody>
+   <tr><td><q>AI is required as an accelerator, not as a substitute for understanding.</q><span class="src">M1</span></td><td>Slides 6 to 10: what AI did, what it got wrong, my decisions, and numbers I can redo</td></tr>
+   <tr><td><q>keep a prompt/correction log</q><span class="src">M2 to M4</span></td><td>An AI-use and corrections log in every milestone folder, plus the capstone log</td></tr>
+   <tr><td><q>Do not assert that generated files or tests exist unless executed.</q><span class="src">M2 to M4</span></td><td>Every output is written by code that ran; the checks are files you can open</td></tr>
+   <tr><td><q>three independently checked calculations</q><span class="src">M2 to M4</span></td><td>independent_checks.csv in Milestones 2 and 4, and three worked calculations on slide 10</td></tr>
+   <tr><td><q>Disclose AI assistance and be able to explain and reproduce your work.</q><span class="src">Capstone</span></td><td>Disclosed here and in every log; each README lists the commands that rebuild it</td></tr>
+  </tbody>
+ </table>
+ <footer class="sf"><span><b>Course rules</b> · MGT-353 milestone and capstone briefs</span><span class="pg"></span></footer>
+ <aside class="notes"><p>“The briefs call AI an accelerator, not a substitute for understanding. They ask for a log, for code that was run and verified, for independent checks, and for work you can explain and reproduce. The logs are in every folder. Every output comes from code that ran, and nothing claims a test that did not run. The three checks are on the previous slide. And each milestone's README lists the commands that rebuild it.”</p><p><em>[About 1 minute.]</em></p></aside>
+</section>
+
+<!-- 12 · Limits -->
+<section class="slide" aria-label="What this cannot tell you">
+ <div class="kicker">11 · Limits</div>
+ <h2>What this cannot tell you</h2>
+ <p class="lead">Every limit is written down before anyone has to find it.</p>
+ <div class="lims">
+  <div><b>Synthetic data</b>Calibrated to public figures, so it shows a method, not Nishat's real performance.</div>
+  <div><b>An 18× teaching scale</b>Milestone 4 multiplies Milestone 2's single-line demand by 18, so only rates cross between modules.</div>
+  <div><b>One signal</b>The risk model's lift comes from the date cushion: AUC 0.729 with it, 0.520 without. Supplier history adds nothing here.</div>
+  <div><b>A narrow carbon figure</b>About 62 g CO₂e a pair covers outbound road transport only. Water and energy are data gaps.</div>
+  <div><b>A small network gain</b>0.4% lower landed cost, so the recommendation is a pilot with a fallback, not a move.</div>
+  <div class="real"><b>To make it real</b>ERP purchase-order history with need dates, receipt and QA timestamps, and real stock positions.</div>
+ </div>
+ <footer class="sf"><span><b>Limits</b> · 05-Capstone/docs/Capstone_Report.md and README</span><span class="pg"></span></footer>
+ <aside class="notes"><p>“Five limits. The data is synthetic and calibrated to public figures, so it shows a method, not Nishat's real performance. Milestone 4 runs at an 18 times scale. The risk model's signal is the date cushion, the gap between the promised date and the need date; supplier history added nothing in this data, with an AUC of 0.729 with the cushion and 0.520 without. The carbon figure covers outbound road transport only. And the network saving is small, which is why I recommend a pilot. To make it real, I would need ERP purchase-order history with need dates, receipt and QA timestamps.”</p><p><em>[About 1 minute.]</em></p></aside>
+</section>
+
+<!-- 13 · Questions -->
+<section class="slide dark s-qa" aria-label="Questions">
+ <div class="qa-grid">
+  <div>
+   <div class="kicker">12 · Questions</div>
+   <h2>Questions</h2>
+   <ul class="links">
+    <li><a href="../../index.html">Portfolio site<span>fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA</span></a></li>
+    <li><a href="../dashboard/Control_Tower.html">Control Tower<span>05-Capstone/dashboard/Control_Tower.html</span></a></li>
+    <li><a href="Capstone_Presentation.html">Capstone presentation<span>05-Capstone/presentation/Capstone_Presentation.html</span></a></li>
+    <li><a href="https://github.com/fatimarehan03/Supply-Chain-Analytics-portfolio-IBA">Repository and code<span>github.com/fatimarehan03/Supply-Chain-Analytics-portfolio-IBA</span></a></li>
+   </ul>
+  </div>
+  <div class="qrbox"><svg class="qr" viewBox="-2 -2 41 41" role="img" aria-label="QR code that opens the portfolio site" shape-rendering="crispEdges"><rect x="-2" y="-2" width="41" height="41" fill="#fff"/><path fill="#0b1f3a" d="M0 0h7v1h-7zM10 0h5v1h-5zM16 0h1v1h-1zM18 0h1v1h-1zM20 0h2v1h-2zM26 0h1v1h-1zM28 0h1v1h-1zM30 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h2v1h-2zM14 1h3v1h-3zM19 1h1v1h-1zM21 1h2v1h-2zM24 1h1v1h-1zM26 1h2v1h-2zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM11 2h2v1h-2zM19 2h3v1h-3zM23 2h2v1h-2zM26 2h1v1h-1zM30 2h1v1h-1zM32 2h3v1h-3zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM14 3h2v1h-2zM17 3h1v1h-1zM19 3h2v1h-2zM22 3h1v1h-1zM25 3h3v1h-3zM30 3h1v1h-1zM32 3h3v1h-3zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h2v1h-2zM13 4h1v1h-1zM15 4h2v1h-2zM19 4h3v1h-3zM23 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM32 4h3v1h-3zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM15 5h2v1h-2zM18 5h1v1h-1zM20 5h2v1h-2zM26 5h2v1h-2zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h7v1h-7zM8 7h1v1h-1zM12 7h3v1h-3zM16 7h1v1h-1zM19 7h1v1h-1zM21 7h2v1h-2zM24 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM11 8h1v1h-1zM14 8h2v1h-2zM18 8h1v1h-1zM20 8h1v1h-1zM23 8h6v1h-6zM30 8h5v1h-5zM0 9h1v1h-1zM2 9h4v1h-4zM7 9h1v1h-1zM10 9h2v1h-2zM13 9h1v1h-1zM15 9h2v1h-2zM25 9h1v1h-1zM28 9h1v1h-1zM31 9h1v1h-1zM34 9h2v1h-2zM0 10h7v1h-7zM8 10h4v1h-4zM14 10h1v1h-1zM18 10h1v1h-1zM20 10h2v1h-2zM27 10h4v1h-4zM35 10h2v1h-2zM3 11h2v1h-2zM14 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM21 11h1v1h-1zM24 11h1v1h-1zM28 11h1v1h-1zM31 11h1v1h-1zM36 11h1v1h-1zM3 12h4v1h-4zM8 12h1v1h-1zM10 12h3v1h-3zM17 12h1v1h-1zM20 12h1v1h-1zM22 12h5v1h-5zM28 12h3v1h-3zM32 12h2v1h-2zM35 12h2v1h-2zM7 13h1v1h-1zM10 13h3v1h-3zM14 13h1v1h-1zM16 13h2v1h-2zM20 13h1v1h-1zM22 13h2v1h-2zM28 13h1v1h-1zM31 13h1v1h-1zM0 14h1v1h-1zM2 14h3v1h-3zM6 14h1v1h-1zM8 14h2v1h-2zM11 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM25 14h4v1h-4zM31 14h3v1h-3zM36 14h1v1h-1zM1 15h2v1h-2zM5 15h1v1h-1zM7 15h2v1h-2zM10 15h1v1h-1zM13 15h3v1h-3zM17 15h7v1h-7zM27 15h1v1h-1zM29 15h4v1h-4zM6 16h2v1h-2zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM24 16h4v1h-4zM29 16h4v1h-4zM34 16h2v1h-2zM0 17h2v1h-2zM3 17h2v1h-2zM8 17h1v1h-1zM10 17h1v1h-1zM12 17h2v1h-2zM15 17h1v1h-1zM18 17h1v1h-1zM20 17h2v1h-2zM28 17h1v1h-1zM31 17h1v1h-1zM33 17h1v1h-1zM35 17h1v1h-1zM4 18h1v1h-1zM6 18h2v1h-2zM11 18h2v1h-2zM15 18h2v1h-2zM18 18h2v1h-2zM21 18h2v1h-2zM27 18h1v1h-1zM30 18h2v1h-2zM35 18h2v1h-2zM2 19h3v1h-3zM10 19h2v1h-2zM14 19h2v1h-2zM18 19h5v1h-5zM26 19h2v1h-2zM29 19h2v1h-2zM32 19h1v1h-1zM36 19h1v1h-1zM1 20h1v1h-1zM6 20h2v1h-2zM9 20h2v1h-2zM12 20h2v1h-2zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM22 20h6v1h-6zM29 20h2v1h-2zM32 20h3v1h-3zM0 21h4v1h-4zM7 21h3v1h-3zM13 21h2v1h-2zM16 21h1v1h-1zM18 21h2v1h-2zM23 21h1v1h-1zM25 21h1v1h-1zM28 21h2v1h-2zM33 21h1v1h-1zM0 22h2v1h-2zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h2v1h-2zM15 22h2v1h-2zM18 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h5v1h-5zM30 22h4v1h-4zM35 22h2v1h-2zM0 23h1v1h-1zM10 23h1v1h-1zM13 23h2v1h-2zM19 23h2v1h-2zM23 23h1v1h-1zM26 23h4v1h-4zM31 23h2v1h-2zM35 23h2v1h-2zM0 24h2v1h-2zM3 24h1v1h-1zM6 24h1v1h-1zM8 24h3v1h-3zM12 24h1v1h-1zM14 24h2v1h-2zM18 24h9v1h-9zM28 24h5v1h-5zM34 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM4 25h1v1h-1zM8 25h1v1h-1zM10 25h2v1h-2zM15 25h3v1h-3zM21 25h1v1h-1zM23 25h3v1h-3zM28 25h2v1h-2zM31 25h1v1h-1zM34 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM14 26h1v1h-1zM20 26h1v1h-1zM25 26h6v1h-6zM33 26h4v1h-4zM0 27h1v1h-1zM4 27h1v1h-1zM7 27h3v1h-3zM12 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM27 27h2v1h-2zM30 27h3v1h-3zM35 27h2v1h-2zM0 28h1v1h-1zM6 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM17 28h1v1h-1zM23 28h3v1h-3zM28 28h9v1h-9zM8 29h5v1h-5zM15 29h3v1h-3zM19 29h3v1h-3zM23 29h6v1h-6zM32 29h2v1h-2zM0 30h7v1h-7zM9 30h1v1h-1zM14 30h4v1h-4zM20 30h2v1h-2zM26 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h3v1h-3zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM15 31h4v1h-4zM21 31h4v1h-4zM28 31h1v1h-1zM32 31h2v1h-2zM35 31h2v1h-2zM0 32h1v1h-1zM2 32h3v1h-3zM6 32h1v1h-1zM8 32h1v1h-1zM10 32h2v1h-2zM16 32h1v1h-1zM19 32h1v1h-1zM21 32h1v1h-1zM24 32h9v1h-9zM34 32h1v1h-1zM36 32h1v1h-1zM0 33h1v1h-1zM2 33h3v1h-3zM6 33h1v1h-1zM8 33h1v1h-1zM12 33h2v1h-2zM15 33h1v1h-1zM17 33h2v1h-2zM20 33h1v1h-1zM22 33h2v1h-2zM29 33h2v1h-2zM32 33h2v1h-2zM36 33h1v1h-1zM0 34h1v1h-1zM2 34h3v1h-3zM6 34h1v1h-1zM8 34h3v1h-3zM14 34h3v1h-3zM18 34h2v1h-2zM22 34h1v1h-1zM27 34h2v1h-2zM35 34h2v1h-2zM0 35h1v1h-1zM6 35h1v1h-1zM9 35h5v1h-5zM15 35h1v1h-1zM19 35h3v1h-3zM24 35h1v1h-1zM27 35h2v1h-2zM30 35h1v1h-1zM32 35h1v1h-1zM36 35h1v1h-1zM0 36h7v1h-7zM8 36h1v1h-1zM10 36h1v1h-1zM13 36h1v1h-1zM15 36h1v1h-1zM17 36h3v1h-3zM22 36h2v1h-2zM25 36h1v1h-1zM27 36h1v1h-1zM29 36h1v1h-1zM32 36h5v1h-5z"/></svg>Scan to open the portfolio</div>
+ </div>
+ <footer class="sf"><span><b>Prepared by Fatima Rehan</b> · MGT-353 Supply Chain Analytics · IBA Karachi</span><span class="pg"></span></footer>
+ <aside class="notes"><p>“Everything I showed is on the site and in the repository, and the QR code opens it. If you want to see any number rebuilt, I can run it now. Thank you.”</p><p><em>[Prepared answers are in the outline doc, section 10. Keep each answer under 30 seconds and point at the file that proves it.]</em></p></aside>
+</section>
+
+</main>
+</div>
+
+<div class="notes-panel" id="notes" aria-live="polite"><h4>Speaker notes</h4><div id="notes-body"></div></div>
+<nav class="controls" aria-label="Slide controls">
+ <div class="prog" id="prog"></div>
+ <a href="../../index.html" class="hide-sm">← Portfolio</a>
+ <div class="mid">
+  <button id="prev" type="button" aria-label="Previous slide">←</button>
+  <span class="count" id="count" aria-live="polite">1 / 13</span>
+  <button id="next" type="button" aria-label="Next slide">→</button>
+ </div>
+ <button id="btn-notes" type="button" aria-pressed="false" class="hide-sm">Notes <kbd>N</kbd></button>
+ <a href="How_It_Was_Built.pdf" class="hide-sm">PDF</a>
+ <a href="How_It_Was_Built_Notes.pdf" class="hide-sm">Notes PDF</a>
+ <button id="btn-fs" type="button" class="hide-sm">Full screen <kbd>F</kbd></button>
+</nav>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll(".slide")];
+  const N = slides.length, stage = document.getElementById("deck");
+  const $ = id => document.getElementById(id);
+  let cur = 0;
+  slides.forEach((s, k) => { const pg = s.querySelector(".pg"); if (pg) pg.textContent = (k + 1) + " / " + N; });
+  function fit() {
+    const bar = 56, notesH = document.body.classList.contains("show-notes") ? 200 : 0;
+    const W = window.innerWidth, H = window.innerHeight - bar - notesH;
+    const s = Math.min(W / 1280, H / 720) * 0.97;
+    stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  function go(n) {
+    cur = Math.max(0, Math.min(N - 1, n));
+    slides.forEach((s, k) => { const on = k === cur; s.classList.toggle("active", on); s.setAttribute("aria-hidden", on ? "false" : "true"); s.inert = !on; });
+    $("count").textContent = (cur + 1) + " / " + N;
+    $("prog").style.width = ((cur + 1) / N * 100) + "%";
+    $("prev").disabled = cur === 0; $("next").disabled = cur === N - 1;
+    const notes = slides[cur].querySelector(".notes");
+    $("notes-body").innerHTML = notes ? notes.innerHTML : "";
+    if (location.hash !== "#" + (cur + 1)) history.replaceState(null, "", "#" + (cur + 1));
+  }
+  const fromHash = () => { const n = parseInt(location.hash.slice(1), 10); return Number.isFinite(n) ? n - 1 : 0; };
+  $("prev").onclick = () => go(cur - 1);
+  $("next").onclick = () => go(cur + 1);
+  const toggleNotes = () => { const on = document.body.classList.toggle("show-notes"); $("btn-notes").setAttribute("aria-pressed", on); fit(); };
+  const toggleFs = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); };
+  $("btn-notes").onclick = toggleNotes;
+  $("btn-fs").onclick = toggleFs;
+  document.addEventListener("keydown", e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const tag = (e.target.tagName || "").toLowerCase(), interactive = tag === "a" || tag === "button" || tag === "input";
+    const k = e.key;
+    if (k === "ArrowRight" || k === "ArrowDown" || k === "PageDown" || (k === " " && !interactive)) { e.preventDefault(); go(cur + 1); }
+    else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp") { e.preventDefault(); go(cur - 1); }
+    else if (k === "Home") { e.preventDefault(); go(0); }
+    else if (k === "End") { e.preventDefault(); go(N - 1); }
+    else if (k === "n" || k === "N") toggleNotes();
+    else if (k === "f" || k === "F") toggleFs();
+  });
+  let tx = null;
+  document.addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, {passive: true});
+  document.addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); tx = null; });
+  window.addEventListener("resize", fit);
+  window.addEventListener("hashchange", () => go(fromHash()));
+  go(fromHash());
+  fit();
+})();
+</script>
+</body>
+</html>

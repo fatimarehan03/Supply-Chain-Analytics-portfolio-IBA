@@ -37,7 +37,7 @@ Cotton & yarn ─► N-Denim (Bhikki) ─► Garment unit (cut, sew, wash, finis
 | M3 plan flows | plant-DC-zone-month | per scenario | Transport emissions, network risk |
 | M4 PO line fact | PO line | 10,000 | Procurement KPIs, supplier ranking, ML |
 
-Joins use the material ID shared by the BOM, M2 and M4. **Data integrity notes:** M4 volumes use an 18× throughput teaching scale, so cross-module comparisons use rates, not raw quantities. M3 uses the same SKU and BOM v1.0; it supplies emissions and network context here. All randomness uses seed 42, and every milestone ships its own validation file.
+Joins use the material ID shared by the BOM, M2 and M4. **Data integrity notes:** M4 volumes use an 18× throughput teaching scale, so cross-module comparisons use rates, not raw quantities. M3 uses the same SKU and BOM v1.0; it supplies emissions and network context here. Milestone 1's demand history uses seed 353 and everything after it uses seed 42, and every milestone ships its own validation file.
 
 ## 4. Analytical methods
 

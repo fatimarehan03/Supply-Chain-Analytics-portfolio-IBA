@@ -1,6 +1,6 @@
 # AI use log: capstone
 
-| Step | AI assistance | What was checked or changed by hand |
+| Step | AI assistance | What was checked or changed in review |
 |---|---|---|
 | Integration design | Claude (Anthropic) drafted the forecast → BOM → inventory → procurement join and the control tower layout | Joins verified on material ID; the 18× M4 scale was found during review and disclosed instead of mixing raw quantities; an M3 SKU/BOM mismatch was found and M3 was rebuilt on BOM v1.0 |
 | ML target | AI first proposed "late vs supplier promise" | Tested: ROC-AUC ≈ 0.52, so rejected. Switched to "not ready by need date", which matches the production decision |

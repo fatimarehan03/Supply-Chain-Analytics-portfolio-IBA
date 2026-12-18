@@ -223,6 +223,10 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 .info li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; color: var(--ink-2); font-size: 15px; }
 .info li svg { color: var(--accent); margin-top: 3px; }
 @media (max-width: 800px) { .info { grid-template-columns: 1fr; } }
+.build-deck { margin-top: 16px; flex-direction: row; }
+.build-deck .thumb { flex: 1.1; aspect-ratio: 16 / 9; border-bottom: 0; border-right: 1px solid var(--line); }
+.build-deck .body { flex: 1; border-top: 0; border-left: 4px solid var(--c); padding: 24px 26px; }
+@media (max-width: 800px) { .build-deck { flex-direction: column; } .build-deck .thumb { border-right: 0; border-bottom: 1px solid var(--line); } .build-deck .body { border-left: 0; border-top: 4px solid var(--c); } }
 
 footer.site { margin-top: 72px; padding: 32px 0 44px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 13.5px; }
 footer.site .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
