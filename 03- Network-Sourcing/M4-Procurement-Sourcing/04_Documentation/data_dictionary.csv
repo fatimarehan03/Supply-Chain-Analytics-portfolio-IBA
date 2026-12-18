@@ -1,0 +1,313 @@
+﻿table,grain,field,type,key,related_table,unit,definition,nullable_in_snapshot,null_treatment,example
+bid_evaluations,Bid evaluation and selection flag,bid_id,text,PK/FK,supplier_bids,,Stable link to supplier_bids,No,,RQ00001-A
+bid_evaluations,Bid evaluation and selection flag,technical_score,float64,,,,Technical score recorded at bid evaluation and selection flag grain,No,,91.0
+bid_evaluations,Bid evaluation and selection flag,commercial_score,float64,,,,Commercial score recorded at bid evaluation and selection flag grain,No,,100.0
+bid_evaluations,Bid evaluation and selection flag,technical_weight,float64,,,,Technical weight recorded at bid evaluation and selection flag grain,No,,0.45
+bid_evaluations,Bid evaluation and selection flag,commercial_weight,float64,,,,Commercial weight recorded at bid evaluation and selection flag grain,No,,0.55
+bid_evaluations,Bid evaluation and selection flag,weighted_score,float64,,,,Weighted score recorded at bid evaluation and selection flag grain,No,,95.95
+bid_evaluations,Bid evaluation and selection flag,selected,int64,,,,Selected recorded at bid evaluation and selection flag grain,No,,0
+company_sites_departments,Assumed site and requesting department,site_department_id,text,PK,,,Stable link to company_sites_departments,No,,GAR-CUT
+company_sites_departments,Assumed site and requesting department,site_id,text,,,,Site id recorded at assumed site and requesting department grain,No,,NML-GAR-01
+company_sites_departments,Assumed site and requesting department,company,object,,,,Company recorded at assumed site and requesting department grain,No,,Nishat Mills Limited
+company_sites_departments,Assumed site and requesting department,ticker,object,,,,Ticker recorded at assumed site and requesting department grain,No,,NML
+company_sites_departments,Assumed site and requesting department,department,object,,,,Department recorded at assumed site and requesting department grain,No,,Cutting
+company_sites_departments,Assumed site and requesting department,location,object,,,,Location recorded at assumed site and requesting department grain,No,,"Assumed garment site, Sheikhupura area"
+company_sites_departments,Assumed site and requesting department,provenance_tag,object,,,,"Records the real, assumed, synthetic or derived source class of this input",No,,ASSUMED
+contracts_price_agreements,"Effective agreement/reference by material, supplier and year",contract_id,text,PK,,,Stable link to contracts_price_agreements,No,,CT-DM-DENIM-A-24
+contracts_price_agreements,"Effective agreement/reference by material, supplier and year",material_id,text,FK,materials_machines,,Stable link to materials_machines,No,,DM-DENIM
+contracts_price_agreements,"Effective agreement/reference by material, supplier and year",supplier_id,text,FK,supplier_master,,Stable link to supplier_master,No,,S-DENIM-A
+contracts_price_agreements,"Effective agreement/reference by material, supplier and year",effective_from,date,,,,"Effective from recorded at effective agreement/reference by material, supplier and year grain",No,,2024-10-07
+contracts_price_agreements,"Effective agreement/reference by material, supplier and year",effective_to,date,,,,"Effective to recorded at effective agreement/reference by material, supplier and year grain",No,,2024-12-31
+contracts_price_agreements,"Effective agreement/reference by material, supplier and year",currency,object,,,,"Currency recorded at effective agreement/reference by material, supplier and year grain",No,,PKR
+contracts_price_agreements,"Effective agreement/reference by material, supplier and year",agreement_unit_price,float64,,,source currency per row UOM,Benchmark item price in agreement currency per unit of measure,No,,930.0
+contracts_price_agreements,"Effective agreement/reference by material, supplier and year",payment_term_days,int64,,,calendar days,"Payment term days recorded at effective agreement/reference by material, supplier and year grain",No,,0
+contracts_price_agreements,"Effective agreement/reference by material, supplier and year",volume_threshold_qty,int64,,,row UOM,Order line quantity needed to qualify for agreement discount,No,,125
+contracts_price_agreements,"Effective agreement/reference by material, supplier and year",volume_discount_rate,float64,,,fraction,"Volume discount rate recorded at effective agreement/reference by material, supplier and year grain",No,,0.03
+contracts_price_agreements,"Effective agreement/reference by material, supplier and year",minimum_blanket_qty,int64,,,row UOM,"Minimum blanket qty recorded at effective agreement/reference by material, supplier and year grain",No,,500
+contracts_price_agreements,"Effective agreement/reference by material, supplier and year",contract_lead_days,int64,,,calendar days,"Contract lead days recorded at effective agreement/reference by material, supplier and year grain",No,,12
+contracts_price_agreements,"Effective agreement/reference by material, supplier and year",provenance_tag,object,,,,"Records the real, assumed, synthetic or derived source class of this input",No,,SYNTHETIC
+credit_debit_notes,Posted correction against an invoice line,note_id,text,PK,,,Note id recorded at posted correction against an invoice line grain,No,,CN00036-1
+credit_debit_notes,Posted correction against an invoice line,invoice_line_id,text,FK,invoice_lines,,Stable link to invoice_lines,No,,IL00036-1
+credit_debit_notes,Posted correction against an invoice line,note_type,object,,,,Note type recorded at posted correction against an invoice line grain,No,,Credit
+credit_debit_notes,Posted correction against an invoice line,posting_date,date,,,,Posting date recorded at posted correction against an invoice line grain,No,,2024-12-07
+credit_debit_notes,Posted correction against an invoice line,net_reduction_PKR,float64,,,PKR,Net reduction pkr recorded at posted correction against an invoice line grain,No,,11948.76
+credit_debit_notes,Posted correction against an invoice line,tax_reduction_PKR,float64,,,PKR,Tax reduction pkr recorded at posted correction against an invoice line grain,No,,2150.78
+credit_debit_notes,Posted correction against an invoice line,reason,object,,,,Reason recorded at posted correction against an invoice line grain,No,,Quantity overcharge correction
+grn_headers,Receipt header,grn_id,text,PK,,,Stable link to grn_headers,No,,GRN00001-1
+grn_headers,Receipt header,asn_id,text,FK,shipments_asn,,Stable link to shipments_asn,No,,ASN00001-1
+grn_headers,Receipt header,received_date,date,,,,Received date recorded at receipt header grain,No,,2024-11-23
+grn_headers,Receipt header,receiving_site,object,,,,Receiving site recorded at receipt header grain,No,,NML-GAR-01
+grn_headers,Receipt header,posting_type,object,,,,Posting type recorded at receipt header grain,No,,Goods receipt
+grn_lines,Receipt line and quantity disposition,grn_line_id,text,PK,,,Stable link to grn_lines,No,,GRL00001-1
+grn_lines,Receipt line and quantity disposition,grn_id,text,FK,grn_headers,,Stable link to grn_headers,No,,GRN00001-1
+grn_lines,Receipt line and quantity disposition,po_line_id,text,FK,po_lines,,Stable link to po_lines,No,,PL00001
+grn_lines,Receipt line and quantity disposition,received_qty,int64,,,row UOM,Received qty recorded at receipt line and quantity disposition grain,No,,1881
+grn_lines,Receipt line and quantity disposition,uom,text,,,,Uom recorded at receipt line and quantity disposition grain,No,,m
+grn_lines,Receipt line and quantity disposition,accepted_qty,int64,,,row UOM,"Received units released by inspection at the snapshot, in row UOM",No,,1829
+grn_lines,Receipt line and quantity disposition,rejected_qty,int64,,,row UOM,"Received units failed by inspection at the snapshot, in row UOM",No,,52
+grn_lines,Receipt line and quantity disposition,pending_qty,int64,,,row UOM,Physically received units still pending inspection at the snapshot,No,,0
+invoice_headers,External invoice header,invoice_id,text,PK,,,Stable link to invoice_headers,No,,IV00001-1
+invoice_headers,External invoice header,supplier_id,text,FK,supplier_master,,Stable link to supplier_master,No,,S-DENIM-B
+invoice_headers,External invoice header,invoice_date,date,,,,Invoice date recorded at external invoice header grain,No,,2024-11-26
+invoice_headers,External invoice header,payment_terms_days,int64,,,calendar days,Payment terms days recorded at external invoice header grain,No,,45
+invoice_headers,External invoice header,due_date,date,,,,Due date recorded at external invoice header grain,No,,2025-01-10
+invoice_headers,External invoice header,invoice_currency,object,,,,Invoice currency recorded at external invoice header grain,No,,PKR
+invoice_headers,External invoice header,tax_amount_PKR,float64,,,PKR,Tax amount pkr recorded at external invoice header grain,No,,300248.4
+invoice_headers,External invoice header,invoice_gross_PKR,float64,,,PKR,Invoice gross pkr recorded at external invoice header grain,No,,1968295.08
+invoice_lines,Invoice charge against a GRN and PO line,invoice_line_id,text,PK,,,Stable link to invoice_lines,No,,IL00001-1
+invoice_lines,Invoice charge against a GRN and PO line,invoice_id,text,FK,invoice_headers,,Stable link to invoice_headers,No,,IV00001-1
+invoice_lines,Invoice charge against a GRN and PO line,po_line_id,text,FK,po_lines,,Stable link to po_lines,No,,PL00001
+invoice_lines,Invoice charge against a GRN and PO line,grn_line_id,text,FK,grn_lines,,Stable link to grn_lines,No,,GRL00001-1
+invoice_lines,Invoice charge against a GRN and PO line,billed_qty,int64,,,row UOM,Billed qty recorded at invoice charge against a grn and po line grain,No,,1829
+invoice_lines,Invoice charge against a GRN and PO line,uom,text,,,,Uom recorded at invoice charge against a grn and po line grain,No,,m
+invoice_lines,Invoice charge against a GRN and PO line,billed_unit_price_PKR,float64,,,PKR,Invoice net unit price before billed discount in PKR per unit,No,,940.205441
+invoice_lines,Invoice charge against a GRN and PO line,invoice_discount_rate,float64,,,fraction,Invoice discount rate recorded at invoice charge against a grn and po line grain,No,,0.03
+invoice_lines,Invoice charge against a GRN and PO line,billed_discount_PKR,float64,,,PKR,Billed discount pkr recorded at invoice charge against a grn and po line grain,No,,51589.07
+invoice_lines,Invoice charge against a GRN and PO line,net_invoice_PKR,float64,,,PKR,Net invoice pkr recorded at invoice charge against a grn and po line grain,No,,1668046.68
+invoice_lines,Invoice charge against a GRN and PO line,expected_match_net_PKR,float64,,,PKR,Expected match net pkr recorded at invoice charge against a grn and po line grain,No,,1668046.68
+invoice_lines,Invoice charge against a GRN and PO line,tax_rate,float64,,,fraction,Tax rate recorded at invoice charge against a grn and po line grain,No,,0.18
+material_requirements,"Demand month by material, service or spare",month,object,,,,"Month recorded at demand month by material, service or spare grain",No,,2024-11
+material_requirements,"Demand month by material, service or spare",material_id,text,FK,materials_machines,,Stable link to materials_machines,No,,DM-DENIM
+material_requirements,"Demand month by material, service or spare",m2_plan_pairs,int64,,,,"M2 plan pairs recorded at demand month by material, service or spare grain",No,,3847
+material_requirements,"Demand month by material, service or spare",scale,int64,,,,Modeled production scale relative to the imported M2 demand,No,,18
+material_requirements,"Demand month by material, service or spare",modeled_good_pairs,int64,,,,"Modeled good pairs recorded at demand month by material, service or spare grain",No,,69246
+material_requirements,"Demand month by material, service or spare",gross_requirement,float64,,,row UOM,"Gross requirement recorded at demand month by material, service or spare grain",No,,101459.308446
+material_requirements,"Demand month by material, service or spare",opening_planned_stock,float64,,,,"Opening planned stock recorded at demand month by material, service or spare grain",No,,0.0
+material_requirements,"Demand month by material, service or spare",net_requirement,float64,,,row UOM,"Net requirement recorded at demand month by material, service or spare grain",No,,101459.308446
+material_requirements,"Demand month by material, service or spare",count,int64,,,,Number of call-off lines allocated to this monthly item bucket,No,,22
+material_requirements,"Demand month by material, service or spare",planned_purchase_qty,int64,,,row UOM,"Planned purchase qty recorded at demand month by material, service or spare grain",No,,101500
+material_requirements,"Demand month by material, service or spare",closing_planned_stock,float64,,,,Residual modeled inventory after satisfying the current month’s gross need,No,,40.691554
+material_requirements,"Demand month by material, service or spare",bom_version,text,,,,"Bom version recorded at demand month by material, service or spare grain",No,,1.0
+material_requirements,"Demand month by material, service or spare",sku_id,text,,,,"Sku id recorded at demand month by material, service or spare grain",No,,NML-MJ-IND-ST-W32L32
+material_requirements,"Demand month by material, service or spare",uom,text,,,,"Uom recorded at demand month by material, service or spare grain",No,,m
+material_requirements,"Demand month by material, service or spare",provenance_tag,object,,,,"Records the real, assumed, synthetic or derived source class of this input",No,,DERIVED
+materials_machines,"Purchasable material, MRO item or service",material_id,text,PK,,,Stable link to materials_machines,No,,DM-DENIM
+materials_machines,"Purchasable material, MRO item or service",material_name,object,,,,"Material name recorded at purchasable material, mro item or service grain",No,,"Rigid dark-indigo 100% cotton denim, 1.50 m usable width"
+materials_machines,"Purchasable material, MRO item or service",material_class,object,,,,"Material class recorded at purchasable material, mro item or service grain",No,,Direct material
+materials_machines,"Purchasable material, MRO item or service",stock_uom,text,,,,"Stock uom recorded at purchasable material, mro item or service grain",No,,m
+materials_machines,"Purchasable material, MRO item or service",unit_cost_PKR,float64,,,PKR,"Unit cost pkr recorded at purchasable material, mro item or service grain",No,,930.0
+materials_machines,"Purchasable material, MRO item or service",unit_cost_low_PKR,float64,,,PKR,"Unit cost low pkr recorded at purchasable material, mro item or service grain",No,,744.0
+materials_machines,"Purchasable material, MRO item or service",unit_cost_high_PKR,float64,,,PKR,"Unit cost high pkr recorded at purchasable material, mro item or service grain",No,,1116.0
+materials_machines,"Purchasable material, MRO item or service",MOQ,int64,,,,"Moq recorded at purchasable material, mro item or service grain",No,,500
+materials_machines,"Purchasable material, MRO item or service",order_multiple,int64,,,,"Order multiple recorded at purchasable material, mro item or service grain",No,,50
+materials_machines,"Purchasable material, MRO item or service",lead_time_calendar_days,int64,,,calendar days,"Lead time calendar days recorded at purchasable material, mro item or service grain",No,,12
+materials_machines,"Purchasable material, MRO item or service",lead_time_low_days,float64,,,calendar days,"Lead time low days recorded at purchasable material, mro item or service grain",Yes,Event not available or field not applicable; see source grain,10.0
+materials_machines,"Purchasable material, MRO item or service",lead_time_high_days,float64,,,calendar days,"Lead time high days recorded at purchasable material, mro item or service grain",Yes,Event not available or field not applicable; see source grain,16.0
+materials_machines,"Purchasable material, MRO item or service",criticality,object,,,,"Criticality recorded at purchasable material, mro item or service grain",No,,High
+materials_machines,"Purchasable material, MRO item or service",supplier_category_id,text,,,,"Supplier category id recorded at purchasable material, mro item or service grain",No,,S-DENIM
+materials_machines,"Purchasable material, MRO item or service",controlled_substitute,object,,,,"Controlled substitute recorded at purchasable material, mro item or service grain",Yes,Event not available or field not applicable; see source grain,"Approved substitute with equivalent shade, width, weight and shrinkage"
+materials_machines,"Purchasable material, MRO item or service",provenance_tag,object,,,,"Records the real, assumed, synthetic or derived source class of this input",No,,ASSUMED
+materials_machines,"Purchasable material, MRO item or service",equipment_ids,object,,,,"Equipment ids recorded at purchasable material, mro item or service grain",Yes,Event not available or field not applicable; see source grain,EQ-02
+ncr_cases,Nonconformance case opened against a QA inspection,ncr_id,text,PK,,,Stable link to ncr_cases,No,,NC00001-1
+ncr_cases,Nonconformance case opened against a QA inspection,inspection_id,text,FK,quality_inspections,,Stable link to quality_inspections,No,,QI00001-1
+ncr_cases,Nonconformance case opened against a QA inspection,opened_date,date,,,,Opened date recorded at nonconformance case opened against a qa inspection grain,No,,2024-11-24
+ncr_cases,Nonconformance case opened against a QA inspection,defect_narrative,object,,,,Defect narrative recorded at nonconformance case opened against a qa inspection grain,No,,Shade band or shrinkage outside tolerance
+ncr_cases,Nonconformance case opened against a QA inspection,defect_qty,int64,,,row UOM,Defect qty recorded at nonconformance case opened against a qa inspection grain,No,,52
+ncr_cases,Nonconformance case opened against a QA inspection,status,object,,,,Status recorded at nonconformance case opened against a qa inspection grain,No,,Closed
+ncr_cases,Nonconformance case opened against a QA inspection,resolution_date,date,,,,Resolution date recorded at nonconformance case opened against a qa inspection grain,Yes,Event not available or field not applicable; see source grain,2024-12-04
+ncr_cases,Nonconformance case opened against a QA inspection,resolution,object,,,,Resolution recorded at nonconformance case opened against a qa inspection grain,Yes,Event not available or field not applicable; see source grain,Rejected lot segregated and next release retest required
+p2p_po_line_fact,One PO line aggregated at snapshot,po_line_id,text,PK/FK,po_lines,,Stable link to po_lines,No,,PL00001
+p2p_po_line_fact,One PO line aggregated at snapshot,po_id,text,FK,po_headers,,Stable link to po_headers,No,,PO00001
+p2p_po_line_fact,One PO line aggregated at snapshot,sku_id,text,,,,Sku id recorded at one po line aggregated at snapshot grain,No,,NML-MJ-IND-ST-W32L32
+p2p_po_line_fact,One PO line aggregated at snapshot,bom_version,text,,,,Bom version recorded at one po line aggregated at snapshot grain,No,,1.0
+p2p_po_line_fact,One PO line aggregated at snapshot,material_id,text,FK,materials_machines,,Stable link to materials_machines,No,,DM-DENIM
+p2p_po_line_fact,One PO line aggregated at snapshot,category,object,,,,Category recorded at one po line aggregated at snapshot grain,No,,Direct material
+p2p_po_line_fact,One PO line aggregated at snapshot,sourcing_category,object,,,,Sourcing category recorded at one po line aggregated at snapshot grain,No,,S-DENIM
+p2p_po_line_fact,One PO line aggregated at snapshot,supplier_id,text,FK,supplier_master,,Stable link to supplier_master,No,,S-DENIM-B
+p2p_po_line_fact,One PO line aggregated at snapshot,origin,object,,,,Origin recorded at one po line aggregated at snapshot grain,No,,Local
+p2p_po_line_fact,One PO line aggregated at snapshot,demand_month,text,,,,Production requirement cohort in YYYY-MM,No,,2024-11
+p2p_po_line_fact,One PO line aggregated at snapshot,issue_month,text,,,,PO issue-date month in YYYY-MM,No,,2024-11
+p2p_po_line_fact,One PO line aggregated at snapshot,issue_date,date,,,,Issue date recorded at one po line aggregated at snapshot grain,No,,2024-11-10
+p2p_po_line_fact,One PO line aggregated at snapshot,required_by,date,,,,Required by recorded at one po line aggregated at snapshot grain,No,,2024-11-13
+p2p_po_line_fact,One PO line aggregated at snapshot,promised_date,date,,,,Promised date recorded at one po line aggregated at snapshot grain,No,,2024-11-24
+p2p_po_line_fact,One PO line aggregated at snapshot,last_receipt_date,date,,,,Last receipt date recorded at one po line aggregated at snapshot grain,Yes,Event not available or field not applicable; see source grain,2024-11-23
+p2p_po_line_fact,One PO line aggregated at snapshot,criticality,object,,,,Criticality recorded at one po line aggregated at snapshot grain,No,,High
+p2p_po_line_fact,One PO line aggregated at snapshot,uom,text,,,,Uom recorded at one po line aggregated at snapshot grain,No,,m
+p2p_po_line_fact,One PO line aggregated at snapshot,ordered_qty,int64,,,row UOM,Ordered qty recorded at one po line aggregated at snapshot grain,No,,1881
+p2p_po_line_fact,One PO line aggregated at snapshot,open_qty,int64,,,row UOM,Ordered quantity remaining physically unreceived,No,,0
+p2p_po_line_fact,One PO line aggregated at snapshot,pr_approval_days,int64,,,calendar days,Pr approval days recorded at one po line aggregated at snapshot grain,No,,5
+p2p_po_line_fact,One PO line aggregated at snapshot,pr_to_po_days,int64,,,calendar days,Pr to po days recorded at one po line aggregated at snapshot grain,No,,17
+p2p_po_line_fact,One PO line aggregated at snapshot,rfq_to_award_days,int64,,,calendar days,Rfq to award days recorded at one po line aggregated at snapshot grain,No,,9
+p2p_po_line_fact,One PO line aggregated at snapshot,po_approval_days,int64,,,calendar days,Po approval days recorded at one po line aggregated at snapshot grain,No,,1
+p2p_po_line_fact,One PO line aggregated at snapshot,sourcing_method,object,,,,Sourcing method recorded at one po line aggregated at snapshot grain,No,,Competitive RFQ
+p2p_po_line_fact,One PO line aggregated at snapshot,bid_count,int64,,,,Bid count recorded at one po line aggregated at snapshot grain,No,,3
+p2p_po_line_fact,One PO line aggregated at snapshot,competitive_flag,int64,,,,1 if the sourcing event received multiple competitive bids,No,,1
+p2p_po_line_fact,One PO line aggregated at snapshot,contract_applied,int64,,,,1 if the order used an effective contract,No,,1
+p2p_po_line_fact,One PO line aggregated at snapshot,promise_due,int64,,,,1 if the PO line supplier promise has elapsed by the snapshot,No,,1
+p2p_po_line_fact,One PO line aggregated at snapshot,otif_pass,int64,,,,1 if eligible and the whole order was received by promise and accepted by snapshot,No,,0
+p2p_po_line_fact,One PO line aggregated at snapshot,required_due,int64,,,,1 if the production need date has elapsed by the snapshot,No,,1
+p2p_po_line_fact,One PO line aggregated at snapshot,ready_by_need,int64,,,,1 if all order quantity is available and cleared by the production need date,No,,0
+p2p_po_line_fact,One PO line aggregated at snapshot,ready_by_need_qty,int64,,,row UOM,QA-cleared quantity by production required-by date,No,,0
+p2p_po_line_fact,One PO line aggregated at snapshot,lead_stress_ready,int64,,,,1 if all ordered units remain ready after the +25% lead-time stress,No,,0
+p2p_po_line_fact,One PO line aggregated at snapshot,critical_at_risk,int64,,,,1 if a due high-criticality item has incomplete readiness,No,,1
+p2p_po_line_fact,One PO line aggregated at snapshot,lead_variance_days,float64,,,calendar days,"Final receipt date less promised date, blank for incomplete physical receipt",Yes,Event not available or field not applicable; see source grain,-1.0
+p2p_po_line_fact,One PO line aggregated at snapshot,delay_driver,object,,,,"First assigned reason for unready call-off based on promise, arrival and QA",No,,Promised after need
+p2p_po_line_fact,One PO line aggregated at snapshot,open_line,int64,,,,1 if any quantity is still physically unreceived,No,,0
+p2p_po_line_fact,One PO line aggregated at snapshot,ordered_transfer_value_PKR,float64,,,PKR,Shadow valuation for internally supplied PO lines,No,,0.0
+p2p_po_line_fact,One PO line aggregated at snapshot,external_commitment_PKR,float64,,,PKR,External order quantity valued at actual PO price after agreed discount,No,,1715470.64
+p2p_po_line_fact,One PO line aggregated at snapshot,price_variance_PKR,float64,,,PKR,External ordered quantity times actual minus benchmark pre-discount price,No,,-42030.12
+p2p_po_line_fact,One PO line aggregated at snapshot,negotiated_savings_PKR,float64,,,PKR,External benchmark order value less external net commitment,No,,95085.91
+p2p_po_line_fact,One PO line aggregated at snapshot,realized_savings_PKR,float64,,,PKR,Benchmark value of billed accepted quantities less external net invoices after credits,No,,92457.27
+p2p_po_line_fact,One PO line aggregated at snapshot,leakage_PKR,float64,,,PKR,Actual posted net invoice after credits less those receipts at agreed PO terms,No,,0.0
+p2p_po_line_fact,One PO line aggregated at snapshot,external_actual_net_PKR,float64,,,PKR,"External net invoice after credits, excluding modeled tax",No,,1668046.68
+p2p_po_line_fact,One PO line aggregated at snapshot,ap_balance_PKR,float64,,,PKR,Gross external invoice after credits and allocated payments,No,,0.0
+p2p_po_line_fact,One PO line aggregated at snapshot,provenance_tag,object,,,,"Records the real, assumed, synthetic or derived source class of this input",No,,DERIVED from SYNTHETIC transaction events
+p2p_po_line_fact,One PO line aggregated at snapshot,received_qty,float64,,,row UOM,Received qty recorded at one po line aggregated at snapshot grain,No,,1881.0
+p2p_po_line_fact,One PO line aggregated at snapshot,accepted_qty,float64,,,row UOM,"Received units released by inspection at the snapshot, in row UOM",No,,1829.0
+p2p_po_line_fact,One PO line aggregated at snapshot,rejected_qty,float64,,,row UOM,"Received units failed by inspection at the snapshot, in row UOM",No,,52.0
+p2p_po_line_fact,One PO line aggregated at snapshot,pending_qty,float64,,,row UOM,Physically received units still pending inspection at the snapshot,No,,0.0
+p2p_po_line_fact,One PO line aggregated at snapshot,on_promise_accepted_qty,float64,,,row UOM,On promise accepted qty recorded at one po line aggregated at snapshot grain,No,,1829.0
+p2p_po_line_fact,One PO line aggregated at snapshot,ncr_count,float64,,,,Ncr count recorded at one po line aggregated at snapshot grain,No,,1.0
+p2p_po_line_fact,One PO line aggregated at snapshot,open_ncr_count,float64,,,,Open ncr count recorded at one po line aggregated at snapshot grain,No,,0.0
+p2p_po_line_fact,One PO line aggregated at snapshot,closed_ncr_days,float64,,,calendar days,Closed ncr days recorded at one po line aggregated at snapshot grain,No,,10.0
+p2p_po_line_fact,One PO line aggregated at snapshot,invoiced_net_PKR,float64,,,PKR,Invoiced net pkr recorded at one po line aggregated at snapshot grain,No,,1668046.68
+p2p_po_line_fact,One PO line aggregated at snapshot,credit_net_PKR,float64,,,PKR,Credit net pkr recorded at one po line aggregated at snapshot grain,No,,0.0
+p2p_po_line_fact,One PO line aggregated at snapshot,ap_gross_PKR,float64,,,PKR,Gross accrued AP after credits and before payments,No,,1968295.08
+p2p_po_line_fact,One PO line aggregated at snapshot,paid_PKR,float64,,,PKR,Allocated cash posted by snapshot including modeled tax,No,,1968295.08
+p2p_po_line_fact,One PO line aggregated at snapshot,overdue_PKR,float64,,,PKR,Open gross invoice balance with due date before snapshot,No,,0.0
+p2p_po_line_fact,One PO line aggregated at snapshot,invoiced_reference_PKR,float64,,,PKR,Invoiced reference pkr recorded at one po line aggregated at snapshot grain,No,,1760503.95
+p2p_po_line_fact,One PO line aggregated at snapshot,expected_invoice_net_PKR,float64,,,PKR,Summed value of accepted billed receipts at PO price after agreed discount,No,,1668046.68
+p2p_po_line_fact,One PO line aggregated at snapshot,agreed_invoice_discount_PKR,float64,,,PKR,Agreed invoice discount pkr recorded at one po line aggregated at snapshot grain,No,,51589.07
+p2p_po_line_fact,One PO line aggregated at snapshot,realized_invoice_discount_PKR,float64,,,PKR,Realized invoice discount pkr recorded at one po line aggregated at snapshot grain,No,,51589.07
+p2p_po_line_fact,One PO line aggregated at snapshot,invoice_mismatch_count,float64,,,,Invoice mismatch count recorded at one po line aggregated at snapshot grain,No,,0.0
+p2p_po_line_fact,One PO line aggregated at snapshot,open_mismatch_count,float64,,,,Open mismatch count recorded at one po line aggregated at snapshot grain,No,,0.0
+payment_allocations,Payment allocated against an invoice,allocation_id,text,PK,,,Allocation id recorded at payment allocated against an invoice grain,No,,ALPY00001-1-1
+payment_allocations,Payment allocated against an invoice,payment_id,text,FK,payment_headers,,Stable link to payment_headers,No,,PY00001-1-1
+payment_allocations,Payment allocated against an invoice,invoice_id,text,FK,invoice_headers,,Stable link to invoice_headers,No,,IV00001-1
+payment_allocations,Payment allocated against an invoice,allocated_PKR,float64,,,PKR,Allocated pkr recorded at payment allocated against an invoice grain,No,,1968295.08
+payment_headers,External payment event,payment_id,text,PK,,,Stable link to payment_headers,No,,PY00001-1-1
+payment_headers,External payment event,supplier_id,text,FK,supplier_master,,Stable link to supplier_master,No,,S-DENIM-B
+payment_headers,External payment event,payment_date,date,,,,Payment date recorded at external payment event grain,No,,2025-01-04
+payment_headers,External payment event,payment_method,object,,,,Payment method recorded at external payment event grain,No,,Electronic transfer
+payment_headers,External payment event,currency,object,,,,Currency recorded at external payment event grain,No,,PKR
+payment_headers,External payment event,payment_PKR,float64,,,PKR,Payment pkr recorded at external payment event grain,No,,1968295.08
+po_approval_history,PO approval event,po_approval_id,text,PK,,,Po approval id recorded at po approval event grain,No,,OA00001
+po_approval_history,PO approval event,po_id,text,FK,po_headers,,Stable link to po_headers,No,,PO00001
+po_approval_history,PO approval event,approval_date,date,,,,Approval date recorded at po approval event grain,No,,2024-11-09
+po_approval_history,PO approval event,approval_role,object,,,,Approval role recorded at po approval event grain,No,,Procurement authority
+po_approval_history,PO approval event,decision,object,,,,Decision recorded at po approval event grain,No,,Approved
+po_headers,Order header,po_id,text,PK,,,Stable link to po_headers,No,,PO00001
+po_headers,Order header,supplier_id,text,FK,supplier_master,,Stable link to supplier_master,No,,S-DENIM-B
+po_headers,Order header,award_id,text,FK,sourcing_awards,,Stable link to sourcing_awards,No,,AW00001
+po_headers,Order header,issue_date,date,,,,Issue date recorded at order header grain,No,,2024-11-10
+po_headers,Order header,currency,object,,,,Currency recorded at order header grain,No,,PKR
+po_headers,Order header,fx_PKR_per_currency,float64,,,,Fx pkr per currency recorded at order header grain,No,,1.0
+po_headers,Order header,payment_term_days,int64,,,calendar days,Payment term days recorded at order header grain,No,,45
+po_headers,Order header,document_type,object,,,,Document type recorded at order header grain,No,,Purchase order
+po_lines,Order call-off line,po_line_id,text,PK,,,Stable link to po_lines,No,,PL00001
+po_lines,Order call-off line,po_id,text,FK,po_headers,,Stable link to po_headers,No,,PO00001
+po_lines,Order call-off line,pr_line_id,text,FK,pr_lines,,Stable link to pr_lines,No,,RL00001
+po_lines,Order call-off line,material_id,text,FK,materials_machines,,Stable link to materials_machines,No,,DM-DENIM
+po_lines,Order call-off line,sku_id,text,,,,Sku id recorded at order call-off line grain,No,,NML-MJ-IND-ST-W32L32
+po_lines,Order call-off line,bom_version,text,,,,Bom version recorded at order call-off line grain,No,,1.0
+po_lines,Order call-off line,ordered_qty,int64,,,row UOM,Ordered qty recorded at order call-off line grain,No,,1881
+po_lines,Order call-off line,uom,text,,,,Uom recorded at order call-off line grain,No,,m
+po_lines,Order call-off line,unit_price_currency,float64,,,,Unit price currency recorded at order call-off line grain,No,,940.205441
+po_lines,Order call-off line,PO_unit_price_PKR,float64,,,PKR,Awarded order price before discount in PKR per unit,No,,940.205441
+po_lines,Order call-off line,contract_reference_id,text,FK,contracts_price_agreements,,Stable link to contracts_price_agreements,No,,CT-DM-DENIM-B-24
+po_lines,Order call-off line,contract_applied,int64,,,,1 if the order used an effective contract,No,,1
+po_lines,Order call-off line,reference_unit_price_PKR,float64,,,PKR,Reference unit price pkr recorded at order call-off line grain,No,,962.55
+po_lines,Order call-off line,agreed_discount_rate,float64,,,fraction,Agreed discount rate recorded at order call-off line grain,No,,0.03
+po_lines,Order call-off line,promised_date,date,,,,Promised date recorded at order call-off line grain,No,,2024-11-24
+po_lines,Order call-off line,criticality,object,,,,Criticality recorded at order call-off line grain,No,,High
+po_lines,Order call-off line,equipment_ids,object,,,,Equipment ids recorded at order call-off line grain,Yes,Event not available or field not applicable; see source grain,EQ-02
+pr_approvals,Requisition approval event,pr_approval_id,text,PK,,,Pr approval id recorded at requisition approval event grain,No,,PA00001
+pr_approvals,Requisition approval event,pr_id,text,FK,pr_headers,,Stable link to pr_headers,No,,PR00001
+pr_approvals,Requisition approval event,approval_date,date,,,,Approval date recorded at requisition approval event grain,No,,2024-10-29
+pr_approvals,Requisition approval event,approver_role,object,,,,Approver role recorded at requisition approval event grain,No,,Budget owner
+pr_approvals,Requisition approval event,decision,object,,,,Decision recorded at requisition approval event grain,No,,Approved
+pr_approvals,Requisition approval event,budget_code,object,,,,Budget code recorded at requisition approval event grain,No,,GAR-CUT
+pr_headers,Requisition header,pr_id,text,PK,,,Stable link to pr_headers,No,,PR00001
+pr_headers,Requisition header,created_date,date,,,,Created date recorded at requisition header grain,No,,2024-10-24
+pr_headers,Requisition header,site_department_id,text,FK,company_sites_departments,,Stable link to company_sites_departments,No,,GAR-CUT
+pr_headers,Requisition header,requester_role,object,,,,Requester role recorded at requisition header grain,No,,CUT planner
+pr_headers,Requisition header,request_type,object,,,,Request type recorded at requisition header grain,No,,Planned call-off
+pr_lines,Requisition call-off line,pr_line_id,text,PK,,,Stable link to pr_lines,No,,RL00001
+pr_lines,Requisition call-off line,pr_id,text,FK,pr_headers,,Stable link to pr_headers,No,,PR00001
+pr_lines,Requisition call-off line,sku_id,text,,,,Sku id recorded at requisition call-off line grain,No,,NML-MJ-IND-ST-W32L32
+pr_lines,Requisition call-off line,bom_version,text,,,,Bom version recorded at requisition call-off line grain,No,,1.0
+pr_lines,Requisition call-off line,material_id,text,FK,materials_machines,,Stable link to materials_machines,No,,DM-DENIM
+pr_lines,Requisition call-off line,required_by,date,,,,Required by recorded at requisition call-off line grain,No,,2024-11-13
+pr_lines,Requisition call-off line,requested_qty,int64,,,row UOM,Requested qty recorded at requisition call-off line grain,No,,1881
+pr_lines,Requisition call-off line,uom,text,,,,Uom recorded at requisition call-off line grain,No,,m
+pr_lines,Requisition call-off line,demand_month,text,,,,Production requirement cohort in YYYY-MM,No,,2024-11
+pr_lines,Requisition call-off line,blanket_id,text,,,,Synthetic monthly item framework identifier shared across that month’s call-offs,No,,2024-11-DM-DENIM
+product_bom,Versioned parent-to-component relationship,bom_id,text,,,,Bom id recorded at versioned parent-to-component relationship grain,No,,NML-BOM-MJ-001
+product_bom,Versioned parent-to-component relationship,version,text,,,,Version recorded at versioned parent-to-component relationship grain,No,,1.0
+product_bom,Versioned parent-to-component relationship,effective_from,date,,,,Effective from recorded at versioned parent-to-component relationship grain,No,,2024-10-07
+product_bom,Versioned parent-to-component relationship,parent_sku,object,,,,Parent sku recorded at versioned parent-to-component relationship grain,No,,NML-MJ-IND-ST-W32L32
+product_bom,Versioned parent-to-component relationship,component_id,text,,,,Component id recorded at versioned parent-to-component relationship grain,No,,SA-WASH
+product_bom,Versioned parent-to-component relationship,component_name,object,,,,Component name recorded at versioned parent-to-component relationship grain,No,,Washed and quality-cleared garment
+product_bom,Versioned parent-to-component relationship,level,int64,,,,Level recorded at versioned parent-to-component relationship grain,No,,1
+product_bom,Versioned parent-to-component relationship,component_type,object,,,,Component type recorded at versioned parent-to-component relationship grain,No,,Manufactured subassembly
+product_bom,Versioned parent-to-component relationship,quantity_per_parent,float64,,,,Quantity per parent recorded at versioned parent-to-component relationship grain,No,,1.0
+product_bom,Versioned parent-to-component relationship,parent_output_uom,text,,,,Parent output uom recorded at versioned parent-to-component relationship grain,No,,pair
+product_bom,Versioned parent-to-component relationship,component_uom,text,,,,Component uom recorded at versioned parent-to-component relationship grain,No,,pair
+product_bom,Versioned parent-to-component relationship,conversion_factor,int64,,,,Conversion factor recorded at versioned parent-to-component relationship grain,No,,1
+product_bom,Versioned parent-to-component relationship,gross_usage,float64,,,,Gross usage recorded at versioned parent-to-component relationship grain,No,,1.0
+product_bom,Versioned parent-to-component relationship,scrap_yield_percent,float64,,,,Scrap yield percent recorded at versioned parent-to-component relationship grain,No,,100.0
+product_bom,Versioned parent-to-component relationship,net_requirement,float64,,,row UOM,Net requirement recorded at versioned parent-to-component relationship grain,No,,1.0
+product_bom,Versioned parent-to-component relationship,sourcing_type,object,,,,Sourcing type recorded at versioned parent-to-component relationship grain,No,,Internal manufacture
+product_bom,Versioned parent-to-component relationship,lead_time_days,float64,,,calendar days,Lead time days recorded at versioned parent-to-component relationship grain,Yes,Event not available or field not applicable; see source grain,12.0
+product_bom,Versioned parent-to-component relationship,unit_cost_PKR,float64,,,PKR,Unit cost pkr recorded at versioned parent-to-component relationship grain,Yes,Event not available or field not applicable; see source grain,930.0
+product_bom,Versioned parent-to-component relationship,MOQ,float64,,,,Moq recorded at versioned parent-to-component relationship grain,Yes,Event not available or field not applicable; see source grain,500.0
+product_bom,Versioned parent-to-component relationship,criticality,object,,,,Criticality recorded at versioned parent-to-component relationship grain,No,,High
+product_bom,Versioned parent-to-component relationship,provenance_tag,object,,,,"Records the real, assumed, synthetic or derived source class of this input",No,,ASSUMED inputs; DERIVED gross and net
+product_bom,Versioned parent-to-component relationship,source_or_assumption,object,,,,Source or assumption recorded at versioned parent-to-component relationship grain,No,,One accepted pair at packing
+product_bom,Versioned parent-to-component relationship,low_base_high_range,object,,,,Low base high range recorded at versioned parent-to-component relationship grain,No,,1 / 1 / 1
+quality_inspections,QA inspection for one GRN line,inspection_id,text,PK,,,Stable link to quality_inspections,No,,QI00001-1
+quality_inspections,QA inspection for one GRN line,grn_line_id,text,FK,grn_lines,,Stable link to grn_lines,No,,GRL00001-1
+quality_inspections,QA inspection for one GRN line,inspection_date,date,,,,Inspection date recorded at qa inspection for one grn line grain,Yes,Event not available or field not applicable; see source grain,2024-11-24
+quality_inspections,QA inspection for one GRN line,accepted_qty,int64,,,row UOM,"Received units released by inspection at the snapshot, in row UOM",No,,1829
+quality_inspections,QA inspection for one GRN line,rejected_qty,int64,,,row UOM,"Received units failed by inspection at the snapshot, in row UOM",No,,52
+quality_inspections,QA inspection for one GRN line,pending_qty,int64,,,row UOM,Physically received units still pending inspection at the snapshot,No,,0
+quality_inspections,QA inspection for one GRN line,disposition,object,,,,Disposition recorded at qa inspection for one grn line grain,No,,Partial reject
+rfq_events,Sourcing event for a PR line,rfq_id,text,PK,,,Stable link to rfq_events,No,,RQ00001
+rfq_events,Sourcing event for a PR line,pr_line_id,text,FK,pr_lines,,Stable link to pr_lines,No,,RL00001
+rfq_events,Sourcing event for a PR line,sourcing_method,object,,,,Sourcing method recorded at sourcing event for a pr line grain,No,,Competitive RFQ
+rfq_events,Sourcing event for a PR line,open_date,date,,,,Open date recorded at sourcing event for a pr line grain,No,,2024-10-30
+rfq_events,Sourcing event for a PR line,close_date,date,,,,Close date recorded at sourcing event for a pr line grain,No,,2024-11-07
+rfq_events,Sourcing event for a PR line,invited_suppliers,int64,,,,Invited suppliers recorded at sourcing event for a pr line grain,No,,3
+rfq_events,Sourcing event for a PR line,scope,object,,,,Scope recorded at sourcing event for a pr line grain,No,,SKU-specific call-off
+shipments_asn,Dispatch or inbound notice for a PO lot,asn_id,text,PK,,,Stable link to shipments_asn,No,,ASN00001-1
+shipments_asn,Dispatch or inbound notice for a PO lot,po_line_id,text,FK,po_lines,,Stable link to po_lines,No,,PL00001
+shipments_asn,Dispatch or inbound notice for a PO lot,dispatch_date,date,,,,Dispatch date recorded at dispatch or inbound notice for a po lot grain,No,,2024-11-21
+shipments_asn,Dispatch or inbound notice for a PO lot,dispatched_qty,int64,,,row UOM,Dispatched qty recorded at dispatch or inbound notice for a po lot grain,No,,1881
+shipments_asn,Dispatch or inbound notice for a PO lot,mode,object,,,,Mode recorded at dispatch or inbound notice for a po lot grain,No,,Road to plant
+shipments_asn,Dispatch or inbound notice for a PO lot,scheduled_arrival,object,,,,Scheduled arrival recorded at dispatch or inbound notice for a po lot grain,No,,2024-11-24
+sourcing_awards,Winning decision on a sourcing event,award_id,text,PK,,,Stable link to sourcing_awards,No,,AW00001
+sourcing_awards,Winning decision on a sourcing event,bid_id,text,FK,supplier_bids,,Stable link to supplier_bids,No,,RQ00001-B
+sourcing_awards,Winning decision on a sourcing event,rfq_id,text,FK,rfq_events,,Stable link to rfq_events,No,,RQ00001
+sourcing_awards,Winning decision on a sourcing event,award_date,date,,,,Award date recorded at winning decision on a sourcing event grain,No,,2024-11-08
+sourcing_awards,Winning decision on a sourcing event,reason,object,,,,Reason recorded at winning decision on a sourcing event grain,No,,Highest weighted score
+supplier_bids,Bid for one RFQ and invited supplier,bid_id,text,PK,,,Stable link to supplier_bids,No,,RQ00001-A
+supplier_bids,Bid for one RFQ and invited supplier,rfq_id,text,FK,rfq_events,,Stable link to rfq_events,No,,RQ00001
+supplier_bids,Bid for one RFQ and invited supplier,supplier_id,text,FK,supplier_master,,Stable link to supplier_master,No,,S-DENIM-A
+supplier_bids,Bid for one RFQ and invited supplier,bid_date,date,,,,Bid date recorded at bid for one rfq and invited supplier grain,No,,2024-11-07
+supplier_bids,Bid for one RFQ and invited supplier,quoted_unit_price,float64,,,source currency per row UOM,Quoted unit price recorded at bid for one rfq and invited supplier grain,No,,930.89556
+supplier_bids,Bid for one RFQ and invited supplier,currency,object,,,,Currency recorded at bid for one rfq and invited supplier grain,No,,PKR
+supplier_bids,Bid for one RFQ and invited supplier,fx_PKR_per_currency,float64,,,,Fx pkr per currency recorded at bid for one rfq and invited supplier grain,No,,1.0
+supplier_bids,Bid for one RFQ and invited supplier,quoted_lead_days,int64,,,calendar days,Quoted lead days recorded at bid for one rfq and invited supplier grain,No,,12
+supplier_bids,Bid for one RFQ and invited supplier,technical_document,object,,,,Technical document recorded at bid for one rfq and invited supplier grain,No,,Specification offered
+supplier_communications,"NCR notification, acknowledgement, response or corrective action event",communication_id,text,PK,,,"Communication id recorded at ncr notification, acknowledgement, response or corrective action event grain",No,,NC00001-1-Notification
+supplier_communications,"NCR notification, acknowledgement, response or corrective action event",ncr_id,text,FK,ncr_cases,,Stable link to ncr_cases,No,,NC00001-1
+supplier_communications,"NCR notification, acknowledgement, response or corrective action event",event_type,object,,,,"Event type recorded at ncr notification, acknowledgement, response or corrective action event grain",No,,Notification
+supplier_communications,"NCR notification, acknowledgement, response or corrective action event",event_date,date,,,,"Event date recorded at ncr notification, acknowledgement, response or corrective action event grain",No,,2024-11-25
+supplier_communications,"NCR notification, acknowledgement, response or corrective action event",message,object,,,,"Message recorded at ncr notification, acknowledgement, response or corrective action event grain",No,,Quarantine evidence and lot reference sent
+supplier_master,Synthetic supplier or internal supply source,supplier_id,text,PK,,,Stable link to supplier_master,No,,S-DENIM-A
+supplier_master,Synthetic supplier or internal supply source,supplier_label,object,,,,Supplier label recorded at synthetic supplier or internal supply source grain,No,,Denim source A
+supplier_master,Synthetic supplier or internal supply source,sourcing_category,object,,,,Sourcing category recorded at synthetic supplier or internal supply source grain,No,,S-DENIM
+supplier_master,Synthetic supplier or internal supply source,origin,object,,,,Origin recorded at synthetic supplier or internal supply source grain,No,,Interunit
+supplier_master,Synthetic supplier or internal supply source,currency,object,,,,Currency recorded at synthetic supplier or internal supply source grain,No,,PKR
+supplier_master,Synthetic supplier or internal supply source,payment_term_days,int64,,,calendar days,Payment term days recorded at synthetic supplier or internal supply source grain,No,,0
+supplier_master,Synthetic supplier or internal supply source,price_multiplier,float64,,,,Price multiplier recorded at synthetic supplier or internal supply source grain,No,,1.0
+supplier_master,Synthetic supplier or internal supply source,approval_status,object,,,,Approval status recorded at synthetic supplier or internal supply source grain,No,,Qualified
+supplier_master,Synthetic supplier or internal supply source,provenance_tag,object,,,,"Records the real, assumed, synthetic or derived source class of this input",No,,SYNTHETIC
+three_way_match_exceptions,Exception recorded for one invoice line,exception_id,text,PK,,,Exception id recorded at exception recorded for one invoice line grain,No,,EX00007-1
+three_way_match_exceptions,Exception recorded for one invoice line,invoice_line_id,text,FK,invoice_lines,,Stable link to invoice_lines,No,,IL00007-1
+three_way_match_exceptions,Exception recorded for one invoice line,exception_type,object,,,,Exception type recorded at exception recorded for one invoice line grain,No,,Price
+three_way_match_exceptions,Exception recorded for one invoice line,detected_date,date,,,,Detected date recorded at exception recorded for one invoice line grain,No,,2024-11-24
+three_way_match_exceptions,Exception recorded for one invoice line,expected_net_PKR,float64,,,PKR,Expected net pkr recorded at exception recorded for one invoice line grain,No,,1891789.99
+three_way_match_exceptions,Exception recorded for one invoice line,variance_PKR,float64,,,PKR,Variance pkr recorded at exception recorded for one invoice line grain,No,,66212.65
+three_way_match_exceptions,Exception recorded for one invoice line,status,object,,,,Status recorded at exception recorded for one invoice line grain,No,,On hold
+three_way_match_exceptions,Exception recorded for one invoice line,resolved_date,date,,,,Resolved date recorded at exception recorded for one invoice line grain,Yes,Event not available or field not applicable; see source grain,2024-12-07

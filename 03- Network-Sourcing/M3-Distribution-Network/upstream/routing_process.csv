@@ -1,0 +1,8 @@
+﻿route_id,operation_seq,operation,site,linked_output_sku,equipment_ids,resource_ids,consumption_driver,notes,provenance_tag
+RT-JEAN,10,Rope-dye warp and prepare for weaving,N-Denim Bhikki,DENIM,ROPE,DYE_AUX|SIZE_AGENT|WATER|POWER,Batch,Intermediate warp preparation,ASSUMED
+RT-JEAN,20,"Weave, finish and inspect",N-Denim Bhikki,DENIM,LOOM|FINISH,POWER|STEAM,Run time,Finished denim metres,ASSUMED
+RT-JEAN,30,"Transfer, spread and cut",Bhikki to Lahore Apparel,PANELS,CUT,,Marker,Denim offcuts from line yield,ASSUMED
+RT-JEAN,40,Sew and attach trims,Lahore Apparel,SEWN,SEW|PRESS,POWER,Run time,Pocketing and thread losses from line yields,ASSUMED
+RT-JEAN,50,"Rinse, dry, inspect and finish",Lahore Apparel,WASHED,WASH|DRY,WASH_AUX|WATER|STEAM|POWER,Batch,Zero baseline wash rejects,ASSUMED
+RT-JEAN,60,"Tag, bag and carton-pack",Lahore Apparel,NML-JEAN-IND-3232,PACK,,Garments packed,Round cartons at packing-order level,ASSUMED
+RT-JEAN,90,Rework or outsourced exception,As applicable,,,TEST_EXT|WASH_EXT,Exception event,Inactive for baseline. Track seam repair separately.,ASSUMED

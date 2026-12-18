@@ -1,0 +1,4 @@
+﻿sourcing_method,po_lines,mean_bids,mean_PR_to_PO_days,mean_RFQ_to_award_days,contract_rate,committed_PKR,price_variance_PKR
+Competitive RFQ,3500,3.000000,13.913714,6.451143,1.000000,673558330.040000,-6130277.890000
+Contract call-off,5647,1.000000,9.467682,2.000000,1.000000,733141173.810000,-4010880.380000
+Emergency direct,853,1.000000,9.433763,2.000000,0.000000,110251421.600000,9404111.830000

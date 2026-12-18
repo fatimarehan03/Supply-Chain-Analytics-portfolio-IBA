@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@TITLE@@ | Nishat Mills Limited</title>
+<style>
+:root{--navy:#112f43;--teal:#146b64;--paper:#f0f4f6;--white:#fff;--ink:#163146;--muted:#4d6574;--line:#d9e3e9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px system-ui,sans-serif}
+header{background:var(--navy);color:white;padding:28px max(24px,calc((100vw - 1240px)/2))}
+h1{font-size:34px;margin:5px 0 8px;line-height:1.08}header p{margin:6px 0;color:#d6e8ef}
+main{max-width:1240px;margin:auto;padding:15px 12px 20px}
+.filters{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+label{display:grid;gap:4px;font-weight:650}select,button{font:inherit;padding:6px 10px;border:1px solid #aabec9;border-radius:5px;background:white;color:var(--ink)}
+button{cursor:pointer}#scope{margin-left:auto;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:12px}
+.card,.panel,.decision{background:white;border:1px solid var(--line);border-radius:8px;padding:11px 14px}
+.card span{color:var(--muted);font-size:12px}.card strong{display:block;font-size:23px;color:var(--teal);margin-top:4px}
+.decision{border-left:4px solid var(--teal);margin-bottom:12px}.decision p{margin:4px 0}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-bottom:12px}.panel{min-width:0}h2{margin:0 0 6px;font-size:16px}
+svg{display:block;width:100%;height:158px}table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;padding:5px 5px;border-bottom:1px solid var(--line)}th{background:#eaf1f4}
+footer{color:var(--muted);margin-top:9px;font-size:11px}small{color:var(--muted)}.empty{color:var(--muted)}
+@media(max-width:770px){.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}#scope{margin-left:0}}
+@page{size:A4 landscape;margin:8mm}
+@media print{*{print-color-adjust:exact}header{padding:12px 17px}h1{font-size:25px}main{padding-top:8px}.filters{margin-bottom:7px}.cards,.grid,.decision{margin-bottom:7px}.card,.panel,.decision{padding:7px 10px}.card strong{font-size:19px}svg{height:116px}th,td{padding:3px 5px}button{display:none}footer{margin-top:4px}}
+</style></head>
+<body><header><div>NISHAT MILLS LIMITED · MGT-353 · PROCUREMENT &amp; SOURCING</div>
+<h1>@@TITLE@@</h1><p>Men’s 100% cotton indigo denim jeans · NML-MJ-IND-ST-W32L32 · Snapshot 31 October 2026</p>
+<p>Illustrative model built from public information and synthetic data. Not company internal data.</p></header>
+<main><div class="filters" aria-label="Dashboard slicers" id="filters"><button id="reset">Reset filters</button><span id="scope" aria-live="polite"></span></div>
+<div class="cards" id="cards"></div><section class="decision"><h2>Management decision</h2><p id="insight"></p><p id="action"></p></section>
+<div class="grid"><section class="panel"><h2 id="trendTitle"></h2><div id="trend"></div></section>
+<section class="panel"><h2 id="rankTitle"></h2><div id="rank"></div></section></div>
+<section class="panel"><h2 id="exceptionTitle"></h2><div id="exceptions"></div></section>
+<footer>Month filters use planned demand cohorts. Money is in PKR millions. Percentages use eligible denominators. The paid and AP metrics include modeled tax. Individual exceptions link to the Excel fact by PO-line ID.</footer>
+</main>
+<script>
+const role=@@ROLE@@;
+const cols=@@COLS@@;
+const data=@@DATA@@;
+const scenarios=@@SCENARIOS@@;
+const rows=data.map(line=>Object.fromEntries(cols.map((name,i)=>[name,line[i]])));
+const fields=[['demand_month','Demand month'],['supplier_id','Supplier'],['category','Category'],['origin','Origin']];
+const filters=document.getElementById('filters');
+fields.forEach(([key,label])=>{
+ const l=document.createElement('label'),select=document.createElement('select');
+ l.textContent=label;select.id=key;select.add(new Option('All',''));
+ [...new Set(rows.map(x=>x[key]))].sort().forEach(x=>select.add(new Option(x,x)));
+ l.append(select);filters.prepend(l);select.onchange=render;
+});
+document.getElementById('reset').onclick=()=>{fields.forEach(([key])=>document.getElementById(key).value='');render()};
+const sum=(rs,k)=>rs.reduce((a,x)=>a+(Number(x[k])||0),0);
+const avg=(rs,k)=>rs.length?sum(rs,k)/rs.length:NaN;
+const ratio=(a,b)=>b?a/b:NaN;
+const n=x=>Number.isFinite(x)?new Intl.NumberFormat('en',{maximumFractionDigits:0}).format(x):'—';
+const m=x=>Number.isFinite(x)?(x/1e6).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const p=x=>Number.isFinite(x)?(x*100).toFixed(1)+'%':'—';
+const dd=x=>Number.isFinite(x)?x.toFixed(1)+' d':'—';
+const by=(rs,k)=>Object.groupBy?Object.groupBy(rs,r=>r[k]):rs.reduce((o,r)=>((o[r[k]]??=[]).push(r),o),{});
+function table(target,headers,values){
+ document.getElementById(target).innerHTML=values.length?'<table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+
+ '</tr></thead><tbody>'+values.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>':
+ '<p class="empty">No matching records.</p>';
+}
+function chart(rs,metrics){
+ const groups=by(rs,'demand_month'), keys=Object.keys(groups).sort();
+ if(!keys.length){document.getElementById('trend').innerHTML='<p>No matching records.</p>';return}
+ const colors=['#146b64','#356aa4','#b65331'];
+ const series=metrics.map(([name,fn])=>({name,values:keys.map(k=>fn(groups[k]))}));
+ const values=series.flatMap(s=>s.values).filter(Number.isFinite);
+ const max=Math.max(1,...values)*1.10,min=Math.min(0,...values)*1.10;
+ const x=i=>48+(keys.length===1?252:i*505/(keys.length-1)), y=v=>116-94*(v-min)/(max-min);
+ let markup='<svg viewBox="0 0 570 140" role="img" aria-label="Trend by demand month">';
+ for(const f of [0,.5,1]){const v=min+(max-min)*f;markup+='<line x1="48" x2="553" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#d9e3e9"/><text x="2" y="'+(y(v)+4)+'" font-size="10">'+v.toFixed(1)+'</text>'}
+ keys.forEach((k,i)=>{if(i===0||i===keys.length-1||i%4===0)markup+='<text x="'+x(i)+'" y="133" text-anchor="middle" font-size="9">'+k+'</text>'});
+ series.forEach((s,j)=>{
+  markup+='<polyline fill="none" stroke="'+colors[j]+'" stroke-width="2.5" points="'+s.values.map((v,i)=>x(i)+','+y(v||0)).join(' ')+'"/>';
+  s.values.forEach((v,i)=>{if(Number.isFinite(v))markup+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="2.7" fill="'+colors[j]+'"><title>'+keys[i]+' '+s.name+' '+v.toFixed(2)+'</title></circle>'});
+ });
+ document.getElementById('trend').innerHTML=markup+'</svg>'+series.map((s,i)=>'<small style="margin-right:12px;color:'+colors[i]+'">'+s.name+'</small>').join('');
+}
+function render(){
+ const rs=rows.filter(row=>fields.every(([key])=>!document.getElementById(key).value||row[key]===document.getElementById(key).value));
+ const s=k=>sum(rs,k), frac=(a,b)=>p(ratio(s(a),s(b))), rate=k=>p(avg(rs,k));
+ document.getElementById('scope').textContent=n(rs.length)+' PO lines';
+ const ranked=Object.entries(by(rs,'supplier_id')).sort((a,b)=>sum(b[1],'external_commitment_PKR')-sum(a[1],'external_commitment_PKR'));
+ const vendors=ranked.filter(([,r])=>sum(r,'external_commitment_PKR')>0);
+ const categories=Object.entries(by(rs,'category')).sort((a,b)=>sum(b[1],'external_commitment_PKR')-sum(a[1],'external_commitment_PKR'));
+ let cards,trend,rank,exceptions,insight,action;
+ if(role==='procurement'){
+  cards=[['PR to PO',dd(avg(rs,'pr_to_po_days'))],['PR approval',dd(avg(rs,'pr_approval_days'))],
+   ['Competitive sourcing',rate('competitive_flag')],['Mean bids',Number.isFinite(avg(rs,'bid_count'))?avg(rs,'bid_count').toFixed(2):'—'],['Contract compliance',rate('contract_applied')],
+   ['Supplier OTIF',frac('otif_pass','promise_due')],['Price variance · PKR m',m(s('price_variance_PKR'))],
+   ['Realised savings · PKR m',m(s('realized_savings_PKR'))],['Leakage · PKR m',m(s('leakage_PKR'))],
+   ['Open match exceptions',n(s('open_mismatch_count'))]];
+  trend=['Price and savings by demand month · PKR m',[['Negotiated savings',r=>sum(r,'negotiated_savings_PKR')/1e6],['Realised savings',r=>sum(r,'realized_savings_PKR')/1e6],['Leakage',r=>sum(r,'leakage_PKR')/1e6]]];
+  rank=['Spend by supplier and category',['Supplier / category','Committed PKR m','OTIF','Open NCR'],
+    [...vendors.slice(0,3),...categories.slice(0,3)].map(([k,r])=>[k,m(sum(r,'external_commitment_PKR')),p(ratio(sum(r,'otif_pass'),sum(r,'promise_due'))),n(sum(r,'open_ncr_count'))])];
+  exceptions=['Highest leakage or unresolved procurement exceptions',['PO line','Supplier','Item','Leakage PKR','Open match','Open NCR'],
+   rs.filter(x=>x.open_mismatch_count||x.open_ncr_count).sort((a,b)=>b.leakage_PKR-a.leakage_PKR).slice(0,5)
+   .map(x=>[x.po_line_id,x.supplier_id,x.material_id,n(x.leakage_PKR),n(x.open_mismatch_count),n(x.open_ncr_count)])];
+  insight=rate('competitive_flag')+' of releases were competitive. '+m(s('leakage_PKR'))+'m PKR remains above matched invoice value after credits.';
+  action='Escalate open three-way exceptions before payment and review the discount field on eligible call-offs.';
+ }else if(role==='coo'){
+  cards=[['Ready to production need',frac('ready_by_need','required_due')],['Critical lines late to need',n(s('critical_at_risk'))],
+   ['Open order lines',n(s('open_line'))],['Open NCR cases',n(s('open_ncr_count'))],
+   ['Mean closed NCR cycle',dd(ratio(s('closed_ncr_days'),s('ncr_count')-s('open_ncr_count')))]];
+  trend=['Material readiness and supplier delivery · % of eligible lines',[['Ready to production need',r=>100*ratio(sum(r,'ready_by_need'),sum(r,'required_due'))],['OTIF',r=>100*ratio(sum(r,'otif_pass'),sum(r,'promise_due'))]]];
+  rank=['Why material missed the production need',['Delay driver','Lines','Critical','Open inbound'],
+    Object.entries(by(rs.filter(x=>x.required_due&&!x.ready_by_need),'delay_driver')).sort((a,b)=>b[1].length-a[1].length)
+    .map(([k,r])=>[k,n(r.length),n(sum(r,'critical_at_risk')),n(sum(r,'open_line'))])];
+  exceptions=['Critical material and machine-spare follow-up',['PO line','Item','Equipment','Supplier','Need date','Delay driver'],
+    rs.filter(x=>x.critical_at_risk).sort((a,b)=>Number(Boolean(b.equipment_ids))-Number(Boolean(a.equipment_ids))||b.required_by.localeCompare(a.required_by)).slice(0,5)
+    .map(x=>[x.po_line_id,x.material_id,x.equipment_ids||'—',x.supplier_id,x.required_by,x.delay_driver])];
+  insight=n(s('critical_at_risk'))+' critical call-offs missed their need date. This is a material readiness proxy for production risk.';
+  action='Triage open critical spares with Maintenance and review promised dates with Planning. Prequalify backup capacity.';
+ }else{
+  const shares=vendors.map(([,r])=>ratio(sum(r,'external_commitment_PKR'),s('external_commitment_PKR')));
+  cards=[['External committed · PKR m',m(s('external_commitment_PKR'))],['Actual net · PKR m',m(s('external_actual_net_PKR'))],
+   ['Paid · PKR m',m(s('paid_PKR'))],['Closing AP · PKR m',m(s('ap_balance_PKR'))],['Overdue AP · PKR m',m(s('overdue_PKR'))],
+   ['Negotiated savings · PKR m',m(s('negotiated_savings_PKR'))],['Realised savings · PKR m',m(s('realized_savings_PKR'))],
+   ['Top 3 supplier share',p(shares.length?shares.slice(0,3).reduce((a,v)=>a+v,0):NaN)],
+   ['Interunit value · PKR m',m(s('ordered_transfer_value_PKR'))],['Contract compliance',rate('contract_applied')]];
+  trend=['External commitments and net invoices · PKR m',[['Committed',r=>sum(r,'external_commitment_PKR')/1e6],['Net invoiced',r=>sum(r,'external_actual_net_PKR')/1e6]]];
+  rank=['Payment exposure by supplier',['Supplier','Commitment share','AP PKR m','Overdue PKR m'],
+    [...vendors].sort((a,b)=>sum(b[1],'overdue_PKR')-sum(a[1],'overdue_PKR')).slice(0,6)
+    .map(([k,r])=>[k,p(ratio(sum(r,'external_commitment_PKR'),s('external_commitment_PKR'))),m(sum(r,'ap_balance_PKR')),m(sum(r,'overdue_PKR'))])];
+  exceptions=['Strategic stress test · full portfolio, independent of filters',['Scenario','Current ready','Backup ready','Economic cost change PKR m'],
+    scenarios.map(x=>[x.scenario,p(x.current_ready),p(x.backup_ready),m(x.delta_cost)])];
+  insight=m(s('overdue_PKR'))+'m PKR is overdue in the selected cohort. The stress test covers denim, metal trims and MRO exposure.';
+  action='Approve a gated backup-sourcing pilot and review the aged payable and match-hold register monthly.';
+ }
+ document.getElementById('cards').innerHTML=cards.map(([l,v])=>'<div class="card"><span>'+l+'</span><strong>'+v+'</strong></div>').join('');
+ document.getElementById('insight').textContent=insight;
+ document.getElementById('action').textContent=action;
+ document.getElementById('trendTitle').textContent=trend[0];
+ document.getElementById('rankTitle').textContent=rank[0];
+ document.getElementById('exceptionTitle').textContent=exceptions[0];
+ chart(rs,trend[1]);table('rank',rank[1],rank[2]);table('exceptions',exceptions[1],exceptions[2]);
+}
+render();
+</script></body></html>

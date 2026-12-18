@@ -1,0 +1,9 @@
+﻿equipment_id,component_id,maintenance_trigger,replacement_qty,compatibility_status,provenance_tag
+LOOM,LOOM_BELT,Condition or scheduled inspection,,Verify against OEM model,ASSUMED
+FINISH,FIN_BEARING,Condition or scheduled inspection,,Verify against OEM model,ASSUMED
+CUT,CUT_BLADE,Condition or scheduled inspection,,Verify against OEM model,ASSUMED
+SEW,NEEDLE,Condition or scheduled inspection,,Verify against OEM model,ASSUMED
+SEW,SEW_HOOK,Condition or scheduled inspection,,Verify against OEM model,ASSUMED
+PRESS,PRESS_DIE,Condition or scheduled inspection,,Verify against OEM model,ASSUMED
+WASH,WASH_SEAL,Condition or scheduled inspection,,Verify against OEM model,ASSUMED
+DRY,DRY_BELT,Condition or scheduled inspection,,Verify against OEM model,ASSUMED

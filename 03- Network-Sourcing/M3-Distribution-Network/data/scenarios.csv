@@ -1,0 +1,7 @@
+scenario,fuel_index,demand_multiplier,plant_outage,dc_unavailable,commitment,provenance
+Base,1,1,,,0,ASSUMED
+Fuel +15%,1.15,1,,,0,ASSUMED
+Demand +20%,1,1.2,,,0,ASSUMED
+Lahore plant outage,1,1,P1,,0,ASSUMED
+Selected DC unavailable,1,1,,BASE,0,ASSUMED
+Freight commitment,1,1,,,1,ASSUMED

@@ -1,0 +1,20 @@
+node,name,type,latitude,longitude,monthly_capacity_pairs,status,provenance
+P1,Lahore Apparel area,Plant,31.41,74.24,5400,Modelled production allocation,ASSUMED
+P2,Faisalabad toll partner,Plant,31.45,73.13,2200,Speculative overflow,ASSUMED
+D0,Sheikhupura dispatch hub,DC,31.71,73.98,6200,Assumed as-is,ASSUMED
+D1,Lahore east,DC,31.53,74.36,4200,Speculative,ASSUMED
+D2,Multan,DC,30.2,71.47,4400,Speculative,ASSUMED
+D3,Karachi,DC,24.91,67.1,4600,Speculative,ASSUMED
+D4,Rawalpindi,DC,33.6,73.05,3900,Speculative,ASSUMED
+Z01,Lahore consolidation,Demand zone,31.61,74.34,,Assumed customer handoff,ASSUMED
+Z02,Faisalabad consolidation,Demand zone,31.42,73.08,,Assumed customer handoff,ASSUMED
+Z03,Multan consolidation,Demand zone,30.14,71.44,,Assumed customer handoff,ASSUMED
+Z04,Sialkot consolidation,Demand zone,32.49,74.53,,Assumed customer handoff,ASSUMED
+Z05,Islamabad consolidation,Demand zone,33.68,73.08,,Assumed customer handoff,ASSUMED
+Z06,Peshawar consolidation,Demand zone,34.01,71.58,,Assumed customer handoff,ASSUMED
+Z07,Sukkur consolidation,Demand zone,27.71,68.85,,Assumed customer handoff,ASSUMED
+Z08,Hyderabad consolidation,Demand zone,25.39,68.36,,Assumed customer handoff,ASSUMED
+Z09,Karachi export forwarder,Demand zone,24.86,67.02,,Assumed customer handoff,ASSUMED
+Z10,Port Qasim export forwarder,Demand zone,24.78,67.34,,Assumed customer handoff,ASSUMED
+U1,N-Denim Bhikki,Upstream fabric plant,31.63,73.88,,"Public site name, approximate pin; no finished-goods dispatch",REAL + ASSUMED
+I1,Karachi Port,Import gateway,24.84,66.99,,Context only: imported upstream inputs outside distribution model,ASSUMED

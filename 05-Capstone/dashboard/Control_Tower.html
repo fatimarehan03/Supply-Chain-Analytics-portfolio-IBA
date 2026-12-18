@@ -1,0 +1,6948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supply Chain Control Tower · Nishat Mills denim jeans · MGT-353 Capstone</title>
+<meta name="description" content="Integrated supply chain control tower: forecast, inventory, procurement, PO delay prediction, risk and ESG. Illustrative synthetic data.">
+<style>
+:root{color-scheme:light;
+ --page:#f6f7f9;--surface:#ffffff;--surface-2:#f1f3f6;--ink:#191919;--ink-2:#5c5c5c;--grid:#e7e7e7;--axis:#c2c2c2;--ring:rgba(11,11,11,.10);
+ --brand:#12355b;--brand-ink:#ffffff;--focus:#1b64be;
+ --s1:#257de0;--s2:#f47230;--s3:#00b894;--s1-soft:#cce3fd;
+ --good:#0aac23;--warn:#fbb315;--serious:#f18a59;--crit:#dc3c3d;--good-ink:#006c10;--crit-ink:#b3261e;
+ --band:rgba(37,125,224,.07)}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;
+ --page:#0b0b0b;--surface:#191919;--surface-2:#222;--ink:#efefef;--ink-2:#a3a3a3;--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.10);
+ --brand:#0f2742;--focus:#6aabf1;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s1-soft:#0f4a96;--good-ink:#53c556;--crit-ink:#eb6263;--band:rgba(51,140,237,.10)}}
+:root[data-theme="dark"]{color-scheme:dark;
+ --page:#0b0b0b;--surface:#191919;--surface-2:#222;--ink:#efefef;--ink-2:#a3a3a3;--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.10);
+ --brand:#0f2742;--focus:#6aabf1;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s1-soft:#0f4a96;--good-ink:#53c556;--crit-ink:#eb6263;--band:rgba(51,140,237,.10)}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--page);color:var(--ink)}
+a{color:var(--s1)} a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:8px 12px;z-index:10}.skip:focus{left:8px}
+header.top{background:var(--brand);color:var(--brand-ink);padding:18px 24px 0}
+.top .row{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.top h1{margin:0;font-size:22px;line-height:1.25}
+.top p{margin:4px 0 0;opacity:.85;font-size:13px}
+.top .tools{display:flex;gap:8px;align-items:center}
+.btn{font:inherit;font-size:13px;border:1px solid rgba(255,255,255,.35);background:transparent;color:inherit;border-radius:8px;padding:6px 10px;cursor:pointer}
+.disclosure{background:#fff4d6;color:#4a3700;font-size:13px;padding:6px 24px;border-bottom:1px solid #f0dca0}
+:root[data-theme="dark"] .disclosure{background:#3a2f10;color:#f6e2a6;border-color:#5a4a1a}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .disclosure{background:#3a2f10;color:#f6e2a6;border-color:#5a4a1a}}
+nav[role=tablist]{display:flex;gap:2px;overflow-x:auto;margin-top:14px}
+nav [role=tab]{font:inherit;font-size:14px;background:transparent;color:inherit;opacity:.8;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;white-space:nowrap}
+nav [role=tab][aria-selected=true]{opacity:1;border-color:#fff;font-weight:600}
+main{max-width:1320px;margin:0 auto;padding:20px 24px 48px}
+section[role=tabpanel]{display:none}section[role=tabpanel].on{display:block}
+h2{font-size:20px;margin:4px 0 4px}h3{font-size:15px;margin:0 0 2px}
+.lede{color:var(--ink-2);margin:0 0 16px;max-width:900px}
+.grid{display:grid;gap:14px}
+.k4{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:900px){.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.c2{grid-template-columns:repeat(auto-fit,minmax(440px,1fr))}
+.card{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:14px 16px}
+.card .sub{color:var(--ink-2);font-size:13px;margin:0 0 8px}
+.tile .lbl{font-size:13px;color:var(--ink-2)}
+.tile .val{font-size:26px;font-weight:650;margin:2px 0}
+.tile .note{font-size:12.5px;color:var(--ink-2)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 8px;background:var(--surface-2);color:var(--ink);white-space:nowrap}
+.pill i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.st-good i{background:var(--good)}.st-warn i{background:var(--warn)}.st-serious i{background:var(--serious)}.st-crit i{background:var(--crit)}.st-none i{background:var(--axis)}
+.issues{counter-reset:i;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.issues li{counter-increment:i;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.issues li:before{content:counter(i);width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700}
+.issues b{display:block}.issues span{color:var(--ink-2);font-size:13.5px}
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:stretch}
+.chain .step{background:var(--surface-2);border-radius:10px;padding:10px 12px;position:relative}
+.chain .step b{display:block;font-size:18px}.chain .step small{color:var(--ink-2);display:block;font-size:12px}
+.chain .step .t{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2)}
+.chart{width:100%;position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{fill:var(--ink-2);font-size:11px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);margin:4px 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.legend i.dash{background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 7px)!important;height:2px}
+#tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--ring);box-shadow:0 4px 16px rgba(0,0,0,.18);border-radius:8px;padding:7px 9px;font-size:12.5px;z-index:20;display:none;max-width:280px}
+#tip b{display:block;margin-bottom:2px}
+details.tv{margin-top:6px}details.tv summary{cursor:pointer;font-size:12.5px;color:var(--ink-2)}
+.tablewrap{overflow:auto;max-height:440px;border:1px solid var(--ring);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 9px;text-align:left;border-bottom:1px solid var(--grid);vertical-align:top}
+th{position:sticky;top:0;background:var(--surface-2);font-weight:600;z-index:1}
+th button{all:unset;cursor:pointer}th button:after{content:" ↕";color:var(--ink-2);font-size:11px}
+td{overflow-wrap:normal}.nw{white-space:nowrap}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:0 0 12px}
+.filters label{font-size:12.5px;color:var(--ink-2);display:grid;gap:3px}
+select,input[type=number]{font:inherit;font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--axis);background:var(--surface);color:var(--ink)}
+input[type=range]{width:220px;accent-color:var(--s1)}
+.callout{border-left:4px solid var(--s1);background:var(--surface-2);padding:10px 12px;border-radius:0 8px 8px 0;font-size:14px;margin:10px 0}
+.callout.warn{border-color:var(--serious)}
+.heat{display:grid;grid-template-columns:28px repeat(5,1fr);gap:3px;font-size:12px}
+.heat div{min-height:46px;border-radius:6px;display:flex;flex-wrap:wrap;gap:3px;align-content:center;justify-content:center;padding:3px}
+.heat .ax{background:none;color:var(--ink-2);min-height:auto}
+.heat .chip{background:var(--surface);color:var(--ink);border:1px solid var(--ring);border-radius:5px;padding:1px 5px;font-weight:600}
+.small{font-size:12.5px;color:var(--ink-2)}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:13.5px}.kv dt{color:var(--ink-2)}.kv dd{margin:0}
+footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);font-size:12.5px}
+@media (max-width:560px){.c2{grid-template-columns:1fr}main{padding:14px}.top h1{font-size:18px}}
+@media print{nav,.tools,.filters{display:none}section[role=tabpanel]{display:block;page-break-after:always}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to dashboard content</a>
+<header class="top">
+ <div class="row">
+  <div>
+   <h1>Supply Chain Control Tower</h1>
+   <p id="subtitle"></p>
+  </div>
+  <div class="tools">
+   <button class="btn" id="theme" type="button" aria-pressed="false">Dark mode</button>
+   <button class="btn" type="button" onclick="window.print()">Print / PDF</button>
+  </div>
+ </div>
+ <nav role="tablist" aria-label="Dashboard views">
+  <button role="tab" id="t-exec" aria-controls="p-exec" aria-selected="true">CEO overview</button>
+  <button role="tab" id="t-proc" aria-controls="p-proc" aria-selected="false" tabindex="-1">Procurement &amp; suppliers</button>
+  <button role="tab" id="t-inv" aria-controls="p-inv" aria-selected="false" tabindex="-1">Inventory &amp; demand</button>
+  <button role="tab" id="t-ml" aria-controls="p-ml" aria-selected="false" tabindex="-1">Predictive risk</button>
+  <button role="tab" id="t-scn" aria-controls="p-scn" aria-selected="false" tabindex="-1">Decision challenge</button>
+  <button role="tab" id="t-risk" aria-controls="p-risk" aria-selected="false" tabindex="-1">Risk &amp; ESG</button>
+  <button role="tab" id="t-about" aria-controls="p-about" aria-selected="false" tabindex="-1">Method &amp; data</button>
+ </nav>
+</header>
+<div class="disclosure" role="note"><strong>Illustrative model built from public information and synthetic data. Not company internal data.</strong> <span id="asof"></span></div>
+<main id="main" tabindex="-1">
+
+<section role="tabpanel" id="p-exec" aria-labelledby="t-exec" class="on">
+ <h2>Supply comes late, so the plan breaks before the forecast does</h2>
+ <p class="lede">A 60-second view of supply chain health for one jeans SKU. Read left to right: demand, stock, supply, risk, then the three actions at the bottom.</p>
+ <div class="grid k4" id="exec-tiles"></div>
+ <div class="grid c2" style="margin-top:14px">
+  <div class="card"><h3>What management should do this week</h3><p class="sub">Prescriptive layer: documented business rules fed by the model outputs. This is not mathematical optimisation.</p><ol class="issues" id="exec-issues"></ol></div>
+  <div class="card"><h3>How the modules connect</h3><p class="sub">Forecast demand sets material needs, needs set reorder points, reorder points drive POs, and the PO risk model warns which POs will miss production.</p><div class="chain" id="chain"></div></div>
+ </div>
+ <div class="grid c2" style="margin-top:14px">
+  <div class="card"><h3 id="exec-trend-title">Inventory value swings with each lot arrival</h3><p class="sub">PKR million, weekly closing value across garment raw-material and export finished-goods sites (Milestone 2 baseline policy).</p><div class="chart" id="exec-trend"></div></div>
+  <div class="card"><h3>Supply readiness is the weak link</h3><p class="sub">Monthly % of PO lines on time in full (to promise) and ready by the production need date.</p><div class="chart" id="exec-otif"></div></div>
+ </div>
+</section>
+
+<section role="tabpanel" id="p-proc" aria-labelledby="t-proc">
+ <h2>Money is not the problem; time is</h2>
+ <p class="lede">Prices hold close to contract. Late promises and QA holds cost production time, and invoices on hold build an overdue payables balance.</p>
+ <div class="filters"><label>Supplier origin<select id="f-origin"><option value="">All</option></select></label><label>Supplier segment<select id="f-seg"><option value="">All</option></select></label></div>
+ <div class="grid k4" id="proc-tiles"></div>
+ <div class="grid c2" style="margin-top:14px">
+  <div class="card"><h3>Committed vs invoiced spend by month</h3><p class="sub">PKR million by PO issue month. Committed excludes interunit denim transfers; invoiced is net of GST.</p><div class="chart" id="proc-spend"></div></div>
+  <div class="card"><h3>Direct material dominates external spend</h3><p class="sub">PKR million committed, by category, whole horizon.</p><div class="chart" id="proc-cat"></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>Supplier risk ranking</h3><p class="sub">Risk index = 50% late share (1 − OTIF) + 30% mean model-estimated miss risk + 20% quality rejection, scaled to 100. Click a column header to sort.</p><div class="tablewrap" id="proc-sup"></div></div>
+</section>
+
+<section role="tabpanel" id="p-inv" aria-labelledby="t-inv">
+ <h2>Most materials sit at or below their reorder point</h2>
+ <p class="lede">Inventory position (on hand + on order − backorders) compared with the proposed reorder point from Milestone 2. Items at or below it need a replenishment lot now.</p>
+ <div class="filters"><label>Material class<select id="f-cls"><option value="">All</option></select></label><label>Status<select id="f-status"><option value="">All</option></select></label></div>
+ <div class="grid k4" id="inv-tiles"></div>
+ <div class="grid c2" style="margin-top:14px">
+  <div class="card"><h3>Coverage of reorder point</h3><p class="sub">Inventory position ÷ reorder point. Below 1.0 means order now. Bars are capped at 3.0 for readability.</p><div class="chart" id="inv-cover"></div></div>
+  <div class="card"><h3>Demand vs forecast for the finished jeans SKU</h3><p class="sub">Pairs per week. Shaded weeks are the 12-week holdout; the dashed line is the forward forecast that drives material needs.</p><div class="chart" id="inv-demand"></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>Recommended replenishment</h3><p class="sub">Order whole lots until position clears the reorder point. Values in PKR at standard unit cost.</p><div class="tablewrap" id="inv-table"></div></div>
+</section>
+
+<section role="tabpanel" id="p-ml" aria-labelledby="t-ml">
+ <h2>Which purchase orders will miss production?</h2>
+ <p class="lede" id="ml-lede"></p>
+ <div class="grid k4" id="ml-tiles"></div>
+ <div class="grid c2" style="margin-top:14px">
+  <div class="card"><h3>Riskiest decile misses far more often</h3><p class="sub">Test months only. Share of PO lines that actually missed the need date, by model risk decile (10 = riskiest).</p><div class="chart" id="ml-lift"></div></div>
+  <div class="card"><h3>What the model relies on</h3><p class="sub">Permutation importance on the test months: drop in PR-AUC when a feature is shuffled.</p><div class="chart" id="ml-imp"></div></div>
+ </div>
+ <div class="grid c2" style="margin-top:14px">
+  <div class="card"><h3>Model comparison on unseen months</h3><p class="sub">Threshold chosen on the last three training months to reach about 80% recall, then fixed.</p><div class="tablewrap" id="ml-comp"></div><div class="callout" id="ml-read"></div></div>
+  <div class="card"><h3>Model card</h3><dl class="kv" id="ml-card"></dl></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>Open PO lines today: expedite list</h3><p class="sub" id="reg-sub"></p><div class="tablewrap" id="reg-open"></div></div>
+ <div class="card" style="margin-top:14px"><h3>Early-warning register (back-test)</h3><p class="sub" id="ew-sub"></p>
+  <div class="filters"><label>Risk band<select id="f-band"><option value="">All</option><option>High</option><option>Medium</option><option>Low</option></select></label><label>Criticality<select id="f-crit"><option value="">All</option><option>High</option><option>Medium</option><option>Low</option></select></label></div>
+  <div class="tablewrap" id="ew-table"></div></div>
+</section>
+
+<section role="tabpanel" id="p-scn" aria-labelledby="t-scn">
+ <h2>Executive decision challenge</h2>
+ <p class="lede">Move the sliders to recompute reorder points for every raw material from the Milestone 2 parameters: ROP = d̄·L + z·√(L·σd² + d̄²·σL²). The table shows which items flip into "order now" and the extra stock value required.</p>
+ <div class="card">
+  <div class="filters">
+   <label for="s-dem">Demand change: <b id="v-dem">+20%</b><input type="range" id="s-dem" min="-30" max="40" step="5" value="20"></label>
+   <label for="s-lt">Supplier lead time added: <b id="v-lt">+7 days</b><input type="range" id="s-lt" min="0" max="21" step="1" value="7"></label>
+   <label for="s-cut">Inventory reduction target: <b id="v-cut">10%</b><input type="range" id="s-cut" min="0" max="30" step="5" value="10"></label>
+   <button class="btn" type="button" id="s-reset" style="color:var(--ink);border-color:var(--axis)">Reset to base</button>
+  </div>
+  <div class="grid k4" id="scn-tiles" aria-live="polite"></div>
+  <div class="callout" id="scn-read" aria-live="polite"></div>
+ </div>
+ <div class="grid c2" style="margin-top:14px">
+  <div class="card"><h3>Items affected</h3><p class="sub">Raw materials sorted by the change in reorder point value.</p><div class="tablewrap" id="scn-table"></div></div>
+  <div class="card"><h3>Pre-computed challenge scenarios</h3><p class="sub">Also saved as outputs/decision_challenge_scenarios.csv.</p><div class="tablewrap" id="scn-static"></div>
+   <p class="small">Network scenarios (fuel +15%, plant outage, DC closure) are in Milestone 3; supplier failure, FX +15% and defect scenarios are in Milestone 4.</p></div>
+ </div>
+</section>
+
+<section role="tabpanel" id="p-risk" aria-labelledby="t-risk">
+ <h2>Risk and sustainability</h2>
+ <p class="lede">Enterprise supply chain risks scored likelihood × impact (1–5 each) with the evidence behind each score, plus ESG indicators derived from the same data. Where data does not exist, the indicator is marked as a gap instead of being invented.</p>
+ <div class="grid c2">
+  <div class="card"><h3>Risk heat map</h3><p class="sub">Rows: likelihood (5 = almost certain). Columns: impact (5 = severe). Chips are risk IDs from the register.</p><div class="heat" id="heat" role="img"></div></div>
+  <div class="card"><h3>ESG indicators</h3><p class="sub">Emission factors and pair weight are assumptions with stated ranges; see 04-risk-esg.</p><div class="tablewrap" id="esg"></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>Risk register</h3><div class="tablewrap" id="risk-table"></div></div>
+</section>
+
+<section role="tabpanel" id="p-about" aria-labelledby="t-about">
+ <h2>Method, data and limitations</h2>
+ <div class="grid c2">
+  <div class="card"><h3>Data lineage</h3><div id="lineage" class="small"></div></div>
+  <div class="card"><h3>KPI definitions</h3><div class="tablewrap" id="kpidefs"></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>Limitations</h3><ul id="limits" class="small"></ul></div>
+</section>
+</main>
+<footer id="foot"></footer>
+<div id="tip" role="tooltip"></div>
+<script id="data" type="application/json">{
+ "disclosure": "Illustrative model built from public information and synthetic data. Not company internal data.",
+ "as_of": "31 Oct 2026",
+ "seed": 42,
+ "company": "Nishat Mills Limited (PSX: NML)",
+ "sku": "NML-MJ-IND-ST-W32L32",
+ "product": "Men's 100% cotton indigo denim jeans, straight fit, W32 x L32",
+ "forecast": {
+  "series": [
+   {
+    "week": "2024-10-07",
+    "actual": 515,
+    "prior_forecast": 540,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2024-10-14",
+    "actual": 740,
+    "prior_forecast": 528,
+    "promo": 1,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2024-10-21",
+    "actual": 791,
+    "prior_forecast": 626,
+    "promo": 1,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2024-10-28",
+    "actual": 426,
+    "prior_forecast": 676,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2024-11-04",
+    "actual": 886,
+    "prior_forecast": 610,
+    "promo": 1,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2024-11-11",
+    "actual": 563,
+    "prior_forecast": 696,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2024-11-18",
+    "actual": 552,
+    "prior_forecast": 652,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2024-11-25",
+    "actual": 471,
+    "prior_forecast": 592,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2024-12-02",
+    "actual": 747,
+    "prior_forecast": 603,
+    "promo": 1,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2024-12-09",
+    "actual": 786,
+    "prior_forecast": 568,
+    "promo": 1,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2024-12-16",
+    "actual": 590,
+    "prior_forecast": 624,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2024-12-23",
+    "actual": 595,
+    "prior_forecast": 634,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2024-12-30",
+    "actual": 713,
+    "prior_forecast": 664,
+    "promo": 1,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-01-06",
+    "actual": 537,
+    "prior_forecast": 656,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-01-13",
+    "actual": 744,
+    "prior_forecast": 594,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-01-20",
+    "actual": 987,
+    "prior_forecast": 687,
+    "promo": 1,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-01-27",
+    "actual": 762,
+    "prior_forecast": 772,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-02-03",
+    "actual": 717,
+    "prior_forecast": 770,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-02-10",
+    "actual": 847,
+    "prior_forecast": 801,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-02-17",
+    "actual": 644,
+    "prior_forecast": 730,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-02-24",
+    "actual": 467,
+    "prior_forecast": 665,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-03-03",
+    "actual": 659,
+    "prior_forecast": 612,
+    "promo": 1,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-03-10",
+    "actual": 464,
+    "prior_forecast": 618,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": "Competitor secured a scheduled reorder"
+   },
+   {
+    "week": "2025-03-17",
+    "actual": 507,
+    "prior_forecast": 544,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-03-24",
+    "actual": 527,
+    "prior_forecast": 509,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-03-31",
+    "actual": 634,
+    "prior_forecast": 552,
+    "promo": 1,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-04-07",
+    "actual": 576,
+    "prior_forecast": 539,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-04-14",
+    "actual": 432,
+    "prior_forecast": 560,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-04-21",
+    "actual": 601,
+    "prior_forecast": 534,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-04-28",
+    "actual": 653,
+    "prior_forecast": 546,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-05-05",
+    "actual": 603,
+    "prior_forecast": 550,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-05-12",
+    "actual": 616,
+    "prior_forecast": 557,
+    "promo": 1,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-05-19",
+    "actual": 631,
+    "prior_forecast": 603,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-05-26",
+    "actual": 565,
+    "prior_forecast": 611,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-06-02",
+    "actual": 711,
+    "prior_forecast": 589,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-06-09",
+    "actual": 508,
+    "prior_forecast": 616,
+    "promo": 0,
+    "event": 0,
+    "stockout": 1,
+    "note": ""
+   },
+   {
+    "week": "2025-06-16",
+    "actual": 588,
+    "prior_forecast": 589,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-06-23",
+    "actual": 587,
+    "prior_forecast": 578,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-06-30",
+    "actual": 578,
+    "prior_forecast": 584,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-07-07",
+    "actual": 641,
+    "prior_forecast": 550,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-07-14",
+    "actual": 680,
+    "prior_forecast": 584,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-07-21",
+    "actual": 573,
+    "prior_forecast": 606,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-07-28",
+    "actual": 526,
+    "prior_forecast": 603,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-08-04",
+    "actual": 848,
+    "prior_forecast": 645,
+    "promo": 1,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-08-11",
+    "actual": 620,
+    "prior_forecast": 683,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-08-18",
+    "actual": 811,
+    "prior_forecast": 654,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-08-25",
+    "actual": 698,
+    "prior_forecast": 700,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-09-01",
+    "actual": 577,
+    "prior_forecast": 646,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-09-08",
+    "actual": 562,
+    "prior_forecast": 599,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-09-15",
+    "actual": 460,
+    "prior_forecast": 606,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-09-22",
+    "actual": 493,
+    "prior_forecast": 538,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-09-29",
+    "actual": 387,
+    "prior_forecast": 508,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-10-06",
+    "actual": 648,
+    "prior_forecast": 460,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-10-13",
+    "actual": 822,
+    "prior_forecast": 510,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": "Buyer brought a bulk order forward"
+   },
+   {
+    "week": "2025-10-20",
+    "actual": 597,
+    "prior_forecast": 594,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-10-27",
+    "actual": 552,
+    "prior_forecast": 612,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-11-03",
+    "actual": 588,
+    "prior_forecast": 647,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-11-10",
+    "actual": 741,
+    "prior_forecast": 625,
+    "promo": 1,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-11-17",
+    "actual": 823,
+    "prior_forecast": 604,
+    "promo": 1,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-11-24",
+    "actual": 660,
+    "prior_forecast": 661,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-12-01",
+    "actual": 607,
+    "prior_forecast": 688,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-12-08",
+    "actual": 441,
+    "prior_forecast": 693,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-12-15",
+    "actual": 690,
+    "prior_forecast": 618,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-12-22",
+    "actual": 786,
+    "prior_forecast": 584,
+    "promo": 1,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2025-12-29",
+    "actual": 395,
+    "prior_forecast": 616,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-01-05",
+    "actual": 458,
+    "prior_forecast": 563,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-01-12",
+    "actual": 581,
+    "prior_forecast": 567,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-01-19",
+    "actual": 638,
+    "prior_forecast": 595,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-01-26",
+    "actual": 740,
+    "prior_forecast": 544,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-02-02",
+    "actual": 904,
+    "prior_forecast": 617,
+    "promo": 1,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-02-09",
+    "actual": 892,
+    "prior_forecast": 714,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-02-16",
+    "actual": 667,
+    "prior_forecast": 696,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-02-23",
+    "actual": 546,
+    "prior_forecast": 724,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-03-02",
+    "actual": 473,
+    "prior_forecast": 696,
+    "promo": 0,
+    "event": 1,
+    "stockout": 1,
+    "note": ""
+   },
+   {
+    "week": "2026-03-09",
+    "actual": 596,
+    "prior_forecast": 609,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-03-16",
+    "actual": 548,
+    "prior_forecast": 556,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-03-23",
+    "actual": 749,
+    "prior_forecast": 526,
+    "promo": 1,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-03-30",
+    "actual": 571,
+    "prior_forecast": 604,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-04-06",
+    "actual": 670,
+    "prior_forecast": 622,
+    "promo": 1,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-04-13",
+    "actual": 592,
+    "prior_forecast": 634,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-04-20",
+    "actual": 833,
+    "prior_forecast": 638,
+    "promo": 1,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-04-27",
+    "actual": 729,
+    "prior_forecast": 652,
+    "promo": 1,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-05-04",
+    "actual": 628,
+    "prior_forecast": 691,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-05-11",
+    "actual": 714,
+    "prior_forecast": 680,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-05-18",
+    "actual": 806,
+    "prior_forecast": 711,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-05-25",
+    "actual": 683,
+    "prior_forecast": 704,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-06-01",
+    "actual": 641,
+    "prior_forecast": 693,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-06-08",
+    "actual": 673,
+    "prior_forecast": 696,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-06-15",
+    "actual": 705,
+    "prior_forecast": 686,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-06-22",
+    "actual": 822,
+    "prior_forecast": 660,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-06-29",
+    "actual": 869,
+    "prior_forecast": 695,
+    "promo": 1,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-07-06",
+    "actual": 614,
+    "prior_forecast": 752,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-07-13",
+    "actual": 839,
+    "prior_forecast": 738,
+    "promo": 1,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-07-20",
+    "actual": 614,
+    "prior_forecast": 771,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-07-27",
+    "actual": 586,
+    "prior_forecast": 719,
+    "promo": 0,
+    "event": 0,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-08-03",
+    "actual": 681,
+    "prior_forecast": 703,
+    "promo": 1,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-08-10",
+    "actual": 767,
+    "prior_forecast": 706,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-08-17",
+    "actual": 802,
+    "prior_forecast": 674,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-08-24",
+    "actual": 550,
+    "prior_forecast": 708,
+    "promo": 0,
+    "event": 1,
+    "stockout": 1,
+    "note": "Denim shade lot shortfall constrained bookings"
+   },
+   {
+    "week": "2026-08-31",
+    "actual": 918,
+    "prior_forecast": 602,
+    "promo": 1,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-09-07",
+    "actual": 796,
+    "prior_forecast": 682,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-09-14",
+    "actual": 369,
+    "prior_forecast": 710,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": "Buyer postponed a bulk booking"
+   },
+   {
+    "week": "2026-09-21",
+    "actual": 737,
+    "prior_forecast": 622,
+    "promo": 1,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   },
+   {
+    "week": "2026-09-28",
+    "actual": 621,
+    "prior_forecast": 690,
+    "promo": 0,
+    "event": 1,
+    "stockout": 0,
+    "note": ""
+   }
+  ],
+  "holdout": [
+   {
+    "week": "2026-07-13",
+    "actual": 839,
+    "forecast": 700.0
+   },
+   {
+    "week": "2026-07-20",
+    "actual": 614,
+    "forecast": 700.0
+   },
+   {
+    "week": "2026-07-27",
+    "actual": 586,
+    "forecast": 700.0
+   },
+   {
+    "week": "2026-08-03",
+    "actual": 681,
+    "forecast": 700.0
+   },
+   {
+    "week": "2026-08-10",
+    "actual": 767,
+    "forecast": 700.0
+   },
+   {
+    "week": "2026-08-17",
+    "actual": 802,
+    "forecast": 700.0
+   },
+   {
+    "week": "2026-08-24",
+    "actual": 550,
+    "forecast": 700.0
+   },
+   {
+    "week": "2026-08-31",
+    "actual": 918,
+    "forecast": 700.0
+   },
+   {
+    "week": "2026-09-07",
+    "actual": 796,
+    "forecast": 700.0
+   },
+   {
+    "week": "2026-09-14",
+    "actual": 369,
+    "forecast": 700.0
+   },
+   {
+    "week": "2026-09-21",
+    "actual": 737,
+    "forecast": 700.0
+   },
+   {
+    "week": "2026-09-28",
+    "actual": 621,
+    "forecast": 700.0
+   }
+  ],
+  "forward": [
+   {
+    "week": "2026-10-05",
+    "forecast": 636.0
+   },
+   {
+    "week": "2026-10-12",
+    "forecast": 636.0
+   },
+   {
+    "week": "2026-10-19",
+    "forecast": 636.0
+   },
+   {
+    "week": "2026-10-26",
+    "forecast": 636.0
+   },
+   {
+    "week": "2026-11-02",
+    "forecast": 636.0
+   },
+   {
+    "week": "2026-11-09",
+    "forecast": 636.0
+   },
+   {
+    "week": "2026-11-16",
+    "forecast": 636.0
+   },
+   {
+    "week": "2026-11-23",
+    "forecast": 636.0
+   },
+   {
+    "week": "2026-11-30",
+    "forecast": 636.0
+   },
+   {
+    "week": "2026-12-07",
+    "forecast": 636.0
+   },
+   {
+    "week": "2026-12-14",
+    "forecast": 636.0
+   },
+   {
+    "week": "2026-12-21",
+    "forecast": 636.0
+   }
+  ],
+  "metrics": {
+   "method": "SES alpha 0.6 (fitted on first 92 weeks)",
+   "holdout_weeks": 12,
+   "MAD": 119.8,
+   "MAPE_pct": 20.4,
+   "WAPE_pct": 17.4,
+   "RMSE": 144.7,
+   "bias": -10.1,
+   "tracking_signal": -1.02,
+   "accuracy_pct": 82.6,
+   "historical_forecast_WAPE_pct": 16.6
+  },
+  "train_end": "2026-07-06",
+  "weekly_forecast_pairs": 636.0,
+  "horizon_weeks": 12
+ },
+ "chain": {
+  "weekly_forecast_pairs": 636.0,
+  "denim_m_per_pair": 1.465,
+  "denim_weekly_m": 932.0,
+  "m2_denim_daily_m": 180.0,
+  "materials_reorder": 19,
+  "reorder_value": 1370700.0,
+  "open_po_lines": 26,
+  "high_risk": 26,
+  "ready_by_need_pct": 48.5
+ },
+ "exec": {
+  "committed_m": 1517.0,
+  "invoiced_m": 1500.8,
+  "paid_m": 1610.1,
+  "ap_open_m": 154.9,
+  "overdue_m": 60.3,
+  "otif": 51.2,
+  "ready_by_need": 48.5,
+  "inventory_value_m": 1.3,
+  "inventory_trend": [
+   {
+    "week": "2024-10-06",
+    "value": 5.9
+   },
+   {
+    "week": "2024-10-13",
+    "value": 4.99
+   },
+   {
+    "week": "2024-10-20",
+    "value": 3.67
+   },
+   {
+    "week": "2024-10-27",
+    "value": 2.27
+   },
+   {
+    "week": "2024-11-03",
+    "value": 1.59
+   },
+   {
+    "week": "2024-11-10",
+    "value": 0.58
+   },
+   {
+    "week": "2024-11-17",
+    "value": 3.72
+   },
+   {
+    "week": "2024-11-24",
+    "value": 3.53
+   },
+   {
+    "week": "2024-12-01",
+    "value": 2.71
+   },
+   {
+    "week": "2024-12-08",
+    "value": 1.52
+   },
+   {
+    "week": "2024-12-15",
+    "value": 0.71
+   },
+   {
+    "week": "2024-12-22",
+    "value": 3.63
+   },
+   {
+    "week": "2024-12-29",
+    "value": 3.35
+   },
+   {
+    "week": "2025-01-05",
+    "value": 2.59
+   },
+   {
+    "week": "2025-01-12",
+    "value": 1.81
+   },
+   {
+    "week": "2025-01-19",
+    "value": 0.59
+   },
+   {
+    "week": "2025-01-26",
+    "value": 0.64
+   },
+   {
+    "week": "2025-02-02",
+    "value": 2.84
+   },
+   {
+    "week": "2025-02-09",
+    "value": 2.53
+   },
+   {
+    "week": "2025-02-16",
+    "value": 1.49
+   },
+   {
+    "week": "2025-02-23",
+    "value": 0.56
+   },
+   {
+    "week": "2025-03-02",
+    "value": 0.67
+   },
+   {
+    "week": "2025-03-09",
+    "value": 2.32
+   },
+   {
+    "week": "2025-03-16",
+    "value": 2.82
+   },
+   {
+    "week": "2025-03-23",
+    "value": 2.09
+   },
+   {
+    "week": "2025-03-30",
+    "value": 1.44
+   },
+   {
+    "week": "2025-04-06",
+    "value": 0.53
+   },
+   {
+    "week": "2025-04-13",
+    "value": 3.02
+   },
+   {
+    "week": "2025-04-20",
+    "value": 2.93
+   },
+   {
+    "week": "2025-04-27",
+    "value": 1.87
+   },
+   {
+    "week": "2025-05-04",
+    "value": 0.91
+   },
+   {
+    "week": "2025-05-11",
+    "value": 3.37
+   },
+   {
+    "week": "2025-05-18",
+    "value": 2.87
+   },
+   {
+    "week": "2025-05-25",
+    "value": 2.86
+   },
+   {
+    "week": "2025-06-01",
+    "value": 1.9
+   },
+   {
+    "week": "2025-06-08",
+    "value": 1.06
+   },
+   {
+    "week": "2025-06-15",
+    "value": 0.57
+   },
+   {
+    "week": "2025-06-22",
+    "value": 3.01
+   },
+   {
+    "week": "2025-06-29",
+    "value": 2.99
+   },
+   {
+    "week": "2025-07-06",
+    "value": 2.76
+   },
+   {
+    "week": "2025-07-13",
+    "value": 1.68
+   },
+   {
+    "week": "2025-07-20",
+    "value": 0.72
+   },
+   {
+    "week": "2025-07-27",
+    "value": 3.2
+   },
+   {
+    "week": "2025-08-03",
+    "value": 2.6
+   },
+   {
+    "week": "2025-08-10",
+    "value": 2.16
+   },
+   {
+    "week": "2025-08-17",
+    "value": 1.4
+   },
+   {
+    "week": "2025-08-24",
+    "value": 0.53
+   },
+   {
+    "week": "2025-08-31",
+    "value": 3.0
+   },
+   {
+    "week": "2025-09-07",
+    "value": 2.95
+   },
+   {
+    "week": "2025-09-14",
+    "value": 2.48
+   },
+   {
+    "week": "2025-09-21",
+    "value": 1.75
+   },
+   {
+    "week": "2025-09-28",
+    "value": 1.01
+   },
+   {
+    "week": "2025-10-05",
+    "value": 3.85
+   },
+   {
+    "week": "2025-10-12",
+    "value": 2.73
+   },
+   {
+    "week": "2025-10-19",
+    "value": 2.18
+   },
+   {
+    "week": "2025-10-26",
+    "value": 1.52
+   },
+   {
+    "week": "2025-11-02",
+    "value": 0.5
+   },
+   {
+    "week": "2025-11-09",
+    "value": 3.59
+   },
+   {
+    "week": "2025-11-16",
+    "value": 2.4
+   },
+   {
+    "week": "2025-11-23",
+    "value": 1.18
+   },
+   {
+    "week": "2025-11-30",
+    "value": 0.69
+   },
+   {
+    "week": "2025-12-07",
+    "value": 3.01
+   },
+   {
+    "week": "2025-12-14",
+    "value": 2.83
+   },
+   {
+    "week": "2025-12-21",
+    "value": 2.06
+   },
+   {
+    "week": "2025-12-28",
+    "value": 0.91
+   },
+   {
+    "week": "2026-01-04",
+    "value": 0.65
+   },
+   {
+    "week": "2026-01-11",
+    "value": 3.51
+   },
+   {
+    "week": "2026-01-18",
+    "value": 2.77
+   },
+   {
+    "week": "2026-01-25",
+    "value": 1.92
+   },
+   {
+    "week": "2026-02-01",
+    "value": 1.2
+   },
+   {
+    "week": "2026-02-08",
+    "value": 3.76
+   },
+   {
+    "week": "2026-02-15",
+    "value": 2.88
+   },
+   {
+    "week": "2026-02-22",
+    "value": 2.45
+   },
+   {
+    "week": "2026-03-01",
+    "value": 2.28
+   },
+   {
+    "week": "2026-03-08",
+    "value": 1.49
+   },
+   {
+    "week": "2026-03-15",
+    "value": 3.77
+   },
+   {
+    "week": "2026-03-22",
+    "value": 3.11
+   },
+   {
+    "week": "2026-03-29",
+    "value": 2.21
+   },
+   {
+    "week": "2026-04-05",
+    "value": 2.14
+   },
+   {
+    "week": "2026-04-12",
+    "value": 1.16
+   },
+   {
+    "week": "2026-04-19",
+    "value": 2.61
+   },
+   {
+    "week": "2026-04-26",
+    "value": 2.74
+   },
+   {
+    "week": "2026-05-03",
+    "value": 2.26
+   },
+   {
+    "week": "2026-05-10",
+    "value": 1.84
+   },
+   {
+    "week": "2026-05-17",
+    "value": 0.76
+   },
+   {
+    "week": "2026-05-24",
+    "value": 3.48
+   },
+   {
+    "week": "2026-05-31",
+    "value": 2.9
+   },
+   {
+    "week": "2026-06-07",
+    "value": 2.2
+   },
+   {
+    "week": "2026-06-14",
+    "value": 2.08
+   },
+   {
+    "week": "2026-06-21",
+    "value": 1.02
+   },
+   {
+    "week": "2026-06-28",
+    "value": 0.71
+   },
+   {
+    "week": "2026-07-05",
+    "value": 2.86
+   },
+   {
+    "week": "2026-07-12",
+    "value": 2.67
+   },
+   {
+    "week": "2026-07-19",
+    "value": 1.95
+   },
+   {
+    "week": "2026-07-26",
+    "value": 1.13
+   },
+   {
+    "week": "2026-08-02",
+    "value": 3.81
+   },
+   {
+    "week": "2026-08-09",
+    "value": 3.08
+   },
+   {
+    "week": "2026-08-16",
+    "value": 2.09
+   },
+   {
+    "week": "2026-08-23",
+    "value": 2.2
+   },
+   {
+    "week": "2026-08-30",
+    "value": 1.71
+   },
+   {
+    "week": "2026-09-06",
+    "value": 0.48
+   },
+   {
+    "week": "2026-09-13",
+    "value": 3.43
+   },
+   {
+    "week": "2026-09-20",
+    "value": 2.96
+   },
+   {
+    "week": "2026-09-27",
+    "value": 1.91
+   },
+   {
+    "week": "2026-10-04",
+    "value": 1.3
+   }
+  ],
+  "fill_rate_baseline": 66.9,
+  "fill_rate_improved": 98.7,
+  "forecast_accuracy": 82.6,
+  "reorder_items": 19,
+  "high_risk_pos": 26,
+  "open_lines": 26,
+  "missed_discount_m": 0.33,
+  "leakage_m": 1.21
+ },
+ "procurement": {
+  "kpi": {
+   "committed_PKR": 1516950925.45,
+   "invoiced_net_PKR": 1500833222.88,
+   "paid_PKR": 1610131450.96,
+   "ap_open_PKR": 154904668.03,
+   "overdue_PKR": 60291139.68,
+   "otif_pct": 51.17,
+   "ready_by_need_pct": 48.46,
+   "pr_to_po_days": 11.02,
+   "rfq_to_award_days": 3.56,
+   "ppv_PKR": -737046.44,
+   "realized_savings_PKR": 42311052.41,
+   "negotiated_savings_PKR": 44214056.04,
+   "leakage_PKR": 1212252.07,
+   "missed_discount_PKR": 327727.66,
+   "open_lines": 26,
+   "open_ncr": 17,
+   "invoice_mismatches_open": 302,
+   "competitive_share_pct": 35.0,
+   "lines": 10000,
+   "hhi": 1771.21,
+   "top3_share_pct": 61.81
+  },
+  "monthly": [
+   {
+    "month": "2024-10",
+    "committed_m": 13.06,
+    "invoiced_m": 13.0,
+    "otif": 46.3,
+    "ready": 63.0,
+    "pr_to_po": 10.0,
+    "lines": 108
+   },
+   {
+    "month": "2024-11",
+    "committed_m": 69.2,
+    "invoiced_m": 69.04,
+    "otif": 47.8,
+    "ready": 43.6,
+    "pr_to_po": 11.0,
+    "lines": 427
+   },
+   {
+    "month": "2024-12",
+    "committed_m": 72.11,
+    "invoiced_m": 72.23,
+    "otif": 48.3,
+    "ready": 47.1,
+    "pr_to_po": 11.1,
+    "lines": 414
+   },
+   {
+    "month": "2025-01",
+    "committed_m": 60.37,
+    "invoiced_m": 60.41,
+    "otif": 52.5,
+    "ready": 49.6,
+    "pr_to_po": 10.9,
+    "lines": 419
+   },
+   {
+    "month": "2025-02",
+    "committed_m": 69.33,
+    "invoiced_m": 69.04,
+    "otif": 49.6,
+    "ready": 47.8,
+    "pr_to_po": 10.9,
+    "lines": 423
+   },
+   {
+    "month": "2025-03",
+    "committed_m": 51.29,
+    "invoiced_m": 51.41,
+    "otif": 53.2,
+    "ready": 49.2,
+    "pr_to_po": 11.2,
+    "lines": 417
+   },
+   {
+    "month": "2025-04",
+    "committed_m": 57.32,
+    "invoiced_m": 57.29,
+    "otif": 51.1,
+    "ready": 48.7,
+    "pr_to_po": 10.9,
+    "lines": 423
+   },
+   {
+    "month": "2025-05",
+    "committed_m": 69.52,
+    "invoiced_m": 69.87,
+    "otif": 53.4,
+    "ready": 52.0,
+    "pr_to_po": 10.9,
+    "lines": 408
+   },
+   {
+    "month": "2025-06",
+    "committed_m": 64.11,
+    "invoiced_m": 64.15,
+    "otif": 50.7,
+    "ready": 49.3,
+    "pr_to_po": 10.9,
+    "lines": 418
+   },
+   {
+    "month": "2025-07",
+    "committed_m": 51.26,
+    "invoiced_m": 51.26,
+    "otif": 50.5,
+    "ready": 51.4,
+    "pr_to_po": 11.2,
+    "lines": 420
+   },
+   {
+    "month": "2025-08",
+    "committed_m": 41.24,
+    "invoiced_m": 41.11,
+    "otif": 51.1,
+    "ready": 49.6,
+    "pr_to_po": 11.1,
+    "lines": 411
+   },
+   {
+    "month": "2025-09",
+    "committed_m": 50.59,
+    "invoiced_m": 50.67,
+    "otif": 48.8,
+    "ready": 47.4,
+    "pr_to_po": 11.2,
+    "lines": 428
+   },
+   {
+    "month": "2025-10",
+    "committed_m": 49.71,
+    "invoiced_m": 49.15,
+    "otif": 54.2,
+    "ready": 50.2,
+    "pr_to_po": 11.3,
+    "lines": 428
+   },
+   {
+    "month": "2025-11",
+    "committed_m": 50.94,
+    "invoiced_m": 51.05,
+    "otif": 50.7,
+    "ready": 50.7,
+    "pr_to_po": 10.9,
+    "lines": 402
+   },
+   {
+    "month": "2025-12",
+    "committed_m": 55.19,
+    "invoiced_m": 55.37,
+    "otif": 53.4,
+    "ready": 48.0,
+    "pr_to_po": 10.9,
+    "lines": 429
+   },
+   {
+    "month": "2026-01",
+    "committed_m": 82.06,
+    "invoiced_m": 81.92,
+    "otif": 53.5,
+    "ready": 50.4,
+    "pr_to_po": 11.0,
+    "lines": 417
+   },
+   {
+    "month": "2026-02",
+    "committed_m": 70.81,
+    "invoiced_m": 69.83,
+    "otif": 56.3,
+    "ready": 49.3,
+    "pr_to_po": 11.0,
+    "lines": 412
+   },
+   {
+    "month": "2026-03",
+    "committed_m": 71.32,
+    "invoiced_m": 71.16,
+    "otif": 52.8,
+    "ready": 47.4,
+    "pr_to_po": 11.0,
+    "lines": 409
+   },
+   {
+    "month": "2026-04",
+    "committed_m": 55.81,
+    "invoiced_m": 55.94,
+    "otif": 49.3,
+    "ready": 42.4,
+    "pr_to_po": 11.2,
+    "lines": 434
+   },
+   {
+    "month": "2026-05",
+    "committed_m": 77.4,
+    "invoiced_m": 76.52,
+    "otif": 50.2,
+    "ready": 47.3,
+    "pr_to_po": 10.9,
+    "lines": 406
+   },
+   {
+    "month": "2026-06",
+    "committed_m": 71.28,
+    "invoiced_m": 70.85,
+    "otif": 51.2,
+    "ready": 47.0,
+    "pr_to_po": 11.0,
+    "lines": 406
+   },
+   {
+    "month": "2026-07",
+    "committed_m": 87.88,
+    "invoiced_m": 87.94,
+    "otif": 51.4,
+    "ready": 45.9,
+    "pr_to_po": 10.9,
+    "lines": 407
+   },
+   {
+    "month": "2026-08",
+    "committed_m": 83.68,
+    "invoiced_m": 83.57,
+    "otif": 50.5,
+    "ready": 50.5,
+    "pr_to_po": 11.1,
+    "lines": 434
+   },
+   {
+    "month": "2026-09",
+    "committed_m": 49.25,
+    "invoiced_m": 49.1,
+    "otif": 51.4,
+    "ready": 50.4,
+    "pr_to_po": 11.2,
+    "lines": 405
+   },
+   {
+    "month": "2026-10",
+    "committed_m": 42.21,
+    "invoiced_m": 28.94,
+    "otif": 45.7,
+    "ready": 42.7,
+    "pr_to_po": 11.2,
+    "lines": 295
+   }
+  ],
+  "by_category": [
+   {
+    "category": "Direct material",
+    "value_m": 860.82
+   },
+   {
+    "category": "Direct trim",
+    "value_m": 514.99
+   },
+   {
+    "category": "Packaging",
+    "value_m": 87.11
+   },
+   {
+    "category": "Outsourced service",
+    "value_m": 31.79
+   },
+   {
+    "category": "Process consumable",
+    "value_m": 14.77
+   },
+   {
+    "category": "MRO spare",
+    "value_m": 6.56
+   },
+   {
+    "category": "MRO consumable",
+    "value_m": 0.92
+   }
+  ],
+  "suppliers": [
+   {
+    "id": "S-MRO-A",
+    "name": "Mro source A",
+    "origin": "Local",
+    "segment": "Critical supply",
+    "lines": 338,
+    "otif": 50.9,
+    "quality": 94.52,
+    "spend_share": 0.28,
+    "spend_m": 4.31,
+    "overdue_m": 0.37,
+    "open_ncr": 0,
+    "model_risk": 53.9,
+    "risk_index": 51.7
+   },
+   {
+    "id": "S-FREIGHT-B",
+    "name": "Freight source B",
+    "origin": "Local",
+    "segment": "Routine",
+    "lines": 51,
+    "otif": 50.0,
+    "quality": 98.93,
+    "spend_share": 0.76,
+    "spend_m": 11.58,
+    "overdue_m": 0.31,
+    "open_ncr": 0,
+    "model_risk": 71.9,
+    "risk_index": 48.7
+   },
+   {
+    "id": "S-METAL-C",
+    "name": "Metal source C",
+    "origin": "Import",
+    "segment": "Critical supply",
+    "lines": 232,
+    "otif": 52.0,
+    "quality": 99.55,
+    "spend_share": 3.42,
+    "spend_m": 51.91,
+    "overdue_m": 1.64,
+    "open_ncr": 0,
+    "model_risk": 75.2,
+    "risk_index": 47.5
+   },
+   {
+    "id": "S-CHEM-C",
+    "name": "Chem source C",
+    "origin": "Import",
+    "segment": "Routine",
+    "lines": 173,
+    "otif": 54.7,
+    "quality": 99.43,
+    "spend_share": 0.16,
+    "spend_m": 2.47,
+    "overdue_m": 0.09,
+    "open_ncr": 0,
+    "model_risk": 76.4,
+    "risk_index": 46.8
+   },
+   {
+    "id": "S-MRO-C",
+    "name": "Mro source C",
+    "origin": "Import",
+    "segment": "Critical supply",
+    "lines": 91,
+    "otif": 68.1,
+    "quality": 95.88,
+    "spend_share": 0.07,
+    "spend_m": 1.14,
+    "overdue_m": 0.03,
+    "open_ncr": 0,
+    "model_risk": 72.0,
+    "risk_index": 45.8
+   },
+   {
+    "id": "S-FREIGHT-A",
+    "name": "Freight source A",
+    "origin": "Local",
+    "segment": "Routine",
+    "lines": 67,
+    "otif": 52.2,
+    "quality": 97.23,
+    "spend_share": 0.93,
+    "spend_m": 14.15,
+    "overdue_m": 0.52,
+    "open_ncr": 0,
+    "model_risk": 51.5,
+    "risk_index": 44.9
+   },
+   {
+    "id": "S-CHEM-A",
+    "name": "Chem source A",
+    "origin": "Local",
+    "segment": "Routine",
+    "lines": 585,
+    "otif": 44.5,
+    "quality": 99.26,
+    "spend_share": 0.5,
+    "spend_m": 7.65,
+    "overdue_m": 0.28,
+    "open_ncr": 2,
+    "model_risk": 51.5,
+    "risk_index": 44.7
+   },
+   {
+    "id": "S-THREAD-A",
+    "name": "Thread source A",
+    "origin": "Local",
+    "segment": "Critical supply",
+    "lines": 283,
+    "otif": 43.8,
+    "quality": 99.6,
+    "spend_share": 1.92,
+    "spend_m": 29.05,
+    "overdue_m": 1.21,
+    "open_ncr": 0,
+    "model_risk": 51.9,
+    "risk_index": 44.5
+   },
+   {
+    "id": "S-METAL-A",
+    "name": "Metal source A",
+    "origin": "Local",
+    "segment": "Critical supply",
+    "lines": 911,
+    "otif": 46.9,
+    "quality": 99.53,
+    "spend_share": 12.17,
+    "spend_m": 184.54,
+    "overdue_m": 7.27,
+    "open_ncr": 1,
+    "model_risk": 49.7,
+    "risk_index": 42.4
+   },
+   {
+    "id": "S-PACK-A",
+    "name": "Pack source A",
+    "origin": "Local",
+    "segment": "Routine",
+    "lines": 927,
+    "otif": 48.8,
+    "quality": 99.59,
+    "spend_share": 2.15,
+    "spend_m": 32.57,
+    "overdue_m": 0.91,
+    "open_ncr": 1,
+    "model_risk": 51.9,
+    "risk_index": 42.0
+   },
+   {
+    "id": "S-POCKET-A",
+    "name": "Pocket source A",
+    "origin": "Local",
+    "segment": "Critical supply",
+    "lines": 312,
+    "otif": 46.8,
+    "quality": 99.51,
+    "spend_share": 3.95,
+    "spend_m": 59.91,
+    "overdue_m": 1.89,
+    "open_ncr": 0,
+    "model_risk": 47.3,
+    "risk_index": 41.8
+   },
+   {
+    "id": "S-LABEL-C",
+    "name": "Label source C",
+    "origin": "Local",
+    "segment": "Critical supply",
+    "lines": 465,
+    "otif": 49.8,
+    "quality": 99.48,
+    "spend_share": 1.38,
+    "spend_m": 20.93,
+    "overdue_m": 0.65,
+    "open_ncr": 2,
+    "model_risk": 51.3,
+    "risk_index": 41.5
+   },
+   {
+    "id": "S-POCKET-B",
+    "name": "Pocket source B",
+    "origin": "Local",
+    "segment": "Critical supply",
+    "lines": 159,
+    "otif": 51.9,
+    "quality": 99.29,
+    "spend_share": 2.0,
+    "spend_m": 30.37,
+    "overdue_m": 0.86,
+    "open_ncr": 1,
+    "model_risk": 51.8,
+    "risk_index": 41.0
+   },
+   {
+    "id": "S-THREAD-B",
+    "name": "Thread source B",
+    "origin": "Local",
+    "segment": "Critical supply",
+    "lines": 168,
+    "otif": 53.0,
+    "quality": 99.38,
+    "spend_share": 1.21,
+    "spend_m": 18.34,
+    "overdue_m": 0.79,
+    "open_ncr": 0,
+    "model_risk": 52.3,
+    "risk_index": 40.4
+   },
+   {
+    "id": "S-LABEL-A",
+    "name": "Label source A",
+    "origin": "Local",
+    "segment": "Critical supply",
+    "lines": 1787,
+    "otif": 50.6,
+    "quality": 99.63,
+    "spend_share": 5.1,
+    "spend_m": 77.32,
+    "overdue_m": 3.39,
+    "open_ncr": 3,
+    "model_risk": 49.9,
+    "risk_index": 40.4
+   },
+   {
+    "id": "S-METAL-B",
+    "name": "Metal source B",
+    "origin": "Local",
+    "segment": "Critical supply",
+    "lines": 479,
+    "otif": 53.6,
+    "quality": 99.54,
+    "spend_share": 7.14,
+    "spend_m": 108.26,
+    "overdue_m": 2.09,
+    "open_ncr": 1,
+    "model_risk": 52.4,
+    "risk_index": 39.9
+   },
+   {
+    "id": "S-DENIM-A",
+    "name": "Denim source A",
+    "origin": "Interunit",
+    "segment": "Strategic continuity",
+    "lines": 361,
+    "otif": 47.4,
+    "quality": 99.58,
+    "spend_share": 0.0,
+    "spend_m": 0.0,
+    "overdue_m": 0.0,
+    "open_ncr": 0,
+    "model_risk": 41.4,
+    "risk_index": 39.6
+   },
+   {
+    "id": "S-POCKET-C",
+    "name": "Pocket source C",
+    "origin": "Local",
+    "segment": "Critical supply",
+    "lines": 81,
+    "otif": 51.9,
+    "quality": 99.44,
+    "spend_share": 1.15,
+    "spend_m": 17.44,
+    "overdue_m": 0.84,
+    "open_ncr": 0,
+    "model_risk": 46.6,
+    "risk_index": 39.2
+   },
+   {
+    "id": "S-CHEM-B",
+    "name": "Chem source B",
+    "origin": "Local",
+    "segment": "Routine",
+    "lines": 346,
+    "otif": 56.4,
+    "quality": 99.3,
+    "spend_share": 0.31,
+    "spend_m": 4.65,
+    "overdue_m": 0.22,
+    "open_ncr": 1,
+    "model_risk": 52.1,
+    "risk_index": 38.9
+   },
+   {
+    "id": "S-THREAD-C",
+    "name": "Thread source C",
+    "origin": "Local",
+    "segment": "Critical supply",
+    "lines": 77,
+    "otif": 58.4,
+    "quality": 99.46,
+    "spend_share": 0.62,
+    "spend_m": 9.43,
+    "overdue_m": 0.24,
+    "open_ncr": 0,
+    "model_risk": 55.4,
+    "risk_index": 38.5
+   },
+   {
+    "id": "S-LABEL-B",
+    "name": "Label source B",
+    "origin": "Local",
+    "segment": "Critical supply",
+    "lines": 1037,
+    "otif": 55.6,
+    "quality": 99.56,
+    "spend_share": 2.96,
+    "spend_m": 44.91,
+    "overdue_m": 1.55,
+    "open_ncr": 1,
+    "model_risk": 51.0,
+    "risk_index": 38.4
+   },
+   {
+    "id": "S-DENIM-C",
+    "name": "Denim source C",
+    "origin": "Local",
+    "segment": "Strategic continuity",
+    "lines": 47,
+    "otif": 53.2,
+    "quality": 99.55,
+    "spend_share": 13.49,
+    "spend_m": 204.59,
+    "overdue_m": 8.78,
+    "open_ncr": 0,
+    "model_risk": 46.5,
+    "risk_index": 38.2
+   },
+   {
+    "id": "S-DENIM-B",
+    "name": "Denim source B",
+    "origin": "Local",
+    "segment": "Strategic continuity",
+    "lines": 124,
+    "otif": 54.0,
+    "quality": 99.43,
+    "spend_share": 36.16,
+    "spend_m": 548.51,
+    "overdue_m": 25.43,
+    "open_ncr": 0,
+    "model_risk": 46.3,
+    "risk_index": 38.0
+   },
+   {
+    "id": "S-PACK-C",
+    "name": "Pack source C",
+    "origin": "Local",
+    "segment": "Routine",
+    "lines": 242,
+    "otif": 55.4,
+    "quality": 99.39,
+    "spend_share": 0.6,
+    "spend_m": 9.17,
+    "overdue_m": 0.54,
+    "open_ncr": 2,
+    "model_risk": 45.9,
+    "risk_index": 37.3
+   },
+   {
+    "id": "S-PACK-B",
+    "name": "Pack source B",
+    "origin": "Local",
+    "segment": "Routine",
+    "lines": 484,
+    "otif": 55.8,
+    "quality": 99.67,
+    "spend_share": 1.03,
+    "spend_m": 15.66,
+    "overdue_m": 0.38,
+    "open_ncr": 1,
+    "model_risk": 48.3,
+    "risk_index": 37.2
+   },
+   {
+    "id": "S-MRO-B",
+    "name": "Mro source B",
+    "origin": "Local",
+    "segment": "Critical supply",
+    "lines": 147,
+    "otif": 59.9,
+    "quality": 97.87,
+    "spend_share": 0.13,
+    "spend_m": 2.02,
+    "overdue_m": 0.0,
+    "open_ncr": 1,
+    "model_risk": 39.4,
+    "risk_index": 36.1
+   },
+   {
+    "id": "S-FREIGHT-C",
+    "name": "Freight source C",
+    "origin": "Local",
+    "segment": "Routine",
+    "lines": 26,
+    "otif": 73.1,
+    "quality": 97.95,
+    "spend_share": 0.4,
+    "spend_m": 6.06,
+    "overdue_m": 0.0,
+    "open_ncr": 0,
+    "model_risk": 54.4,
+    "risk_index": 33.9
+   }
+  ]
+ },
+ "inventory": [
+  {
+   "sku": "DM-DENIM",
+   "name": "Rigid dark-indigo 100% cotton denim, 1.50 m usable width",
+   "cls": "Direct material",
+   "uom": "m",
+   "abc": "A",
+   "xyz": "X",
+   "on_hand": 603.7,
+   "position": 4053.7,
+   "rop": 3743.0,
+   "safety_stock": 1312.0,
+   "lot": 1600.0,
+   "days_supply": 6.0,
+   "mean_daily": 180.458,
+   "sd_daily": 55.308,
+   "lead_days": 13.47,
+   "lead_sd": 3.36,
+   "z": 2.054,
+   "unit_cost": 930.0,
+   "status": "Approaching ROP",
+   "order": 0.0,
+   "order_value": 0.0,
+   "value": 561408.0,
+   "per_pair": 1.4652
+  },
+  {
+   "sku": "DM-POCKET",
+   "name": "Natural cotton pocketing",
+   "cls": "Direct material",
+   "uom": "m",
+   "abc": "B",
+   "xyz": "X",
+   "on_hand": 0.1,
+   "position": 320.1,
+   "rop": 533.0,
+   "safety_stock": 171.0,
+   "lot": 620.0,
+   "days_supply": 0.0,
+   "mean_daily": 29.882,
+   "sd_daily": 9.159,
+   "lead_days": 12.07,
+   "lead_sd": 2.58,
+   "z": 2.054,
+   "unit_cost": 250.0,
+   "status": "Reorder now",
+   "order": 620.0,
+   "order_value": 155000.0,
+   "value": 15.0,
+   "per_pair": 0.2426
+  },
+  {
+   "sku": "TR-ZIP",
+   "name": "Metal jeans zipper, nominal 18 cm",
+   "cls": "Direct trim",
+   "uom": "pc",
+   "abc": "A",
+   "xyz": "X",
+   "on_hand": 1264.0,
+   "position": 2664.0,
+   "rop": 3982.0,
+   "safety_stock": 1262.0,
+   "lot": 2100.0,
+   "days_supply": 17.7,
+   "mean_daily": 127.631,
+   "sd_daily": 39.132,
+   "lead_days": 21.31,
+   "lead_sd": 4.6,
+   "z": 2.054,
+   "unit_cost": 110.0,
+   "status": "Reorder now",
+   "order": 2100.0,
+   "order_value": 231000.0,
+   "value": 139040.0,
+   "per_pair": 1.036
+  },
+  {
+   "sku": "TR-BUTTON",
+   "name": "Jeans tack-button assembly",
+   "cls": "Direct trim",
+   "uom": "set",
+   "abc": "B",
+   "xyz": "X",
+   "on_hand": 1955.0,
+   "position": 1955.0,
+   "rop": 3279.0,
+   "safety_stock": 1083.0,
+   "lot": 4600.0,
+   "days_supply": 27.3,
+   "mean_daily": 127.631,
+   "sd_daily": 39.132,
+   "lead_days": 17.2,
+   "lead_sd": 3.93,
+   "z": 2.054,
+   "unit_cost": 24.0,
+   "status": "Reorder now",
+   "order": 4600.0,
+   "order_value": 110400.0,
+   "value": 46920.0,
+   "per_pair": 1.036
+  },
+  {
+   "sku": "TR-RIVET",
+   "name": "Jeans rivet assembly",
+   "cls": "Direct trim",
+   "uom": "set",
+   "abc": "B",
+   "xyz": "X",
+   "on_hand": 6709.0,
+   "position": 14809.0,
+   "rop": 17425.0,
+   "safety_stock": 4219.0,
+   "lot": 19100.0,
+   "days_supply": 15.6,
+   "mean_daily": 765.589,
+   "sd_daily": 234.645,
+   "lead_days": 17.25,
+   "lead_sd": 3.1,
+   "z": 1.645,
+   "unit_cost": 9.0,
+   "status": "Reorder now",
+   "order": 19100.0,
+   "order_value": 171900.0,
+   "value": 60381.0,
+   "per_pair": 6.216
+  },
+  {
+   "sku": "TR-THREAD",
+   "name": "Polyester sewing thread",
+   "cls": "Direct trim",
+   "uom": "m",
+   "abc": "B",
+   "xyz": "X",
+   "on_hand": 188901.5,
+   "position": 398901.5,
+   "rop": 300390.0,
+   "safety_stock": 97374.0,
+   "lot": 520000.0,
+   "days_supply": 17.1,
+   "mean_daily": 19737.565,
+   "sd_daily": 6049.289,
+   "lead_days": 10.29,
+   "lead_sd": 2.19,
+   "z": 2.054,
+   "unit_cost": 0.2,
+   "status": "Healthy",
+   "order": 0.0,
+   "order_value": 0.0,
+   "value": 37780.0,
+   "per_pair": 160.2564
+  },
+  {
+   "sku": "TR-CARE",
+   "name": "Care and composition label",
+   "cls": "Direct trim",
+   "uom": "pc",
+   "abc": "C",
+   "xyz": "X",
+   "on_hand": 1886.0,
+   "position": 1886.0,
+   "rop": 2944.0,
+   "safety_stock": 833.0,
+   "lot": 6100.0,
+   "days_supply": 26.3,
+   "mean_daily": 127.631,
+   "sd_daily": 39.132,
+   "lead_days": 16.53,
+   "lead_sd": 2.92,
+   "z": 2.054,
+   "unit_cost": 11.0,
+   "status": "Reorder now",
+   "order": 6100.0,
+   "order_value": 67100.0,
+   "value": 20746.0,
+   "per_pair": 1.036
+  },
+  {
+   "sku": "TR-BRAND",
+   "name": "Buyer-approved brand label",
+   "cls": "Direct trim",
+   "uom": "pc",
+   "abc": "C",
+   "xyz": "X",
+   "on_hand": 1516.0,
+   "position": 1516.0,
+   "rop": 2714.0,
+   "safety_stock": 671.0,
+   "lot": 5200.0,
+   "days_supply": 21.2,
+   "mean_daily": 127.631,
+   "sd_daily": 39.132,
+   "lead_days": 16.0,
+   "lead_sd": 2.95,
+   "z": 1.645,
+   "unit_cost": 17.0,
+   "status": "Reorder now",
+   "order": 5200.0,
+   "order_value": 88400.0,
+   "value": 25772.0,
+   "per_pair": 1.036
+  },
+  {
+   "sku": "TR-SIZE",
+   "name": "W32 \u00d7 L32 size label",
+   "cls": "Direct trim",
+   "uom": "pc",
+   "abc": "C",
+   "xyz": "X",
+   "on_hand": 715.0,
+   "position": 2115.0,
+   "rop": 2766.0,
+   "safety_stock": 809.0,
+   "lot": 9100.0,
+   "days_supply": 10.0,
+   "mean_daily": 127.631,
+   "sd_daily": 39.132,
+   "lead_days": 15.33,
+   "lead_sd": 2.84,
+   "z": 2.054,
+   "unit_cost": 6.0,
+   "status": "Reorder now",
+   "order": 9100.0,
+   "order_value": 54600.0,
+   "value": 4290.0,
+   "per_pair": 1.036
+  },
+  {
+   "sku": "TR-PATCH",
+   "name": "Waistband patch",
+   "cls": "Direct trim",
+   "uom": "pc",
+   "abc": "B",
+   "xyz": "X",
+   "on_hand": 2096.0,
+   "position": 2096.0,
+   "rop": 3140.0,
+   "safety_stock": 723.0,
+   "lot": 4500.0,
+   "days_supply": 29.3,
+   "mean_daily": 127.631,
+   "sd_daily": 39.132,
+   "lead_days": 18.93,
+   "lead_sd": 3.17,
+   "z": 1.645,
+   "unit_cost": 28.0,
+   "status": "Reorder now",
+   "order": 4500.0,
+   "order_value": 126000.0,
+   "value": 58688.0,
+   "per_pair": 1.036
+  },
+  {
+   "sku": "PK-TAG",
+   "name": "Hangtag and loop assembly",
+   "cls": "Packaging",
+   "uom": "set",
+   "abc": "C",
+   "xyz": "X",
+   "on_hand": 1011.0,
+   "position": 1011.0,
+   "rop": 1789.0,
+   "safety_stock": 400.0,
+   "lot": 4700.0,
+   "days_supply": 14.5,
+   "mean_daily": 124.427,
+   "sd_daily": 38.158,
+   "lead_days": 11.15,
+   "lead_sd": 1.67,
+   "z": 1.645,
+   "unit_cost": 16.0,
+   "status": "Reorder now",
+   "order": 4700.0,
+   "order_value": 75200.0,
+   "value": 16176.0,
+   "per_pair": 1.0101
+  },
+  {
+   "sku": "PK-BAG",
+   "name": "Individual garment bag",
+   "cls": "Packaging",
+   "uom": "pc",
+   "abc": "B",
+   "xyz": "X",
+   "on_hand": 1158.0,
+   "position": 1158.0,
+   "rop": 1657.0,
+   "safety_stock": 465.0,
+   "lot": 4700.0,
+   "days_supply": 16.6,
+   "mean_daily": 124.427,
+   "sd_daily": 38.158,
+   "lead_days": 9.58,
+   "lead_sd": 2.06,
+   "z": 1.645,
+   "unit_cost": 18.0,
+   "status": "Reorder now",
+   "order": 4700.0,
+   "order_value": 84600.0,
+   "value": 20844.0,
+   "per_pair": 1.0101
+  },
+  {
+   "sku": "PK-CTN",
+   "name": "Corrugated export carton, 20 pairs",
+   "cls": "Packaging",
+   "uom": "pc",
+   "abc": "C",
+   "xyz": "X",
+   "on_hand": 67.0,
+   "position": 67.0,
+   "rop": 104.0,
+   "safety_stock": 24.0,
+   "lot": 280.0,
+   "days_supply": 19.4,
+   "mean_daily": 6.195,
+   "sd_daily": 1.95,
+   "lead_days": 12.87,
+   "lead_sd": 2.07,
+   "z": 1.645,
+   "unit_cost": 280.0,
+   "status": "Reorder now",
+   "order": 280.0,
+   "order_value": 78400.0,
+   "value": 18760.0,
+   "per_pair": 0.05
+  },
+  {
+   "sku": "PK-CASELBL",
+   "name": "Carton label",
+   "cls": "Packaging",
+   "uom": "pc",
+   "abc": "C",
+   "xyz": "X",
+   "on_hand": 51.0,
+   "position": 51.0,
+   "rop": 92.0,
+   "safety_stock": 24.0,
+   "lot": 620.0,
+   "days_supply": 14.8,
+   "mean_daily": 6.195,
+   "sd_daily": 1.95,
+   "lead_days": 10.78,
+   "lead_sd": 2.16,
+   "z": 1.645,
+   "unit_cost": 12.0,
+   "status": "Reorder now",
+   "order": 620.0,
+   "order_value": 7440.0,
+   "value": 612.0,
+   "per_pair": 0.05
+  },
+  {
+   "sku": "PK-TAPE",
+   "name": "Carton sealing tape",
+   "cls": "Packaging",
+   "uom": "m",
+   "abc": "C",
+   "xyz": "X",
+   "on_hand": 67.7,
+   "position": 67.7,
+   "rop": 75.0,
+   "safety_stock": 17.0,
+   "lot": 1800.0,
+   "days_supply": 16.3,
+   "mean_daily": 7.39,
+   "sd_daily": 2.265,
+   "lead_days": 7.71,
+   "lead_sd": 1.6,
+   "z": 1.282,
+   "unit_cost": 3.2,
+   "status": "Reorder now",
+   "order": 1800.0,
+   "order_value": 5760.0,
+   "value": 217.0,
+   "per_pair": 0.06
+  },
+  {
+   "sku": "IC-DETERGENT",
+   "name": "Rinse-wash detergent stock allowance",
+   "cls": "Process consumable",
+   "uom": "kg",
+   "abc": "C",
+   "xyz": "X",
+   "on_hand": 45.0,
+   "position": 45.0,
+   "rop": 23.0,
+   "safety_stock": 5.0,
+   "lot": 125.0,
+   "days_supply": 52.9,
+   "mean_daily": 1.516,
+   "sd_daily": 0.465,
+   "lead_days": 11.22,
+   "lead_sd": 1.92,
+   "z": 1.645,
+   "unit_cost": 390.0,
+   "status": "Healthy",
+   "order": 0.0,
+   "order_value": 0.0,
+   "value": 17550.0,
+   "per_pair": 0.0123
+  },
+  {
+   "sku": "IC-SOFTENER",
+   "name": "Finishing softener stock allowance",
+   "cls": "Process consumable",
+   "uom": "kg",
+   "abc": "C",
+   "xyz": "X",
+   "on_hand": 25.4,
+   "position": 25.4,
+   "rop": 15.0,
+   "safety_stock": 4.0,
+   "lot": 100.0,
+   "days_supply": 51.3,
+   "mean_daily": 0.884,
+   "sd_daily": 0.271,
+   "lead_days": 12.5,
+   "lead_sd": 2.37,
+   "z": 1.645,
+   "unit_cost": 485.0,
+   "status": "Healthy",
+   "order": 0.0,
+   "order_value": 0.0,
+   "value": 12343.0,
+   "per_pair": 0.0072
+  },
+  {
+   "sku": "MR-BLADE",
+   "name": "Cutter blade",
+   "cls": "MRO spare",
+   "uom": "pc",
+   "abc": "C",
+   "xyz": "Z",
+   "on_hand": 5.0,
+   "position": 5.0,
+   "rop": 6.0,
+   "safety_stock": 4.0,
+   "lot": 30.0,
+   "days_supply": 33.8,
+   "mean_daily": 0.177,
+   "sd_daily": 0.509,
+   "lead_days": 15.25,
+   "lead_sd": 2.05,
+   "z": 2.054,
+   "unit_cost": 450.0,
+   "status": "Reorder now",
+   "order": 30.0,
+   "order_value": 13500.0,
+   "value": 2250.0,
+   "per_pair": null
+  },
+  {
+   "sku": "MR-NEEDLE",
+   "name": "Sewing needle",
+   "cls": "MRO spare",
+   "uom": "pc",
+   "abc": "C",
+   "xyz": "Z",
+   "on_hand": 1.0,
+   "position": 21.0,
+   "rop": 6.0,
+   "safety_stock": 4.0,
+   "lot": 100.0,
+   "days_supply": 5.7,
+   "mean_daily": 0.199,
+   "sd_daily": 0.522,
+   "lead_days": 11.0,
+   "lead_sd": 0.71,
+   "z": 2.054,
+   "unit_cost": 85.0,
+   "status": "Healthy",
+   "order": 0.0,
+   "order_value": 0.0,
+   "value": 85.0,
+   "per_pair": null
+  },
+  {
+   "sku": "MR-LOOPER",
+   "name": "Overlock looper",
+   "cls": "MRO spare",
+   "uom": "pc",
+   "abc": "C",
+   "xyz": "Z",
+   "on_hand": 2.0,
+   "position": 2.0,
+   "rop": 2.0,
+   "safety_stock": 1.0,
+   "lot": 6.0,
+   "days_supply": 104.3,
+   "mean_daily": 0.026,
+   "sd_daily": 0.158,
+   "lead_days": 24.75,
+   "lead_sd": 3.3,
+   "z": 1.645,
+   "unit_cost": 3800.0,
+   "status": "Reorder now",
+   "order": 6.0,
+   "order_value": 22800.0,
+   "value": 7600.0,
+   "per_pair": null
+  },
+  {
+   "sku": "MR-WSEAL",
+   "name": "Washer seal kit",
+   "cls": "MRO spare",
+   "uom": "kit",
+   "abc": "C",
+   "xyz": "Z",
+   "on_hand": 3.0,
+   "position": 3.0,
+   "rop": 3.0,
+   "safety_stock": 1.0,
+   "lot": 3.0,
+   "days_supply": 547.5,
+   "mean_daily": 0.018,
+   "sd_daily": 0.134,
+   "lead_days": 28.5,
+   "lead_sd": 4.09,
+   "z": 2.054,
+   "unit_cost": 9800.0,
+   "status": "Reorder now",
+   "order": 3.0,
+   "order_value": 29400.0,
+   "value": 29400.0,
+   "per_pair": null
+  },
+  {
+   "sku": "MR-DBELT",
+   "name": "Dryer drive belt",
+   "cls": "MRO spare",
+   "uom": "pc",
+   "abc": "C",
+   "xyz": "Z",
+   "on_hand": 2.0,
+   "position": 4.0,
+   "rop": 2.0,
+   "safety_stock": 1.0,
+   "lot": 3.0,
+   "days_supply": 66.4,
+   "mean_daily": 0.015,
+   "sd_daily": 0.12,
+   "lead_days": 27.25,
+   "lead_sd": 1.89,
+   "z": 2.054,
+   "unit_cost": 6500.0,
+   "status": "Healthy",
+   "order": 0.0,
+   "order_value": 0.0,
+   "value": 13000.0,
+   "per_pair": null
+  },
+  {
+   "sku": "MR-DIE",
+   "name": "Button/rivet press die set",
+   "cls": "MRO spare",
+   "uom": "set",
+   "abc": "C",
+   "xyz": "Z",
+   "on_hand": 1.0,
+   "position": 1.0,
+   "rop": 1.0,
+   "safety_stock": 1.0,
+   "lot": 3.0,
+   "days_supply": 121.7,
+   "mean_daily": 0.013,
+   "sd_daily": 0.112,
+   "lead_days": 23.5,
+   "lead_sd": 3.83,
+   "z": 1.645,
+   "unit_cost": 8000.0,
+   "status": "Reorder now",
+   "order": 3.0,
+   "order_value": 24000.0,
+   "value": 8000.0,
+   "per_pair": null
+  },
+  {
+   "sku": "MR-OIL",
+   "name": "Sewing machine service lubricant",
+   "cls": "MRO consumable",
+   "uom": "L",
+   "abc": "C",
+   "xyz": "Z",
+   "on_hand": 2.0,
+   "position": 2.0,
+   "rop": 1.0,
+   "safety_stock": 1.0,
+   "lot": 8.0,
+   "days_supply": 81.1,
+   "mean_daily": 0.024,
+   "sd_daily": 0.152,
+   "lead_days": 10.6,
+   "lead_sd": 1.52,
+   "z": 1.282,
+   "unit_cost": 1550.0,
+   "status": "Healthy",
+   "order": 0.0,
+   "order_value": 0.0,
+   "value": 3100.0,
+   "per_pair": null
+  },
+  {
+   "sku": "MR-FILTER",
+   "name": "Wash-line strainer/filter",
+   "cls": "MRO spare",
+   "uom": "pc",
+   "abc": "C",
+   "xyz": "Z",
+   "on_hand": 2.0,
+   "position": 2.0,
+   "rop": 2.0,
+   "safety_stock": 1.0,
+   "lot": 6.0,
+   "days_supply": 91.2,
+   "mean_daily": 0.026,
+   "sd_daily": 0.158,
+   "lead_days": 20.5,
+   "lead_sd": 3.42,
+   "z": 1.645,
+   "unit_cost": 4200.0,
+   "status": "Reorder now",
+   "order": 6.0,
+   "order_value": 25200.0,
+   "value": 8400.0,
+   "per_pair": null
+  },
+  {
+   "sku": "NML-MJ-IND-ST-W32L32",
+   "name": "Men's indigo denim jeans, W32 \u00d7 L32",
+   "cls": "Finished goods",
+   "uom": "pair",
+   "abc": "FG",
+   "xyz": "X",
+   "on_hand": 79.0,
+   "position": 79.0,
+   "rop": 261.0,
+   "safety_stock": 80.0,
+   "lot": 0.0,
+   "days_supply": 1.1,
+   "mean_daily": 90.166,
+   "sd_daily": 27.69,
+   "lead_days": 2.0,
+   "lead_sd": 0.0,
+   "z": 2.054,
+   "unit_cost": 2311.76,
+   "status": "Reorder now",
+   "order": 0.0,
+   "order_value": 0.0,
+   "value": 182629.0,
+   "per_pair": null
+  }
+ ],
+ "ml": {
+  "card": {
+   "target": "PO line not accepted and available by the production need date (required_by)",
+   "positive_rate_train": 51.3,
+   "positive_rate_test": 51.9,
+   "train_rows": 7647,
+   "test_rows": 2327,
+   "train_period": "15 Oct 2024 - 30 Apr 2026",
+   "test_period": "01 May 2026 - 25 Oct 2026",
+   "algorithm": "Gradient boosting",
+   "threshold": 0.461,
+   "confusion": {
+    "tp": 955,
+    "fp": 247,
+    "fn": 253,
+    "tn": 872
+   },
+   "features": [
+    "log_qty",
+    "pr_approval_days",
+    "pr_to_po_days",
+    "rfq_to_award_days",
+    "bid_count",
+    "competitive_flag",
+    "contract_applied",
+    "promised_lead_days",
+    "buffer_days",
+    "need_lead_days",
+    "issue_month_num",
+    "supplier_hist_miss_rate",
+    "category",
+    "origin",
+    "criticality",
+    "sourcing_method",
+    "supplier_id",
+    "material_id"
+   ],
+   "excluded": [
+    "last_receipt_date",
+    "received/accepted/rejected qty",
+    "lead_variance_days",
+    "delay_driver",
+    "ready_by_need",
+    "otif_pass",
+    "NCR, invoice and payment fields"
+   ],
+   "roc": [
+    {
+     "fpr": 0.0,
+     "tpr": 0.0
+    },
+    {
+     "fpr": 0.004,
+     "tpr": 0.238
+    },
+    {
+     "fpr": 0.011,
+     "tpr": 0.329
+    },
+    {
+     "fpr": 0.016,
+     "tpr": 0.386
+    },
+    {
+     "fpr": 0.022,
+     "tpr": 0.434
+    },
+    {
+     "fpr": 0.029,
+     "tpr": 0.467
+    },
+    {
+     "fpr": 0.036,
+     "tpr": 0.479
+    },
+    {
+     "fpr": 0.042,
+     "tpr": 0.509
+    },
+    {
+     "fpr": 0.049,
+     "tpr": 0.529
+    },
+    {
+     "fpr": 0.055,
+     "tpr": 0.542
+    },
+    {
+     "fpr": 0.061,
+     "tpr": 0.559
+    },
+    {
+     "fpr": 0.068,
+     "tpr": 0.574
+    },
+    {
+     "fpr": 0.074,
+     "tpr": 0.595
+    },
+    {
+     "fpr": 0.081,
+     "tpr": 0.606
+    },
+    {
+     "fpr": 0.087,
+     "tpr": 0.619
+    },
+    {
+     "fpr": 0.096,
+     "tpr": 0.63
+    },
+    {
+     "fpr": 0.104,
+     "tpr": 0.642
+    },
+    {
+     "fpr": 0.114,
+     "tpr": 0.659
+    },
+    {
+     "fpr": 0.12,
+     "tpr": 0.673
+    },
+    {
+     "fpr": 0.127,
+     "tpr": 0.681
+    },
+    {
+     "fpr": 0.136,
+     "tpr": 0.69
+    },
+    {
+     "fpr": 0.141,
+     "tpr": 0.699
+    },
+    {
+     "fpr": 0.152,
+     "tpr": 0.708
+    },
+    {
+     "fpr": 0.163,
+     "tpr": 0.72
+    },
+    {
+     "fpr": 0.171,
+     "tpr": 0.744
+    },
+    {
+     "fpr": 0.178,
+     "tpr": 0.761
+    },
+    {
+     "fpr": 0.187,
+     "tpr": 0.769
+    },
+    {
+     "fpr": 0.201,
+     "tpr": 0.777
+    },
+    {
+     "fpr": 0.221,
+     "tpr": 0.786
+    },
+    {
+     "fpr": 0.232,
+     "tpr": 0.799
+    },
+    {
+     "fpr": 0.248,
+     "tpr": 0.809
+    },
+    {
+     "fpr": 0.26,
+     "tpr": 0.815
+    },
+    {
+     "fpr": 0.27,
+     "tpr": 0.825
+    },
+    {
+     "fpr": 0.293,
+     "tpr": 0.834
+    },
+    {
+     "fpr": 0.305,
+     "tpr": 0.843
+    },
+    {
+     "fpr": 0.34,
+     "tpr": 0.849
+    },
+    {
+     "fpr": 0.362,
+     "tpr": 0.855
+    },
+    {
+     "fpr": 0.373,
+     "tpr": 0.863
+    },
+    {
+     "fpr": 0.386,
+     "tpr": 0.869
+    },
+    {
+     "fpr": 0.403,
+     "tpr": 0.876
+    },
+    {
+     "fpr": 0.416,
+     "tpr": 0.881
+    },
+    {
+     "fpr": 0.434,
+     "tpr": 0.889
+    },
+    {
+     "fpr": 0.458,
+     "tpr": 0.896
+    },
+    {
+     "fpr": 0.489,
+     "tpr": 0.902
+    },
+    {
+     "fpr": 0.51,
+     "tpr": 0.908
+    },
+    {
+     "fpr": 0.527,
+     "tpr": 0.914
+    },
+    {
+     "fpr": 0.55,
+     "tpr": 0.921
+    },
+    {
+     "fpr": 0.564,
+     "tpr": 0.925
+    },
+    {
+     "fpr": 0.598,
+     "tpr": 0.933
+    },
+    {
+     "fpr": 0.64,
+     "tpr": 0.94
+    },
+    {
+     "fpr": 0.667,
+     "tpr": 0.946
+    },
+    {
+     "fpr": 0.702,
+     "tpr": 0.952
+    },
+    {
+     "fpr": 0.728,
+     "tpr": 0.958
+    },
+    {
+     "fpr": 0.757,
+     "tpr": 0.966
+    },
+    {
+     "fpr": 0.791,
+     "tpr": 0.972
+    },
+    {
+     "fpr": 0.845,
+     "tpr": 0.977
+    },
+    {
+     "fpr": 0.9,
+     "tpr": 0.982
+    },
+    {
+     "fpr": 0.937,
+     "tpr": 0.988
+    },
+    {
+     "fpr": 0.971,
+     "tpr": 0.994
+    },
+    {
+     "fpr": 1.0,
+     "tpr": 1.0
+    }
+   ]
+  },
+  "comparison": [
+   {
+    "model": "Rule: promised after need date",
+    "roc_auc": null,
+    "pr_auc": null,
+    "threshold": null,
+    "precision": 0.89,
+    "recall": 0.609,
+    "brier": null,
+    "flagged_share": 0.355
+   },
+   {
+    "model": "Logistic regression",
+    "roc_auc": 0.856,
+    "pr_auc": 0.881,
+    "threshold": 0.484,
+    "precision": 0.782,
+    "recall": 0.805,
+    "brier": 0.154,
+    "flagged_share": 0.534
+   },
+   {
+    "model": "Gradient boosting",
+    "roc_auc": 0.856,
+    "pr_auc": 0.882,
+    "threshold": 0.461,
+    "precision": 0.795,
+    "recall": 0.791,
+    "brier": 0.152,
+    "flagged_share": 0.517
+   }
+  ],
+  "importance": [
+   {
+    "feature": "buffer_days",
+    "value": 0.3237
+   },
+   {
+    "feature": "need_lead_days",
+    "value": 0.0041
+   },
+   {
+    "feature": "supplier_id",
+    "value": 0.0013
+   },
+   {
+    "feature": "promised_lead_days",
+    "value": 0.0008
+   },
+   {
+    "feature": "supplier_hist_miss_rate",
+    "value": 0.0008
+   },
+   {
+    "feature": "material_id",
+    "value": 0.0002
+   },
+   {
+    "feature": "pr_approval_days",
+    "value": 0.0001
+   },
+   {
+    "feature": "issue_month_num",
+    "value": 0.0001
+   },
+   {
+    "feature": "pr_to_po_days",
+    "value": 0.0001
+   },
+   {
+    "feature": "origin",
+    "value": 0.0
+   }
+  ],
+  "lift": [
+   {
+    "decile": 1,
+    "lines": 233,
+    "miss": 99.6,
+    "p": 98.7
+   },
+   {
+    "decile": 2,
+    "lines": 233,
+    "miss": 93.6,
+    "p": 92.1
+   },
+   {
+    "decile": 3,
+    "lines": 232,
+    "miss": 82.8,
+    "p": 79.7
+   },
+   {
+    "decile": 4,
+    "lines": 233,
+    "miss": 68.7,
+    "p": 67.9
+   },
+   {
+    "decile": 5,
+    "lines": 232,
+    "miss": 59.1,
+    "p": 55.6
+   },
+   {
+    "decile": 6,
+    "lines": 233,
+    "miss": 36.1,
+    "p": 39.6
+   },
+   {
+    "decile": 7,
+    "lines": 233,
+    "miss": 27.5,
+    "p": 28.5
+   },
+   {
+    "decile": 8,
+    "lines": 232,
+    "miss": 22.0,
+    "p": 22.0
+   },
+   {
+    "decile": 9,
+    "lines": 233,
+    "miss": 16.3,
+    "p": 17.2
+   },
+   {
+    "decile": 10,
+    "lines": 233,
+    "miss": 13.7,
+    "p": 12.5
+   }
+  ]
+ },
+ "register": [
+  {
+   "line": "PL09652",
+   "po": "PO09652",
+   "material": "TR-BUTTON",
+   "category": "Direct trim",
+   "supplier": "S-METAL-C",
+   "origin": "Import",
+   "criticality": "High",
+   "promised": "2026-10-30",
+   "need": "2026-10-13",
+   "days_to_need": -18,
+   "open_qty": 3513.0,
+   "risk": 99.8,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Line-stopping material: a miss can halt cutting/sewing for the jeans SKU",
+   "cover": 27.3
+  },
+  {
+   "line": "PL09638",
+   "po": "PO09638",
+   "material": "TR-ZIP",
+   "category": "Direct trim",
+   "supplier": "S-METAL-C",
+   "origin": "Import",
+   "criticality": "High",
+   "promised": "2026-10-28",
+   "need": "2026-10-19",
+   "days_to_need": -12,
+   "open_qty": 263.0,
+   "risk": 99.7,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Line-stopping material: a miss can halt cutting/sewing for the jeans SKU",
+   "cover": 17.7
+  },
+  {
+   "line": "PL09642",
+   "po": "PO09642",
+   "material": "TR-ZIP",
+   "category": "Direct trim",
+   "supplier": "S-METAL-C",
+   "origin": "Import",
+   "criticality": "High",
+   "promised": "2026-11-10",
+   "need": "2026-10-22",
+   "days_to_need": -9,
+   "open_qty": 805.0,
+   "risk": 99.9,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Line-stopping material: a miss can halt cutting/sewing for the jeans SKU",
+   "cover": 17.7
+  },
+  {
+   "line": "PL09778",
+   "po": "PO09778",
+   "material": "TR-SIZE",
+   "category": "Direct trim",
+   "supplier": "S-LABEL-A",
+   "origin": "Local",
+   "criticality": "High",
+   "promised": "2026-10-27",
+   "need": "2026-10-22",
+   "days_to_need": -9,
+   "open_qty": 1321.0,
+   "risk": 95.6,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Line-stopping material: a miss can halt cutting/sewing for the jeans SKU",
+   "cover": 10.0
+  },
+  {
+   "line": "PL09735",
+   "po": "PO09735",
+   "material": "TR-CARE",
+   "category": "Direct trim",
+   "supplier": "S-LABEL-A",
+   "origin": "Local",
+   "criticality": "High",
+   "promised": "2026-11-01",
+   "need": "2026-10-24",
+   "days_to_need": -7,
+   "open_qty": 1614.0,
+   "risk": 99.3,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Line-stopping material: a miss can halt cutting/sewing for the jeans SKU",
+   "cover": 26.3
+  },
+  {
+   "line": "PL09646",
+   "po": "PO09646",
+   "material": "TR-ZIP",
+   "category": "Direct trim",
+   "supplier": "S-METAL-A",
+   "origin": "Local",
+   "criticality": "High",
+   "promised": "2026-11-01",
+   "need": "2026-10-25",
+   "days_to_need": -6,
+   "open_qty": 2085.0,
+   "risk": 97.4,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Line-stopping material: a miss can halt cutting/sewing for the jeans SKU",
+   "cover": 17.7
+  },
+  {
+   "line": "PL09713",
+   "po": "PO09713",
+   "material": "TR-THREAD",
+   "category": "Direct trim",
+   "supplier": "S-THREAD-A",
+   "origin": "Local",
+   "criticality": "High",
+   "promised": "2026-10-30",
+   "need": "2026-10-25",
+   "days_to_need": -6,
+   "open_qty": 191643.0,
+   "risk": 95.6,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Line-stopping material: a miss can halt cutting/sewing for the jeans SKU",
+   "cover": 17.1
+  },
+  {
+   "line": "PL09600",
+   "po": "PO09600",
+   "material": "DM-DENIM",
+   "category": "Direct material",
+   "supplier": "S-DENIM-C",
+   "origin": "Local",
+   "criticality": "High",
+   "promised": "2026-10-31",
+   "need": "2026-10-25",
+   "days_to_need": -6,
+   "open_qty": 4442.0,
+   "risk": 93.0,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Line-stopping material: a miss can halt cutting/sewing for the jeans SKU",
+   "cover": 6.0
+  },
+  {
+   "line": "PL09738",
+   "po": "PO09738",
+   "material": "TR-CARE",
+   "category": "Direct trim",
+   "supplier": "S-LABEL-A",
+   "origin": "Local",
+   "criticality": "High",
+   "promised": "2026-10-28",
+   "need": "2026-10-26",
+   "days_to_need": -5,
+   "open_qty": 1067.0,
+   "risk": 77.7,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Line-stopping material: a miss can halt cutting/sewing for the jeans SKU",
+   "cover": 26.3
+  },
+  {
+   "line": "PL09626",
+   "po": "PO09626",
+   "material": "DM-POCKET",
+   "category": "Direct material",
+   "supplier": "S-POCKET-B",
+   "origin": "Local",
+   "criticality": "High",
+   "promised": "2026-11-03",
+   "need": "2026-10-27",
+   "days_to_need": -4,
+   "open_qty": 500.0,
+   "risk": 92.0,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Line-stopping material: a miss can halt cutting/sewing for the jeans SKU",
+   "cover": 0.0
+  },
+  {
+   "line": "PL09650",
+   "po": "PO09650",
+   "material": "TR-ZIP",
+   "category": "Direct trim",
+   "supplier": "S-METAL-B",
+   "origin": "Local",
+   "criticality": "High",
+   "promised": "2026-11-03",
+   "need": "2026-10-28",
+   "days_to_need": -3,
+   "open_qty": 2787.0,
+   "risk": 95.9,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Line-stopping material: a miss can halt cutting/sewing for the jeans SKU",
+   "cover": 17.7
+  },
+  {
+   "line": "PL09932",
+   "po": "PO09932",
+   "material": "IC-DETERGENT",
+   "category": "Process consumable",
+   "supplier": "S-CHEM-C",
+   "origin": "Import",
+   "criticality": "Medium",
+   "promised": "2026-10-30",
+   "need": "2026-10-17",
+   "days_to_need": -14,
+   "open_qty": 44.0,
+   "risk": 99.8,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Slows finishing or packing; workaround possible",
+   "cover": 52.9
+  },
+  {
+   "line": "PL09993",
+   "po": "PO09993",
+   "material": "MR-FILTER",
+   "category": "MRO spare",
+   "supplier": "S-MRO-B",
+   "origin": "Local",
+   "criticality": "Medium",
+   "promised": "2026-10-29",
+   "need": "2026-10-18",
+   "days_to_need": -13,
+   "open_qty": 3.0,
+   "risk": 99.8,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Slows finishing or packing; workaround possible",
+   "cover": 91.2
+  },
+  {
+   "line": "PL09868",
+   "po": "PO09868",
+   "material": "PK-CTN",
+   "category": "Packaging",
+   "supplier": "S-PACK-A",
+   "origin": "Local",
+   "criticality": "Medium",
+   "promised": "2026-10-27",
+   "need": "2026-10-21",
+   "days_to_need": -10,
+   "open_qty": 246.0,
+   "risk": 95.2,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Slows finishing or packing; workaround possible",
+   "cover": 19.4
+  },
+  {
+   "line": "PL09962",
+   "po": "PO09962",
+   "material": "IC-SOFTENER",
+   "category": "Process consumable",
+   "supplier": "S-CHEM-A",
+   "origin": "Local",
+   "criticality": "Medium",
+   "promised": "2026-11-01",
+   "need": "2026-10-22",
+   "days_to_need": -9,
+   "open_qty": 14.0,
+   "risk": 99.8,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Slows finishing or packing; workaround possible",
+   "cover": 51.3
+  },
+  {
+   "line": "PL09755",
+   "po": "PO09755",
+   "material": "TR-BRAND",
+   "category": "Direct trim",
+   "supplier": "S-LABEL-C",
+   "origin": "Local",
+   "criticality": "Medium",
+   "promised": "2026-11-01",
+   "need": "2026-10-22",
+   "days_to_need": -9,
+   "open_qty": 755.0,
+   "risk": 99.8,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Slows finishing or packing; workaround possible",
+   "cover": 21.2
+  },
+  {
+   "line": "PL09687",
+   "po": "PO09687",
+   "material": "TR-RIVET",
+   "category": "Direct trim",
+   "supplier": "S-METAL-C",
+   "origin": "Import",
+   "criticality": "Medium",
+   "promised": "2026-10-30",
+   "need": "2026-10-22",
+   "days_to_need": -9,
+   "open_qty": 20755.0,
+   "risk": 99.4,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Slows finishing or packing; workaround possible",
+   "cover": 15.6
+  },
+  {
+   "line": "PL09961",
+   "po": "PO09961",
+   "material": "IC-SOFTENER",
+   "category": "Process consumable",
+   "supplier": "S-CHEM-C",
+   "origin": "Import",
+   "criticality": "Medium",
+   "promised": "2026-10-28",
+   "need": "2026-10-22",
+   "days_to_need": -9,
+   "open_qty": 4.0,
+   "risk": 93.9,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Slows finishing or packing; workaround possible",
+   "cover": 51.3
+  },
+  {
+   "line": "PL09942",
+   "po": "PO09942",
+   "material": "IC-DETERGENT",
+   "category": "Process consumable",
+   "supplier": "S-CHEM-A",
+   "origin": "Local",
+   "criticality": "Medium",
+   "promised": "2026-10-31",
+   "need": "2026-10-24",
+   "days_to_need": -7,
+   "open_qty": 29.0,
+   "risk": 97.3,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Slows finishing or packing; workaround possible",
+   "cover": 52.9
+  },
+  {
+   "line": "PL09966",
+   "po": "PO09966",
+   "material": "IC-SOFTENER",
+   "category": "Process consumable",
+   "supplier": "S-CHEM-C",
+   "origin": "Import",
+   "criticality": "Medium",
+   "promised": "2026-11-05",
+   "need": "2026-10-25",
+   "days_to_need": -6,
+   "open_qty": 11.0,
+   "risk": 99.8,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Slows finishing or packing; workaround possible",
+   "cover": 51.3
+  },
+  {
+   "line": "PL09897",
+   "po": "PO09897",
+   "material": "PK-CASELBL",
+   "category": "Packaging",
+   "supplier": "S-LABEL-A",
+   "origin": "Local",
+   "criticality": "Medium",
+   "promised": "2026-10-22",
+   "need": "2026-10-25",
+   "days_to_need": -6,
+   "open_qty": 31.0,
+   "risk": 38.0,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Slows finishing or packing; workaround possible",
+   "cover": 14.8
+  },
+  {
+   "line": "PL09898",
+   "po": "PO09898",
+   "material": "PK-CASELBL",
+   "category": "Packaging",
+   "supplier": "S-LABEL-A",
+   "origin": "Local",
+   "criticality": "Medium",
+   "promised": "2026-11-02",
+   "need": "2026-10-26",
+   "days_to_need": -5,
+   "open_qty": 89.0,
+   "risk": 98.3,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Slows finishing or packing; workaround possible",
+   "cover": 14.8
+  },
+  {
+   "line": "PL09876",
+   "po": "PO09876",
+   "material": "PK-CTN",
+   "category": "Packaging",
+   "supplier": "S-PACK-B",
+   "origin": "Local",
+   "criticality": "Medium",
+   "promised": "2026-10-28",
+   "need": "2026-10-26",
+   "days_to_need": -5,
+   "open_qty": 14.0,
+   "risk": 80.8,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Slows finishing or packing; workaround possible",
+   "cover": 19.4
+  },
+  {
+   "line": "PL09875",
+   "po": "PO09875",
+   "material": "PK-CTN",
+   "category": "Packaging",
+   "supplier": "S-PACK-C",
+   "origin": "Local",
+   "criticality": "Medium",
+   "promised": "2026-10-28",
+   "need": "2026-10-26",
+   "days_to_need": -5,
+   "open_qty": 43.0,
+   "risk": 77.5,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Slows finishing or packing; workaround possible",
+   "cover": 19.4
+  },
+  {
+   "line": "PL09900",
+   "po": "PO09900",
+   "material": "PK-CASELBL",
+   "category": "Packaging",
+   "supplier": "S-LABEL-A",
+   "origin": "Local",
+   "criticality": "Medium",
+   "promised": "2026-11-07",
+   "need": "2026-10-27",
+   "days_to_need": -4,
+   "open_qty": 48.0,
+   "risk": 99.8,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Slows finishing or packing; workaround possible",
+   "cover": 14.8
+  },
+  {
+   "line": "PL09832",
+   "po": "PO09832",
+   "material": "PK-TAG",
+   "category": "Packaging",
+   "supplier": "S-LABEL-A",
+   "origin": "Local",
+   "criticality": "Medium",
+   "promised": "2026-11-10",
+   "need": "2026-10-28",
+   "days_to_need": -3,
+   "open_qty": 1679.0,
+   "risk": 99.9,
+   "band": "Critical",
+   "action": "Expedite today: call supplier, confirm dispatch date, re-sequence production",
+   "consequence": "Slows finishing or packing; workaround possible",
+   "cover": 14.5
+  }
+ ],
+ "early_warning": {
+  "summary": {
+   "decision_date": "30 Sep 2026",
+   "lines": 124,
+   "high": 9,
+   "medium": 19,
+   "low": 96,
+   "recall": 50.0,
+   "precision": 75.0,
+   "miss_rate_high": 88.9,
+   "miss_rate_low": 21.9,
+   "missed_by_model": 21
+  },
+  "rows": [
+   {
+    "line": "PL09638",
+    "po": "PO09638",
+    "material": "TR-ZIP",
+    "category": "Direct trim",
+    "supplier": "S-METAL-C",
+    "origin": "Import",
+    "criticality": "High",
+    "promised": "2026-10-28",
+    "need": "2026-10-19",
+    "days_to_need": 19,
+    "buffer": -9,
+    "qty": 487.0,
+    "risk": 99.7,
+    "band": "High",
+    "action": "Expedite and confirm production status; check alternate source",
+    "cover": 17.7,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09992",
+    "po": "PO09992",
+    "material": "MR-FILTER",
+    "category": "MRO spare",
+    "supplier": "S-MRO-C",
+    "origin": "Import",
+    "criticality": "Medium",
+    "promised": "2026-10-20",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": -7,
+    "qty": 2.0,
+    "risk": 95.8,
+    "band": "High",
+    "action": "Confirm production status with supplier this week",
+    "cover": 91.2,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09674",
+    "po": "PO09674",
+    "material": "TR-RIVET",
+    "category": "Direct trim",
+    "supplier": "S-METAL-C",
+    "origin": "Import",
+    "criticality": "Medium",
+    "promised": "2026-10-18",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": -5,
+    "qty": 14512.0,
+    "risk": 95.4,
+    "band": "High",
+    "action": "Confirm production status with supplier this week",
+    "cover": 15.6,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09632",
+    "po": "PO09632",
+    "material": "TR-ZIP",
+    "category": "Direct trim",
+    "supplier": "S-METAL-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-19",
+    "need": "2026-10-15",
+    "days_to_need": 15,
+    "buffer": -4,
+    "qty": 1639.0,
+    "risk": 94.2,
+    "band": "High",
+    "action": "Expedite and confirm production status; check alternate source",
+    "cover": 17.7,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09680",
+    "po": "PO09680",
+    "material": "TR-RIVET",
+    "category": "Direct trim",
+    "supplier": "S-METAL-B",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-18",
+    "need": "2026-10-17",
+    "days_to_need": 17,
+    "buffer": -1,
+    "qty": 11202.0,
+    "risk": 79.4,
+    "band": "High",
+    "action": "Confirm production status with supplier this week",
+    "cover": 15.6,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09764",
+    "po": "PO09764",
+    "material": "TR-SIZE",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-15",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": -2,
+    "qty": 588.0,
+    "risk": 78.3,
+    "band": "High",
+    "action": "Expedite and confirm production status; check alternate source",
+    "cover": 10.0,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09634",
+    "po": "PO09634",
+    "material": "TR-ZIP",
+    "category": "Direct trim",
+    "supplier": "S-METAL-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-18",
+    "need": "2026-10-17",
+    "days_to_need": 17,
+    "buffer": -1,
+    "qty": 587.0,
+    "risk": 75.5,
+    "band": "High",
+    "action": "Expedite and confirm production status; check alternate source",
+    "cover": 17.7,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09949",
+    "po": "PO09949",
+    "material": "IC-SOFTENER",
+    "category": "Process consumable",
+    "supplier": "S-CHEM-B",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-14",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": -1,
+    "qty": 8.0,
+    "risk": 71.8,
+    "band": "High",
+    "action": "Confirm production status with supplier this week",
+    "cover": 51.3,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09765",
+    "po": "PO09765",
+    "material": "TR-SIZE",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-B",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-14",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": -1,
+    "qty": 1550.0,
+    "risk": 71.6,
+    "band": "High",
+    "action": "Expedite and confirm production status; check alternate source",
+    "cover": 10.0,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09636",
+    "po": "PO09636",
+    "material": "TR-ZIP",
+    "category": "Direct trim",
+    "supplier": "S-METAL-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-17",
+    "need": "2026-10-18",
+    "days_to_need": 18,
+    "buffer": 1,
+    "qty": 1610.0,
+    "risk": 69.7,
+    "band": "Medium",
+    "action": "Monitor: request ASN 5 days before need",
+    "cover": 17.7,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09631",
+    "po": "PO09631",
+    "material": "TR-ZIP",
+    "category": "Direct trim",
+    "supplier": "S-METAL-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-15",
+    "need": "2026-10-15",
+    "days_to_need": 15,
+    "buffer": 0,
+    "qty": 1771.0,
+    "risk": 69.4,
+    "band": "Medium",
+    "action": "Monitor: request ASN 5 days before need",
+    "cover": 17.7,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09629",
+    "po": "PO09629",
+    "material": "TR-ZIP",
+    "category": "Direct trim",
+    "supplier": "S-METAL-C",
+    "origin": "Import",
+    "criticality": "High",
+    "promised": "2026-10-16",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": -3,
+    "qty": 1126.0,
+    "risk": 68.9,
+    "band": "Medium",
+    "action": "Monitor: request ASN 5 days before need",
+    "cover": 17.7,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09788",
+    "po": "PO09788",
+    "material": "TR-PATCH",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-14",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": -1,
+    "qty": 1087.0,
+    "risk": 68.7,
+    "band": "Medium",
+    "action": "Monitor: request ASN 5 days before need",
+    "cover": 29.3,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09633",
+    "po": "PO09633",
+    "material": "TR-ZIP",
+    "category": "Direct trim",
+    "supplier": "S-METAL-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-16",
+    "need": "2026-10-16",
+    "days_to_need": 16,
+    "buffer": 0,
+    "qty": 330.0,
+    "risk": 67.2,
+    "band": "Medium",
+    "action": "Monitor: request ASN 5 days before need",
+    "cover": 17.7,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09790",
+    "po": "PO09790",
+    "material": "TR-PATCH",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-15",
+    "need": "2026-10-15",
+    "days_to_need": 15,
+    "buffer": 0,
+    "qty": 1007.0,
+    "risk": 61.4,
+    "band": "Medium",
+    "action": "Monitor: request ASN 5 days before need",
+    "cover": 29.3,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09741",
+    "po": "PO09741",
+    "material": "TR-BRAND",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-C",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-13",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": 0,
+    "qty": 1142.0,
+    "risk": 61.1,
+    "band": "Medium",
+    "action": "Monitor: request ASN 5 days before need",
+    "cover": 21.2,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09771",
+    "po": "PO09771",
+    "material": "TR-SIZE",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-17",
+    "need": "2026-10-17",
+    "days_to_need": 17,
+    "buffer": 0,
+    "qty": 794.0,
+    "risk": 57.5,
+    "band": "Medium",
+    "action": "Monitor: request ASN 5 days before need",
+    "cover": 10.0,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09653",
+    "po": "PO09653",
+    "material": "TR-BUTTON",
+    "category": "Direct trim",
+    "supplier": "S-METAL-B",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-13",
+    "need": "2026-10-14",
+    "days_to_need": 14,
+    "buffer": 1,
+    "qty": 2498.0,
+    "risk": 56.4,
+    "band": "Medium",
+    "action": "Monitor: request ASN 5 days before need",
+    "cover": 27.3,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09984",
+    "po": "PO09984",
+    "material": "MR-DBELT",
+    "category": "MRO spare",
+    "supplier": "S-MRO-B",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-19",
+    "need": "2026-10-18",
+    "days_to_need": 18,
+    "buffer": -1,
+    "qty": 2.0,
+    "risk": 55.6,
+    "band": "Medium",
+    "action": "Monitor: request ASN 5 days before need",
+    "cover": 66.4,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09982",
+    "po": "PO09982",
+    "material": "MR-WSEAL",
+    "category": "MRO spare",
+    "supplier": "S-MRO-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-23",
+    "need": "2026-10-23",
+    "days_to_need": 23,
+    "buffer": 0,
+    "qty": 1.0,
+    "risk": 55.2,
+    "band": "Medium",
+    "action": "Monitor: request ASN 5 days before need",
+    "cover": 547.5,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09607",
+    "po": "PO09607",
+    "material": "DM-POCKET",
+    "category": "Direct material",
+    "supplier": "S-POCKET-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-13",
+    "need": "2026-10-14",
+    "days_to_need": 14,
+    "buffer": 1,
+    "qty": 621.0,
+    "risk": 54.2,
+    "band": "Medium",
+    "action": "Monitor: request ASN 5 days before need",
+    "cover": 0.0,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09981",
+    "po": "PO09981",
+    "material": "MR-WSEAL",
+    "category": "MRO spare",
+    "supplier": "S-MRO-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-16",
+    "need": "2026-10-18",
+    "days_to_need": 18,
+    "buffer": 2,
+    "qty": 2.0,
+    "risk": 53.7,
+    "band": "Medium",
+    "action": "Monitor: request ASN 5 days before need",
+    "cover": 547.5,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09683",
+    "po": "PO09683",
+    "material": "TR-RIVET",
+    "category": "Direct trim",
+    "supplier": "S-METAL-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-17",
+    "need": "2026-10-19",
+    "days_to_need": 19,
+    "buffer": 2,
+    "qty": 7340.0,
+    "risk": 52.0,
+    "band": "Medium",
+    "action": "Monitor: request ASN 5 days before need",
+    "cover": 15.6,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09640",
+    "po": "PO09640",
+    "material": "TR-ZIP",
+    "category": "Direct trim",
+    "supplier": "S-METAL-B",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-19",
+    "need": "2026-10-21",
+    "days_to_need": 21,
+    "buffer": 2,
+    "qty": 2920.0,
+    "risk": 51.9,
+    "band": "Medium",
+    "action": "Monitor: request ASN 5 days before need",
+    "cover": 17.7,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09681",
+    "po": "PO09681",
+    "material": "TR-RIVET",
+    "category": "Direct trim",
+    "supplier": "S-METAL-B",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-16",
+    "need": "2026-10-18",
+    "days_to_need": 18,
+    "buffer": 2,
+    "qty": 23909.0,
+    "risk": 51.4,
+    "band": "Medium",
+    "action": "Monitor: request ASN 5 days before need",
+    "cover": 15.6,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09676",
+    "po": "PO09676",
+    "material": "TR-RIVET",
+    "category": "Direct trim",
+    "supplier": "S-METAL-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-12",
+    "need": "2026-10-14",
+    "days_to_need": 14,
+    "buffer": 2,
+    "qty": 11494.0,
+    "risk": 49.5,
+    "band": "Medium",
+    "action": "Monitor: request ASN 5 days before need",
+    "cover": 15.6,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09795",
+    "po": "PO09795",
+    "material": "TR-PATCH",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-B",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-17",
+    "need": "2026-10-18",
+    "days_to_need": 18,
+    "buffer": 1,
+    "qty": 1209.0,
+    "risk": 48.5,
+    "band": "Medium",
+    "action": "Monitor: request ASN 5 days before need",
+    "cover": 29.3,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09722",
+    "po": "PO09722",
+    "material": "TR-CARE",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-B",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-13",
+    "need": "2026-10-15",
+    "days_to_need": 15,
+    "buffer": 2,
+    "qty": 389.0,
+    "risk": 47.5,
+    "band": "Medium",
+    "action": "Monitor: request ASN 5 days before need",
+    "cover": 26.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09654",
+    "po": "PO09654",
+    "material": "TR-BUTTON",
+    "category": "Direct trim",
+    "supplier": "S-METAL-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-11",
+    "need": "2026-10-15",
+    "days_to_need": 15,
+    "buffer": 4,
+    "qty": 1042.0,
+    "risk": 43.4,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 27.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09684",
+    "po": "PO09684",
+    "material": "TR-RIVET",
+    "category": "Direct trim",
+    "supplier": "S-METAL-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-17",
+    "need": "2026-10-20",
+    "days_to_need": 20,
+    "buffer": 3,
+    "qty": 9521.0,
+    "risk": 39.6,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 15.6,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09657",
+    "po": "PO09657",
+    "material": "TR-BUTTON",
+    "category": "Direct trim",
+    "supplier": "S-METAL-B",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-14",
+    "need": "2026-10-17",
+    "days_to_need": 17,
+    "buffer": 3,
+    "qty": 2018.0,
+    "risk": 38.3,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 27.3,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09799",
+    "po": "PO09799",
+    "material": "TR-PATCH",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-17",
+    "need": "2026-10-21",
+    "days_to_need": 21,
+    "buffer": 4,
+    "qty": 1236.0,
+    "risk": 35.3,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 29.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09977",
+    "po": "PO09977",
+    "material": "MR-LOOPER",
+    "category": "MRO spare",
+    "supplier": "S-MRO-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-09",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": 4,
+    "qty": 2.0,
+    "risk": 34.3,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 104.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09767",
+    "po": "PO09767",
+    "material": "TR-SIZE",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-B",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-13",
+    "need": "2026-10-15",
+    "days_to_need": 15,
+    "buffer": 2,
+    "qty": 1735.0,
+    "risk": 33.8,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 10.0,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09655",
+    "po": "PO09655",
+    "material": "TR-BUTTON",
+    "category": "Direct trim",
+    "supplier": "S-METAL-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-07",
+    "need": "2026-10-15",
+    "days_to_need": 15,
+    "buffer": 8,
+    "qty": 1870.0,
+    "risk": 33.1,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 27.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09628",
+    "po": "PO09628",
+    "material": "TR-ZIP",
+    "category": "Direct trim",
+    "supplier": "S-METAL-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-08",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": 5,
+    "qty": 1110.0,
+    "risk": 32.8,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 17.7,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09951",
+    "po": "PO09951",
+    "material": "IC-SOFTENER",
+    "category": "Process consumable",
+    "supplier": "S-CHEM-B",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-12",
+    "need": "2026-10-15",
+    "days_to_need": 15,
+    "buffer": 3,
+    "qty": 20.0,
+    "risk": 32.4,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 51.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09789",
+    "po": "PO09789",
+    "material": "TR-PATCH",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-10",
+    "need": "2026-10-14",
+    "days_to_need": 14,
+    "buffer": 4,
+    "qty": 1578.0,
+    "risk": 29.8,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 29.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09718",
+    "po": "PO09718",
+    "material": "TR-CARE",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-B",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-06",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": 7,
+    "qty": 5508.0,
+    "risk": 29.2,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 26.3,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09686",
+    "po": "PO09686",
+    "material": "TR-RIVET",
+    "category": "Direct trim",
+    "supplier": "S-METAL-C",
+    "origin": "Import",
+    "criticality": "Medium",
+    "promised": "2026-10-19",
+    "need": "2026-10-21",
+    "days_to_need": 21,
+    "buffer": 2,
+    "qty": 12883.0,
+    "risk": 28.6,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 15.6,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09744",
+    "po": "PO09744",
+    "material": "TR-BRAND",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-B",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-12",
+    "need": "2026-10-15",
+    "days_to_need": 15,
+    "buffer": 3,
+    "qty": 1858.0,
+    "risk": 28.5,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 21.2,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09612",
+    "po": "PO09612",
+    "material": "DM-POCKET",
+    "category": "Direct material",
+    "supplier": "S-POCKET-B",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-14",
+    "need": "2026-10-17",
+    "days_to_need": 17,
+    "buffer": 3,
+    "qty": 536.0,
+    "risk": 28.3,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 0.0,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09768",
+    "po": "PO09768",
+    "material": "TR-SIZE",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-B",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-11",
+    "need": "2026-10-15",
+    "days_to_need": 15,
+    "buffer": 4,
+    "qty": 807.0,
+    "risk": 28.0,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 10.0,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09608",
+    "po": "PO09608",
+    "material": "DM-POCKET",
+    "category": "Direct material",
+    "supplier": "S-POCKET-B",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-12",
+    "need": "2026-10-15",
+    "days_to_need": 15,
+    "buffer": 3,
+    "qty": 360.0,
+    "risk": 27.9,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 0.0,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09791",
+    "po": "PO09791",
+    "material": "TR-PATCH",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-B",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-12",
+    "need": "2026-10-15",
+    "days_to_need": 15,
+    "buffer": 3,
+    "qty": 957.0,
+    "risk": 27.7,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 29.3,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09948",
+    "po": "PO09948",
+    "material": "IC-SOFTENER",
+    "category": "Process consumable",
+    "supplier": "S-CHEM-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-09",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": 4,
+    "qty": 4.0,
+    "risk": 27.2,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 51.3,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09989",
+    "po": "PO09989",
+    "material": "MR-OIL",
+    "category": "MRO consumable",
+    "supplier": "S-MRO-B",
+    "origin": "Local",
+    "criticality": "Low",
+    "promised": "2026-10-10",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": 3,
+    "qty": 12.0,
+    "risk": 27.0,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 81.1,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09796",
+    "po": "PO09796",
+    "material": "TR-PATCH",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-B",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-15",
+    "need": "2026-10-19",
+    "days_to_need": 19,
+    "buffer": 4,
+    "qty": 918.0,
+    "risk": 27.0,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 29.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09990",
+    "po": "PO09990",
+    "material": "MR-OIL",
+    "category": "MRO consumable",
+    "supplier": "S-MRO-C",
+    "origin": "Import",
+    "criticality": "Low",
+    "promised": "2026-10-15",
+    "need": "2026-10-18",
+    "days_to_need": 18,
+    "buffer": 3,
+    "qty": 8.0,
+    "risk": 26.0,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 81.1,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09978",
+    "po": "PO09978",
+    "material": "MR-LOOPER",
+    "category": "MRO spare",
+    "supplier": "S-MRO-C",
+    "origin": "Import",
+    "criticality": "Medium",
+    "promised": "2026-10-17",
+    "need": "2026-10-18",
+    "days_to_need": 18,
+    "buffer": 1,
+    "qty": 1.0,
+    "risk": 25.6,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 104.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09933",
+    "po": "PO09933",
+    "material": "IC-DETERGENT",
+    "category": "Process consumable",
+    "supplier": "S-CHEM-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-12",
+    "need": "2026-10-18",
+    "days_to_need": 18,
+    "buffer": 6,
+    "qty": 20.0,
+    "risk": 24.2,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 52.9,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09980",
+    "po": "PO09980",
+    "material": "MR-WSEAL",
+    "category": "MRO spare",
+    "supplier": "S-MRO-B",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-13",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": 0,
+    "qty": 4.0,
+    "risk": 24.1,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 547.5,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09678",
+    "po": "PO09678",
+    "material": "TR-RIVET",
+    "category": "Direct trim",
+    "supplier": "S-METAL-B",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-07",
+    "need": "2026-10-15",
+    "days_to_need": 15,
+    "buffer": 8,
+    "qty": 9305.0,
+    "risk": 24.1,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 15.6,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09696",
+    "po": "PO09696",
+    "material": "TR-THREAD",
+    "category": "Direct trim",
+    "supplier": "S-THREAD-B",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-05",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": 8,
+    "qty": 305651.0,
+    "risk": 23.9,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 17.1,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09723",
+    "po": "PO09723",
+    "material": "TR-CARE",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-10",
+    "need": "2026-10-16",
+    "days_to_need": 16,
+    "buffer": 6,
+    "qty": 2922.0,
+    "risk": 23.8,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 26.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09953",
+    "po": "PO09953",
+    "material": "IC-SOFTENER",
+    "category": "Process consumable",
+    "supplier": "S-CHEM-B",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-11",
+    "need": "2026-10-16",
+    "days_to_need": 16,
+    "buffer": 5,
+    "qty": 23.0,
+    "risk": 22.7,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 51.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09856",
+    "po": "PO09856",
+    "material": "PK-CTN",
+    "category": "Packaging",
+    "supplier": "S-PACK-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-07",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": 6,
+    "qty": 40.0,
+    "risk": 22.2,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 19.4,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09614",
+    "po": "PO09614",
+    "material": "DM-POCKET",
+    "category": "Direct material",
+    "supplier": "S-POCKET-C",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-13",
+    "need": "2026-10-19",
+    "days_to_need": 19,
+    "buffer": 6,
+    "qty": 248.0,
+    "risk": 22.0,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 0.0,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09903",
+    "po": "PO09903",
+    "material": "PK-TAPE",
+    "category": "Packaging",
+    "supplier": "S-PACK-B",
+    "origin": "Local",
+    "criticality": "Low",
+    "promised": "2026-10-09",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": 4,
+    "qty": 112.0,
+    "risk": 21.8,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 16.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09587",
+    "po": "PO09587",
+    "material": "DM-DENIM",
+    "category": "Direct material",
+    "supplier": "S-DENIM-A",
+    "origin": "Interunit",
+    "criticality": "High",
+    "promised": "2026-10-08",
+    "need": "2026-10-16",
+    "days_to_need": 16,
+    "buffer": 8,
+    "qty": 2711.0,
+    "risk": 21.7,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 6.0,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09815",
+    "po": "PO09815",
+    "material": "PK-TAG",
+    "category": "Packaging",
+    "supplier": "S-LABEL-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-10",
+    "need": "2026-10-16",
+    "days_to_need": 16,
+    "buffer": 6,
+    "qty": 1644.0,
+    "risk": 21.6,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 14.5,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09971",
+    "po": "PO09971",
+    "material": "MR-BLADE",
+    "category": "MRO spare",
+    "supplier": "S-MRO-C",
+    "origin": "Import",
+    "criticality": "High",
+    "promised": "2026-10-09",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": 4,
+    "qty": 5.0,
+    "risk": 21.4,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 33.8,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09667",
+    "po": "PO09667",
+    "material": "TR-BUTTON",
+    "category": "Direct trim",
+    "supplier": "S-METAL-B",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-11",
+    "need": "2026-10-24",
+    "days_to_need": 24,
+    "buffer": 13,
+    "qty": 2722.0,
+    "risk": 21.1,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 27.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09659",
+    "po": "PO09659",
+    "material": "TR-BUTTON",
+    "category": "Direct trim",
+    "supplier": "S-METAL-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-10",
+    "need": "2026-10-18",
+    "days_to_need": 18,
+    "buffer": 8,
+    "qty": 668.0,
+    "risk": 20.9,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 27.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09698",
+    "po": "PO09698",
+    "material": "TR-THREAD",
+    "category": "Direct trim",
+    "supplier": "S-THREAD-B",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-07",
+    "need": "2026-10-14",
+    "days_to_need": 14,
+    "buffer": 7,
+    "qty": 201675.0,
+    "risk": 20.8,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 17.1,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09644",
+    "po": "PO09644",
+    "material": "TR-ZIP",
+    "category": "Direct trim",
+    "supplier": "S-METAL-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-18",
+    "need": "2026-10-24",
+    "days_to_need": 24,
+    "buffer": 6,
+    "qty": 2212.0,
+    "risk": 20.3,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 17.7,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09748",
+    "po": "PO09748",
+    "material": "TR-BRAND",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-10",
+    "need": "2026-10-17",
+    "days_to_need": 17,
+    "buffer": 7,
+    "qty": 2817.0,
+    "risk": 20.3,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 21.2,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09988",
+    "po": "PO09988",
+    "material": "MR-DIE",
+    "category": "MRO spare",
+    "supplier": "S-MRO-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-18",
+    "need": "2026-10-23",
+    "days_to_need": 23,
+    "buffer": 5,
+    "qty": 1.0,
+    "risk": 20.2,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 121.7,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09770",
+    "po": "PO09770",
+    "material": "TR-SIZE",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-10",
+    "need": "2026-10-17",
+    "days_to_need": 17,
+    "buffer": 7,
+    "qty": 2167.0,
+    "risk": 19.9,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 10.0,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09583",
+    "po": "PO09583",
+    "material": "DM-DENIM",
+    "category": "Direct material",
+    "supplier": "S-DENIM-A",
+    "origin": "Interunit",
+    "criticality": "High",
+    "promised": "2026-10-04",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": 9,
+    "qty": 3078.0,
+    "risk": 19.8,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 6.0,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09858",
+    "po": "PO09858",
+    "material": "PK-CTN",
+    "category": "Packaging",
+    "supplier": "S-PACK-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-07",
+    "need": "2026-10-14",
+    "days_to_need": 14,
+    "buffer": 7,
+    "qty": 124.0,
+    "risk": 19.1,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 19.4,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09697",
+    "po": "PO09697",
+    "material": "TR-THREAD",
+    "category": "Direct trim",
+    "supplier": "S-THREAD-B",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-05",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": 8,
+    "qty": 449040.0,
+    "risk": 19.1,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 17.1,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09670",
+    "po": "PO09670",
+    "material": "TR-BUTTON",
+    "category": "Direct trim",
+    "supplier": "S-METAL-C",
+    "origin": "Import",
+    "criticality": "High",
+    "promised": "2026-10-20",
+    "need": "2026-10-26",
+    "days_to_need": 26,
+    "buffer": 6,
+    "qty": 1451.0,
+    "risk": 19.0,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 27.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09811",
+    "po": "PO09811",
+    "material": "PK-TAG",
+    "category": "Packaging",
+    "supplier": "S-LABEL-B",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-03",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": 10,
+    "qty": 1924.0,
+    "risk": 18.8,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 14.5,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09588",
+    "po": "PO09588",
+    "material": "DM-DENIM",
+    "category": "Direct material",
+    "supplier": "S-DENIM-A",
+    "origin": "Interunit",
+    "criticality": "High",
+    "promised": "2026-10-08",
+    "need": "2026-10-17",
+    "days_to_need": 17,
+    "buffer": 9,
+    "qty": 2567.0,
+    "risk": 18.7,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 6.0,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09983",
+    "po": "PO09983",
+    "material": "MR-DBELT",
+    "category": "MRO spare",
+    "supplier": "S-MRO-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-07",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": 6,
+    "qty": 1.0,
+    "risk": 18.5,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 66.4,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09658",
+    "po": "PO09658",
+    "material": "TR-BUTTON",
+    "category": "Direct trim",
+    "supplier": "S-METAL-C",
+    "origin": "Import",
+    "criticality": "High",
+    "promised": "2026-10-11",
+    "need": "2026-10-17",
+    "days_to_need": 17,
+    "buffer": 6,
+    "qty": 1626.0,
+    "risk": 18.4,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 27.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09839",
+    "po": "PO09839",
+    "material": "PK-BAG",
+    "category": "Packaging",
+    "supplier": "S-PACK-C",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-10",
+    "need": "2026-10-17",
+    "days_to_need": 17,
+    "buffer": 7,
+    "qty": 1630.0,
+    "risk": 18.1,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 16.6,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09675",
+    "po": "PO09675",
+    "material": "TR-RIVET",
+    "category": "Direct trim",
+    "supplier": "S-METAL-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-07",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": 6,
+    "qty": 6777.0,
+    "risk": 18.0,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 15.6,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09862",
+    "po": "PO09862",
+    "material": "PK-CTN",
+    "category": "Packaging",
+    "supplier": "S-PACK-B",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-11",
+    "need": "2026-10-17",
+    "days_to_need": 17,
+    "buffer": 6,
+    "qty": 63.0,
+    "risk": 17.9,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 19.4,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09610",
+    "po": "PO09610",
+    "material": "DM-POCKET",
+    "category": "Direct material",
+    "supplier": "S-POCKET-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-08",
+    "need": "2026-10-16",
+    "days_to_need": 16,
+    "buffer": 8,
+    "qty": 542.0,
+    "risk": 17.7,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 0.0,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09606",
+    "po": "PO09606",
+    "material": "DM-POCKET",
+    "category": "Direct material",
+    "supplier": "S-POCKET-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-05",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": 8,
+    "qty": 575.0,
+    "risk": 17.5,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 0.0,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09726",
+    "po": "PO09726",
+    "material": "TR-CARE",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-B",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-11",
+    "need": "2026-10-18",
+    "days_to_need": 18,
+    "buffer": 7,
+    "qty": 687.0,
+    "risk": 17.2,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 26.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09597",
+    "po": "PO09597",
+    "material": "DM-DENIM",
+    "category": "Direct material",
+    "supplier": "S-DENIM-A",
+    "origin": "Interunit",
+    "criticality": "High",
+    "promised": "2026-10-12",
+    "need": "2026-10-23",
+    "days_to_need": 23,
+    "buffer": 11,
+    "qty": 1201.0,
+    "risk": 16.8,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 6.0,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09707",
+    "po": "PO09707",
+    "material": "TR-THREAD",
+    "category": "Direct trim",
+    "supplier": "S-THREAD-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-09",
+    "need": "2026-10-21",
+    "days_to_need": 21,
+    "buffer": 12,
+    "qty": 240669.0,
+    "risk": 16.7,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 17.1,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09643",
+    "po": "PO09643",
+    "material": "TR-ZIP",
+    "category": "Direct trim",
+    "supplier": "S-METAL-B",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-18",
+    "need": "2026-10-23",
+    "days_to_need": 23,
+    "buffer": 5,
+    "qty": 3034.0,
+    "risk": 16.6,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 17.7,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09592",
+    "po": "PO09592",
+    "material": "DM-DENIM",
+    "category": "Direct material",
+    "supplier": "S-DENIM-C",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-13",
+    "need": "2026-10-19",
+    "days_to_need": 19,
+    "buffer": 6,
+    "qty": 1225.0,
+    "risk": 16.2,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 6.0,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09585",
+    "po": "PO09585",
+    "material": "DM-DENIM",
+    "category": "Direct material",
+    "supplier": "S-DENIM-A",
+    "origin": "Interunit",
+    "criticality": "High",
+    "promised": "2026-10-05",
+    "need": "2026-10-15",
+    "days_to_need": 15,
+    "buffer": 10,
+    "qty": 4852.0,
+    "risk": 16.2,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 6.0,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09995",
+    "po": "PO09995",
+    "material": "SV-FREIGHT",
+    "category": "Outsourced service",
+    "supplier": "S-FREIGHT-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-05",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": 8,
+    "qty": 3.0,
+    "risk": 15.9,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": null,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09613",
+    "po": "PO09613",
+    "material": "DM-POCKET",
+    "category": "Direct material",
+    "supplier": "S-POCKET-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-07",
+    "need": "2026-10-18",
+    "days_to_need": 18,
+    "buffer": 11,
+    "qty": 519.0,
+    "risk": 15.8,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 0.0,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09838",
+    "po": "PO09838",
+    "material": "PK-BAG",
+    "category": "Packaging",
+    "supplier": "S-PACK-C",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-08",
+    "need": "2026-10-16",
+    "days_to_need": 16,
+    "buffer": 8,
+    "qty": 1931.0,
+    "risk": 15.7,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 16.6,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09860",
+    "po": "PO09860",
+    "material": "PK-CTN",
+    "category": "Packaging",
+    "supplier": "S-PACK-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-04",
+    "need": "2026-10-15",
+    "days_to_need": 15,
+    "buffer": 11,
+    "qty": 52.0,
+    "risk": 15.6,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 19.4,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09721",
+    "po": "PO09721",
+    "material": "TR-CARE",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-B",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-09",
+    "need": "2026-10-15",
+    "days_to_need": 15,
+    "buffer": 6,
+    "qty": 2169.0,
+    "risk": 15.5,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 26.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09863",
+    "po": "PO09863",
+    "material": "PK-CTN",
+    "category": "Packaging",
+    "supplier": "S-PACK-B",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-10",
+    "need": "2026-10-17",
+    "days_to_need": 17,
+    "buffer": 7,
+    "qty": 157.0,
+    "risk": 15.0,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 19.4,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09927",
+    "po": "PO09927",
+    "material": "IC-DETERGENT",
+    "category": "Process consumable",
+    "supplier": "S-CHEM-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-04",
+    "need": "2026-10-14",
+    "days_to_need": 14,
+    "buffer": 10,
+    "qty": 29.0,
+    "risk": 14.9,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 52.9,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09745",
+    "po": "PO09745",
+    "material": "TR-BRAND",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-07",
+    "need": "2026-10-15",
+    "days_to_need": 15,
+    "buffer": 8,
+    "qty": 2652.0,
+    "risk": 14.8,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 21.2,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09965",
+    "po": "PO09965",
+    "material": "IC-SOFTENER",
+    "category": "Process consumable",
+    "supplier": "S-CHEM-B",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-13",
+    "need": "2026-10-24",
+    "days_to_need": 24,
+    "buffer": 11,
+    "qty": 9.0,
+    "risk": 14.6,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 51.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09727",
+    "po": "PO09727",
+    "material": "TR-CARE",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-07",
+    "need": "2026-10-19",
+    "days_to_need": 19,
+    "buffer": 12,
+    "qty": 2950.0,
+    "risk": 14.5,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 26.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09747",
+    "po": "PO09747",
+    "material": "TR-BRAND",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-05",
+    "need": "2026-10-17",
+    "days_to_need": 17,
+    "buffer": 12,
+    "qty": 1922.0,
+    "risk": 14.5,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 21.2,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09930",
+    "po": "PO09930",
+    "material": "IC-DETERGENT",
+    "category": "Process consumable",
+    "supplier": "S-CHEM-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-08",
+    "need": "2026-10-16",
+    "days_to_need": 16,
+    "buffer": 8,
+    "qty": 7.0,
+    "risk": 14.5,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 52.9,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09794",
+    "po": "PO09794",
+    "material": "TR-PATCH",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-B",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-10",
+    "need": "2026-10-17",
+    "days_to_need": 17,
+    "buffer": 7,
+    "qty": 2144.0,
+    "risk": 13.8,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 29.3,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09746",
+    "po": "PO09746",
+    "material": "TR-BRAND",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-B",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-07",
+    "need": "2026-10-16",
+    "days_to_need": 16,
+    "buffer": 9,
+    "qty": 2260.0,
+    "risk": 13.5,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 21.2,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09637",
+    "po": "PO09637",
+    "material": "TR-ZIP",
+    "category": "Direct trim",
+    "supplier": "S-METAL-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-11",
+    "need": "2026-10-19",
+    "days_to_need": 19,
+    "buffer": 8,
+    "qty": 1804.0,
+    "risk": 13.4,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 17.7,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09590",
+    "po": "PO09590",
+    "material": "DM-DENIM",
+    "category": "Direct material",
+    "supplier": "S-DENIM-B",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-08",
+    "need": "2026-10-18",
+    "days_to_need": 18,
+    "buffer": 10,
+    "qty": 1553.0,
+    "risk": 13.4,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 6.0,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09904",
+    "po": "PO09904",
+    "material": "PK-TAPE",
+    "category": "Packaging",
+    "supplier": "S-PACK-B",
+    "origin": "Local",
+    "criticality": "Low",
+    "promised": "2026-10-06",
+    "need": "2026-10-14",
+    "days_to_need": 14,
+    "buffer": 8,
+    "qty": 90.0,
+    "risk": 13.3,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 16.3,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09797",
+    "po": "PO09797",
+    "material": "TR-PATCH",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-08",
+    "need": "2026-10-19",
+    "days_to_need": 19,
+    "buffer": 11,
+    "qty": 3631.0,
+    "risk": 13.2,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 29.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09729",
+    "po": "PO09729",
+    "material": "TR-CARE",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-10",
+    "need": "2026-10-20",
+    "days_to_need": 20,
+    "buffer": 10,
+    "qty": 2673.0,
+    "risk": 13.0,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 26.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09787",
+    "po": "PO09787",
+    "material": "TR-PATCH",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-03",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": 10,
+    "qty": 2233.0,
+    "risk": 13.0,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 29.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09719",
+    "po": "PO09719",
+    "material": "TR-CARE",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-C",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-02",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": 11,
+    "qty": 1793.0,
+    "risk": 12.9,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 26.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09728",
+    "po": "PO09728",
+    "material": "TR-CARE",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-10",
+    "need": "2026-10-19",
+    "days_to_need": 19,
+    "buffer": 9,
+    "qty": 1233.0,
+    "risk": 12.7,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 26.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09792",
+    "po": "PO09792",
+    "material": "TR-PATCH",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-07",
+    "need": "2026-10-16",
+    "days_to_need": 16,
+    "buffer": 9,
+    "qty": 1501.0,
+    "risk": 12.7,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 29.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09743",
+    "po": "PO09743",
+    "material": "TR-BRAND",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-B",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-04",
+    "need": "2026-10-14",
+    "days_to_need": 14,
+    "buffer": 10,
+    "qty": 1520.0,
+    "risk": 12.7,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 21.2,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09772",
+    "po": "PO09772",
+    "material": "TR-SIZE",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-B",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-09",
+    "need": "2026-10-18",
+    "days_to_need": 18,
+    "buffer": 9,
+    "qty": 1915.0,
+    "risk": 12.5,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 10.0,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09733",
+    "po": "PO09733",
+    "material": "TR-CARE",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-B",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-14",
+    "need": "2026-10-23",
+    "days_to_need": 23,
+    "buffer": 9,
+    "qty": 878.0,
+    "risk": 12.4,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 26.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09762",
+    "po": "PO09762",
+    "material": "TR-BRAND",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-17",
+    "need": "2026-10-27",
+    "days_to_need": 27,
+    "buffer": 10,
+    "qty": 1698.0,
+    "risk": 12.3,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 21.2,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09645",
+    "po": "PO09645",
+    "material": "TR-ZIP",
+    "category": "Direct trim",
+    "supplier": "S-METAL-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-15",
+    "need": "2026-10-24",
+    "days_to_need": 24,
+    "buffer": 9,
+    "qty": 2693.0,
+    "risk": 11.9,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 17.7,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09742",
+    "po": "PO09742",
+    "material": "TR-BRAND",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-B",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-03",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": 10,
+    "qty": 952.0,
+    "risk": 11.9,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 21.2,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09809",
+    "po": "PO09809",
+    "material": "TR-PATCH",
+    "category": "Direct trim",
+    "supplier": "S-LABEL-B",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-18",
+    "need": "2026-10-28",
+    "days_to_need": 28,
+    "buffer": 10,
+    "qty": 974.0,
+    "risk": 11.8,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 29.3,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09935",
+    "po": "PO09935",
+    "material": "IC-DETERGENT",
+    "category": "Process consumable",
+    "supplier": "S-CHEM-C",
+    "origin": "Import",
+    "criticality": "Medium",
+    "promised": "2026-10-12",
+    "need": "2026-10-19",
+    "days_to_need": 19,
+    "buffer": 7,
+    "qty": 12.0,
+    "risk": 11.0,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 52.9,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09816",
+    "po": "PO09816",
+    "material": "PK-TAG",
+    "category": "Packaging",
+    "supplier": "S-LABEL-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-08",
+    "need": "2026-10-17",
+    "days_to_need": 17,
+    "buffer": 9,
+    "qty": 1768.0,
+    "risk": 10.2,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 14.5,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09821",
+    "po": "PO09821",
+    "material": "PK-TAG",
+    "category": "Packaging",
+    "supplier": "S-LABEL-A",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-06",
+    "need": "2026-10-20",
+    "days_to_need": 20,
+    "buffer": 14,
+    "qty": 1333.0,
+    "risk": 9.1,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 14.5,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09635",
+    "po": "PO09635",
+    "material": "TR-ZIP",
+    "category": "Direct trim",
+    "supplier": "S-METAL-A",
+    "origin": "Local",
+    "criticality": "High",
+    "promised": "2026-10-07",
+    "need": "2026-10-17",
+    "days_to_need": 17,
+    "buffer": 10,
+    "qty": 885.0,
+    "risk": 8.8,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 17.7,
+    "outcome": "Missed need date"
+   },
+   {
+    "line": "PL09986",
+    "po": "PO09986",
+    "material": "MR-DIE",
+    "category": "MRO spare",
+    "supplier": "S-MRO-B",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-05",
+    "need": "2026-10-13",
+    "days_to_need": 13,
+    "buffer": 8,
+    "qty": 3.0,
+    "risk": 4.7,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 121.7,
+    "outcome": "Ready by need"
+   },
+   {
+    "line": "PL09987",
+    "po": "PO09987",
+    "material": "MR-DIE",
+    "category": "MRO spare",
+    "supplier": "S-MRO-B",
+    "origin": "Local",
+    "criticality": "Medium",
+    "promised": "2026-10-09",
+    "need": "2026-10-18",
+    "days_to_need": 18,
+    "buffer": 9,
+    "qty": 2.0,
+    "risk": 3.3,
+    "band": "Low",
+    "action": "Routine follow-up",
+    "cover": 121.7,
+    "outcome": "Ready by need"
+   }
+  ]
+ },
+ "scenarios": [
+  {
+   "scenario": "Demand +20%",
+   "materials_below_rop": 18,
+   "change_vs_base": 3,
+   "extra_rop_value_PKR": 938821.0,
+   "note": "Normal-approximation ROP recomputed from M2 parameters; intermittent MRO spares are approximate."
+  },
+  {
+   "scenario": "Supplier lead time +7 days",
+   "materials_below_rop": 19,
+   "change_vs_base": 4,
+   "extra_rop_value_PKR": 1579547.0,
+   "note": "Normal-approximation ROP recomputed from M2 parameters; intermittent MRO spares are approximate."
+  },
+  {
+   "scenario": "Demand +20% and lead time +7 days",
+   "materials_below_rop": 20,
+   "change_vs_base": 5,
+   "extra_rop_value_PKR": 2834277.0,
+   "note": "Normal-approximation ROP recomputed from M2 parameters; intermittent MRO spares are approximate."
+  },
+  {
+   "scenario": "Inventory -10% target",
+   "materials_below_rop": 15,
+   "change_vs_base": 0,
+   "extra_rop_value_PKR": -111338.0,
+   "note": "Target cut PKR 111,338; on-hand above ROP worth PKR 15,198 can be released without breaching ROP."
+  },
+  {
+   "scenario": "Critical material delay",
+   "materials_below_rop": 15,
+   "change_vs_base": 0,
+   "extra_rop_value_PKR": 0.0,
+   "note": "11 open high-criticality lines; denim cover 6.0 days."
+  },
+  {
+   "scenario": "Five POs needing attention",
+   "materials_below_rop": 15,
+   "change_vs_base": 0,
+   "extra_rop_value_PKR": 0.0,
+   "note": "PL09652 TR-BUTTON (Critical); PL09638 TR-ZIP (Critical); PL09642 TR-ZIP (Critical); PL09778 TR-SIZE (Critical); PL09735 TR-CARE (Critical)"
+  }
+ ],
+ "risk": [
+  {
+   "id": "R1",
+   "risk": "Late supplier deliveries starve production",
+   "area": "Procurement",
+   "likelihood": 5,
+   "impact": 5,
+   "evidence": "Only 48.5% of PO lines ready by need date; OTIF 51.2%",
+   "mitigation": "Expedite ML-flagged lines; qualify local backup source for denim and metal trims",
+   "trigger": "Ready-by-need below 60% for 2 consecutive months",
+   "owner": "Head of Procurement",
+   "score": 25,
+   "rating": "Critical"
+  },
+  {
+   "id": "R2",
+   "risk": "Critical materials below reorder point",
+   "area": "Inventory",
+   "likelihood": 4,
+   "impact": 4,
+   "evidence": "19 of 26 item-locations at or below proposed ROP",
+   "mitigation": "Release recommended replenishment lots; move to daily inventory-position trigger (M2)",
+   "trigger": "Any A-class item below ROP for more than 2 days",
+   "owner": "Inventory Planning",
+   "score": 16,
+   "rating": "High"
+  },
+  {
+   "id": "R5",
+   "risk": "Payables backlog damages supplier relationships",
+   "area": "Finance",
+   "likelihood": 4,
+   "impact": 3,
+   "evidence": "PKR 60.3m overdue of PKR 154.9m open AP",
+   "mitigation": "Clear 61+ day invoices on hold; resolve three-way-match exceptions weekly",
+   "trigger": "Overdue share above 25%",
+   "owner": "Finance Controller",
+   "score": 12,
+   "rating": "Medium"
+  },
+  {
+   "id": "R9",
+   "risk": "Machine spare stockout stops a line",
+   "area": "MRO",
+   "likelihood": 3,
+   "impact": 4,
+   "evidence": "Intermittent MRO spares (loopers, wash seals, belts) at or below floor",
+   "mitigation": "Critical-spare floor of 2; monthly spares review",
+   "trigger": "Any critical spare at zero",
+   "owner": "Maintenance",
+   "score": 12,
+   "rating": "Medium"
+  },
+  {
+   "id": "R3",
+   "risk": "Denim single-site dependency (N-Denim interunit)",
+   "area": "Supply continuity",
+   "likelihood": 2,
+   "impact": 5,
+   "evidence": "Denim cover 6.0 days vs lead time 13.5 days",
+   "mitigation": "Hold 1 lot of safety stock at garment site; pre-approve an external mill for emergency buys",
+   "trigger": "Interunit lead time above 17 days",
+   "owner": "COO",
+   "score": 10,
+   "rating": "Medium"
+  },
+  {
+   "id": "R4",
+   "risk": "Forecast bias in buyer-driven export demand",
+   "area": "Demand",
+   "likelihood": 3,
+   "impact": 3,
+   "evidence": "Holdout WAPE 17.4%, tracking signal -1.02",
+   "mitigation": "Reforecast monthly with the latest buyer bookings",
+   "trigger": "Tracking signal outside +/-4 or two weeks off forecast by more than 10%",
+   "owner": "Demand Planning",
+   "score": 9,
+   "rating": "Medium"
+  },
+  {
+   "id": "R6",
+   "risk": "FX and imported material cost shock",
+   "area": "Commercial",
+   "likelihood": 3,
+   "impact": 3,
+   "evidence": "M4 scenarios: FX +15% and material cost +12% raise external cost",
+   "mitigation": "Index-linked contracts; local alternates for imported trims",
+   "trigger": "PKR/USD move above 10% in a quarter",
+   "owner": "Head of Procurement",
+   "score": 9,
+   "rating": "Medium"
+  },
+  {
+   "id": "R7",
+   "risk": "Quality escapes from suppliers",
+   "area": "Quality",
+   "likelihood": 2,
+   "impact": 3,
+   "evidence": "17 open NCRs; 0.50% of received quantity rejected",
+   "mitigation": "Supplier corrective action plans; incoming inspection for repeat offenders",
+   "trigger": "Defect rate doubles (M4 scenario)",
+   "owner": "QA Manager",
+   "score": 6,
+   "rating": "Low"
+  },
+  {
+   "id": "R10",
+   "risk": "Outbound transport emissions and fuel cost",
+   "area": "ESG",
+   "likelihood": 3,
+   "impact": 2,
+   "evidence": "Base network ~3.6 t CO2e over 24 months (assumed factors)",
+   "mitigation": "Consolidate loads, prefer the MILP network; track fuel index monthly",
+   "trigger": "Fuel +15% (M3 scenario)",
+   "owner": "Distribution Manager",
+   "score": 6,
+   "rating": "Low"
+  },
+  {
+   "id": "R8",
+   "risk": "Distribution DC switch disrupts service",
+   "area": "Network",
+   "likelihood": 2,
+   "impact": 2,
+   "evidence": "M3: Lahore east DC saves ~0.4% landed cost; keep Sheikhupura as fallback",
+   "mitigation": "Pilot before full switch; retain fallback lane contracts",
+   "trigger": "OTIF of pilot zones below 92%",
+   "owner": "Distribution Manager",
+   "score": 4,
+   "rating": "Low"
+  }
+ ],
+ "esg": [
+  {
+   "pillar": "Environmental",
+   "indicator": "Outbound road CO2e, As-is plan (24 months)",
+   "value": 3.7,
+   "unit": "t CO2e",
+   "per_unit": 56.2,
+   "per_unit_label": "g CO2e per pair",
+   "basis": "M3 plan_flows pairs x road km x 0.75 kg/pair x 0.10 kg CO2e/t-km",
+   "provenance": "DERIVED from SYNTHETIC flows + ASSUMED factors"
+  },
+  {
+   "pillar": "Environmental",
+   "indicator": "Outbound road CO2e, Network MILP plan (24 months)",
+   "value": 3.6,
+   "unit": "t CO2e",
+   "per_unit": 55.1,
+   "per_unit_label": "g CO2e per pair",
+   "basis": "M3 plan_flows pairs x road km x 0.75 kg/pair x 0.10 kg CO2e/t-km",
+   "provenance": "DERIVED from SYNTHETIC flows + ASSUMED factors"
+  },
+  {
+   "pillar": "Environmental",
+   "indicator": "Outbound road CO2e, Transport LP plan (24 months)",
+   "value": 3.5,
+   "unit": "t CO2e",
+   "per_unit": 52.7,
+   "per_unit_label": "g CO2e per pair",
+   "basis": "M3 plan_flows pairs x road km x 0.75 kg/pair x 0.10 kg CO2e/t-km",
+   "provenance": "DERIVED from SYNTHETIC flows + ASSUMED factors"
+  },
+  {
+   "pillar": "Environmental",
+   "indicator": "Local share of external spend",
+   "value": 96.3,
+   "unit": "%",
+   "per_unit": null,
+   "per_unit_label": "",
+   "basis": "M4 external commitment, origin = Local",
+   "provenance": "DERIVED from SYNTHETIC"
+  },
+  {
+   "pillar": "Environmental",
+   "indicator": "Received material rejected at QA",
+   "value": 0.5,
+   "unit": "% of received qty",
+   "per_unit": null,
+   "per_unit_label": "",
+   "basis": "M4 rejected / received quantity",
+   "provenance": "DERIVED from SYNTHETIC"
+  },
+  {
+   "pillar": "Social",
+   "indicator": "Supplier invoices overdue",
+   "value": 38.9,
+   "unit": "% of open AP",
+   "per_unit": null,
+   "per_unit_label": "",
+   "basis": "M4 overdue / open payables (late payment burdens small local suppliers)",
+   "provenance": "DERIVED from SYNTHETIC"
+  },
+  {
+   "pillar": "Governance",
+   "indicator": "Competitively sourced PO lines",
+   "value": 35.0,
+   "unit": "% of lines",
+   "per_unit": null,
+   "per_unit_label": "",
+   "basis": "M4 competitive_flag",
+   "provenance": "DERIVED from SYNTHETIC"
+  },
+  {
+   "pillar": "Governance",
+   "indicator": "Supplier concentration (HHI)",
+   "value": 1771.0,
+   "unit": "index 0-10,000",
+   "per_unit": null,
+   "per_unit_label": "",
+   "basis": "M4 external spend shares; >2,500 = highly concentrated",
+   "provenance": "DERIVED from SYNTHETIC"
+  },
+  {
+   "pillar": "Environmental",
+   "indicator": "Water and energy per pair",
+   "value": null,
+   "unit": "not modelled",
+   "per_unit": null,
+   "per_unit_label": "",
+   "basis": "Needs metered wash-line and dyeing data; excluded rather than invented",
+   "provenance": "DATA GAP"
+  }
+ ]
+}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const $ = s => document.querySelector(s);
+const fmt = (v, d = 0) => v == null || isNaN(v) ? "–" : Number(v).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
+const pkr = (v, d = 1) => v == null ? "–" : "PKR " + fmt(v, d) + "m";
+const pct = (v, d = 1) => v == null ? "–" : fmt(v, d) + "%";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const ST = {good: ["st-good", "✓"], warn: ["st-warn", "!"], serious: ["st-serious", "!!"], crit: ["st-crit", "✕"], none: ["st-none", ""]};
+const pill = (txt, st) => `<span class="pill ${ST[st][0]}"><i aria-hidden="true"></i>${esc(txt)}</span>`;
+const statusOf = s => ({"Reorder now": "crit", "Approaching ROP": "warn", "Excess / slow": "serious", "Healthy": "good",
+  "Critical": "crit", "High": "serious", "Medium": "warn", "Low": "good", "Missed need date": "crit", "Ready by need": "good"}[s] || "none");
+
+/* ---------- header ---------- */
+$("#subtitle").textContent = `${D.company} · ${D.product} · SKU ${D.sku} · MGT-353 Capstone`;
+$("#asof").textContent = `Data as of ${D.as_of}. Fixed seed ${D.seed}.`;
+$("#foot").innerHTML = `Built from the repository's Milestone 1–4 outputs by <code>05-Capstone/src/capstone.py</code>. ${esc(D.disclosure)} Works offline; no external libraries.`;
+
+/* ---------- theme ---------- */
+const themeBtn = $("#theme");
+function setTheme(t) { document.documentElement.dataset.theme = t; themeBtn.setAttribute("aria-pressed", t === "dark"); themeBtn.textContent = t === "dark" ? "Light mode" : "Dark mode"; redraw(); }
+themeBtn.onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark", themeBtn.textContent = "Light mode", themeBtn.setAttribute("aria-pressed", "true");
+
+/* ---------- tabs (WAI-ARIA pattern) ---------- */
+const tabs = [...document.querySelectorAll('[role=tab]')];
+function activate(tab, focus = true) {
+  tabs.forEach(t => { const on = t === tab; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute("aria-controls")).classList.toggle("on", on); });
+  if (focus) tab.focus();
+  history.replaceState(null, "", "#" + tab.id.slice(2)); redraw();
+}
+tabs.forEach((t, i) => { t.onclick = () => activate(t); t.onkeydown = e => {
+  const k = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (k) { e.preventDefault(); activate(tabs[(i + k + tabs.length) % tabs.length]); }
+  if (e.key === "Home") { e.preventDefault(); activate(tabs[0]); } if (e.key === "End") { e.preventDefault(); activate(tabs[tabs.length - 1]); } }; });
+
+/* ---------- tooltip ---------- */
+const tip = $("#tip");
+function showTip(e, html) { tip.innerHTML = html; tip.style.display = "block"; const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8); tip.style.left = x + "px"; tip.style.top = (e.clientY + 14) + "px"; }
+const hideTip = () => tip.style.display = "none";
+
+/* ---------- tables ---------- */
+function table(el, cols, rows, opts = {}) {
+  const host = typeof el === "string" ? $(el) : el;
+  let sortKey = opts.sort || null, dir = opts.dir || -1;
+  function render() {
+    const data = sortKey ? [...rows].sort((a, b) => { const x = a[sortKey], y = b[sortKey]; return (x == null) - (y == null) || (x > y ? 1 : x < y ? -1 : 0) * dir; }) : rows;
+    host.innerHTML = `<table><caption class="small" style="text-align:left;padding:6px 9px">${esc(opts.caption || "")}</caption><thead><tr>${cols.map(c => `<th scope="col" class="${c.n ? "n" : ""}"><button data-k="${c.k}" aria-label="Sort by ${esc(c.h)}">${esc(c.h)}</button></th>`).join("")}</tr></thead><tbody>${
+      data.length ? data.map(r => `<tr>${cols.map(c => `<td class="${c.n ? "n" : ""}">${c.f ? c.f(r[c.k], r) : esc(r[c.k])}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${cols.length}">No rows match the filters.</td></tr>`}</tbody></table>`;
+    host.querySelectorAll("th button").forEach(b => b.onclick = () => { const k = b.dataset.k; dir = sortKey === k ? -dir : -1; sortKey = k; render(); });
+  }
+  render();
+}
+
+/* ---------- charts (inline SVG, no libraries) ---------- */
+function tableView(host, cols, rows) {
+  const d = document.createElement("details"); d.className = "tv";
+  d.innerHTML = `<summary>Show data table</summary><div class="tablewrap" style="max-height:260px"><table><thead><tr>${cols.map(c => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((v, i) => `<td class="${i ? "n" : ""}">${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  host.appendChild(d);
+}
+function lineChart(id, o) {
+  const host = $(id); if (!host || !host.offsetParent) return; host.innerHTML = "";
+  const W = Math.max(320, host.clientWidth), H = o.height || 260, m = {l: 48, r: 16, t: 8, b: 28};
+  const xs = o.x, n = xs.length, all = o.series.flatMap(s => s.y.filter(v => v != null));
+  let lo = o.yMin ?? Math.min(0, ...all), hi = o.yMax ?? Math.max(...all) * 1.08; if (hi === lo) hi = lo + 1;
+  const X = i => m.l + (W - m.l - m.r) * (n === 1 ? .5 : i / (n - 1)), Y = v => H - m.b - (H - m.t - m.b) * (v - lo) / (hi - lo);
+  const ticks = 4, grid = [...Array(ticks + 1)].map((_, i) => lo + (hi - lo) * i / ticks);
+  const step = Math.ceil(n / Math.max(2, Math.floor((W - m.l) / 90)));
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label)}">`;
+  if (o.band) s += `<rect x="${X(o.band[0])}" y="${m.t}" width="${X(o.band[1]) - X(o.band[0])}" height="${H - m.t - m.b}" fill="var(--band)"/><text x="${X(o.band[0]) + 4}" y="${m.t + 12}">${esc(o.bandLabel || "")}</text>`;
+  grid.forEach(g => s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(g)}" y2="${Y(g)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${Y(g) + 4}" text-anchor="end">${o.yFmt ? o.yFmt(g) : fmt(g)}</text>`);
+  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(lo)}" y2="${Y(lo)}" stroke="var(--axis)"/>`;
+  if (o.ref != null) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(o.ref)}" y2="${Y(o.ref)}" stroke="var(--ink-2)" stroke-dasharray="3 3"/><text x="${W - m.r}" y="${Y(o.ref) - 4}" text-anchor="end">${esc(o.refLabel)}</text>`;
+  for (let i = 0; i < n; i += step) s += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle">${esc(o.xFmt ? o.xFmt(xs[i]) : xs[i])}</text>`;
+  o.series.forEach(se => {
+    let d = "", pen = false; se.y.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? "L" : "M") + X(i).toFixed(1) + "," + Y(v).toFixed(1); pen = true; });
+    s += `<path d="${d}" fill="none" stroke="${se.color}" stroke-width="2" stroke-linejoin="round" ${se.dash ? 'stroke-dasharray="5 4"' : ""}/>`;
+  });
+  (o.marks || []).forEach(mk => s += `<circle cx="${X(mk.i)}" cy="${Y(mk.v)}" r="4.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>`);
+  s += `<line id="xh" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" stroke="var(--axis)" visibility="hidden"/><rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent" class="hit"/></svg>`;
+  host.innerHTML = `<div class="legend">${o.series.map(se => `<span><i class="${se.dash ? "dash" : ""}" style="background:${se.color};color:${se.color}"></i>${esc(se.name)}</span>`).join("")}${(o.marks || []).length ? '<span>○ annotated event</span>' : ""}</div>` + s;
+  const svg = host.querySelector("svg"), xh = svg.querySelector("#xh");
+  svg.querySelector(".hit").addEventListener("mousemove", e => {
+    const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) * W / b.width, i = Math.max(0, Math.min(n - 1, Math.round((px - m.l) / (W - m.l - m.r) * (n - 1))));
+    xh.setAttribute("x1", X(i)); xh.setAttribute("x2", X(i)); xh.setAttribute("visibility", "visible");
+    showTip(e, `<b>${esc(o.xFmt ? o.xFmt(xs[i], true) : xs[i])}</b>` + o.series.filter(se => se.y[i] != null).map(se => `${esc(se.name)}: ${o.yFmt ? o.yFmt(se.y[i], true) : fmt(se.y[i])}`).join("<br>") + (o.note && o.note(i) ? `<br><i>${esc(o.note(i))}</i>` : ""));
+  });
+  svg.querySelector(".hit").addEventListener("mouseleave", () => { hideTip(); xh.setAttribute("visibility", "hidden"); });
+  tableView(host, [o.xName || "Period", ...o.series.map(se => se.name)], xs.map((x, i) => [x, ...o.series.map(se => se.y[i] == null ? "" : fmt(se.y[i], o.dec ?? 1))]));
+}
+function hbar(id, rows, o = {}) {
+  const host = $(id); if (!host || !host.offsetParent) return; host.innerHTML = "";
+  const W = Math.max(320, host.clientWidth), bh = 18, gap = 8, lw = o.labelW || 150, H = rows.length * (bh + gap) + 24;
+  const max = o.max ?? Math.max(...rows.map(r => r.v)) * 1.12, X = v => lw + (W - lw - 56) * Math.min(v, max) / max;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label)}">`;
+  if (o.ref != null) s += `<line x1="${X(o.ref)}" x2="${X(o.ref)}" y1="0" y2="${H - 20}" stroke="var(--ink-2)" stroke-dasharray="3 3"/><text x="${X(o.ref) + 4}" y="${H - 6}">${esc(o.refLabel || "")}</text>`;
+  rows.forEach((r, i) => { const y = i * (bh + gap) + 4, w = Math.max(2, X(r.v) - lw);
+    s += `<g class="bar" data-i="${i}"><rect x="0" y="${y - 3}" width="${W}" height="${bh + 6}" fill="transparent"/><text x="${lw - 8}" y="${y + 13}" text-anchor="end" style="fill:var(--ink)">${esc(r.label)}</text><path d="M${lw},${y}h${w - 4}a4,4 0 0 1 4,4v${bh - 8}a4,4 0 0 1 -4,4h${-(w - 4)}z" fill="${r.color || "var(--s1)"}"/><text x="${lw + w + 6}" y="${y + 13}">${esc(o.fmt ? o.fmt(r.v) : fmt(r.v, 1))}${r.over ? " ▸" : ""}</text></g>`; });
+  s += `<line x1="${lw}" x2="${lw}" y1="0" y2="${H - 20}" stroke="var(--axis)"/></svg>`;
+  host.innerHTML = (o.legend || "") + s;
+  host.querySelectorAll(".bar").forEach(g => { const r = rows[+g.dataset.i]; g.onmousemove = e => showTip(e, `<b>${esc(r.label)}</b>${esc(r.tip || (o.fmt ? o.fmt(r.v) : fmt(r.v, 1)))}`); g.onmouseleave = hideTip; });
+  tableView(host, [o.catName || "Item", o.valName || "Value"], rows.map(r => [r.label, o.fmt ? o.fmt(r.v) : fmt(r.v, 2)]));
+}
+function vbars(id, rows, o = {}) {
+  const host = $(id); if (!host || !host.offsetParent) return; host.innerHTML = "";
+  const W = Math.max(320, host.clientWidth), H = 240, m = {l: 40, r: 8, t: 10, b: 30}, n = rows.length, bw = (W - m.l - m.r) / n;
+  const max = o.max || 100, Y = v => H - m.b - (H - m.t - m.b) * v / max;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label)}">`;
+  [0, 25, 50, 75, 100].forEach(g => s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(g)}" y2="${Y(g)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${Y(g) + 4}" text-anchor="end">${g}%</text>`);
+  if (o.ref != null) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(o.ref)}" y2="${Y(o.ref)}" stroke="var(--ink-2)" stroke-dasharray="3 3"/><text x="${W - m.r}" y="${Y(o.ref) - 4}" text-anchor="end">${esc(o.refLabel)}</text>`;
+  rows.forEach((r, i) => { const x = m.l + i * bw + 3, w = bw - 6, y = Y(r.v), h = H - m.b - y;
+    s += `<g class="bar" data-i="${i}"><rect x="${m.l + i * bw}" y="${m.t}" width="${bw}" height="${H - m.t - m.b}" fill="transparent"/><path d="M${x},${H - m.b}v${-(h - 4)}a4,4 0 0 1 4,-4h${w - 8}a4,4 0 0 1 4,4v${h - 4}z" fill="${r.color || "var(--s1)"}"/><text x="${x + w / 2}" y="${H - 12}" text-anchor="middle">${esc(r.label)}</text></g>`; });
+  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--axis)"/></svg>`;
+  host.innerHTML = s;
+  host.querySelectorAll(".bar").forEach(g => { const r = rows[+g.dataset.i]; g.onmousemove = e => showTip(e, r.tip); g.onmouseleave = hideTip; });
+  tableView(host, o.cols, rows.map(r => r.row));
+}
+
+/* ---------- tiles ---------- */
+const tile = (lbl, val, note, st) => `<div class="card tile"><div class="lbl">${esc(lbl)}</div><div class="val">${val}</div><div class="note">${st ? pill(st[0], st[1]) + " " : ""}${note || ""}</div></div>`;
+const E = D.exec, P = D.procurement, F = D.forecast, C = D.chain;
+const monthFmt = (m, long) => { const [y, mo] = m.split("-"); const nm = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+mo - 1]; return long ? `${nm} ${y}` : `${nm} ${y.slice(2)}`; };
+const weekFmt = (w, long) => { const d = new Date(w + "T00:00:00"); return d.toLocaleDateString("en-GB", long ? {day: "numeric", month: "short", year: "numeric"} : {month: "short", year: "2-digit"}); };
+
+$("#exec-tiles").innerHTML = [
+  tile("Forecast demand", fmt(C.weekly_forecast_pairs) + " pairs/wk", `${F.horizon_weeks}-week horizon · accuracy ${pct(E.forecast_accuracy)} (100 − WAPE)`, null),
+  tile("Supplier OTIF", pct(E.otif), "to promise; illustrative target 95%", ["Below target", "crit"]),
+  tile("Ready by production need", pct(E.ready_by_need), "PO lines accepted by required-by date", ["Critical gap", "crit"]),
+  tile("Procurement committed", pkr(E.committed_m, 0), `invoiced ${pkr(E.invoiced_m, 0)} net · paid ${pkr(E.paid_m, 0)} incl. GST`, null),
+  tile("Raw-material stock value", pkr(E.inventory_value_m, 2), `at snapshot ${D.as_of}`, null),
+  tile("Customer fill rate", pct(E.fill_rate_baseline), `baseline policy; ${pct(E.fill_rate_improved)} with M2 improved policy`, ["Improve", "serious"]),
+  tile("Items to reorder now", `${E.reorder_items} of ${D.inventory.length}`, `lots worth ${pkr(C.reorder_value / 1e6, 2)}`, ["Act", "crit"]),
+  tile("Overdue supplier payables", pkr(E.overdue_m), `of ${pkr(E.ap_open_m)} open AP`, ["Review", "warn"]),
+].join("");
+const topRisk = D.register.filter(r => r.criticality === "High");
+$("#exec-issues").innerHTML = [
+  [`Expedite ${D.register.length} open PO lines already past their need date`, `${topRisk.length} are high-criticality (line-stopping). Owner: Procurement. See Predictive risk.`],
+  [`Release ${E.reorder_items} replenishment lots (${pkr(C.reorder_value / 1e6, 2)})`, `Switch to the daily inventory-position trigger from Milestone 2, which lifted modelled fill from ${pct(E.fill_rate_baseline)} to ${pct(E.fill_rate_improved)}. Owner: Inventory Planning.`],
+  [`Fix supply readiness: only ${pct(E.ready_by_need)} of lines arrive before production needs them`, `Use the PO risk model at PO release to expedite High-band lines and qualify a local backup source for denim and trims (Milestone 4). Owner: COO.`],
+].map(([b, s]) => `<li><div><b>${esc(b)}</b><span>${esc(s)}</span></div></li>`).join("");
+$("#chain").innerHTML = [
+  ["1 · Forecast", fmt(C.weekly_forecast_pairs) + " pairs/wk", "SES α 0.6, Milestone 1 data"],
+  ["2 · BOM", fmt(C.denim_m_per_pair, 3) + " m denim/pair", `≈ ${fmt(C.denim_weekly_m)} m denim per week`],
+  ["3 · Inventory", C.materials_reorder + " items ≤ ROP", "Milestone 2 safety stock & ROP"],
+  ["4 · Procurement", pct(C.ready_by_need_pct) + " ready", "Milestone 4 source-to-pay"],
+  ["5 · ML alert", C.high_risk + " lines to expedite", "PO miss-need risk model"],
+].map(([t, b, s]) => `<div class="step"><span class="t">${esc(t)}</span><b>${esc(b)}</b><small>${esc(s)}</small></div>`).join("");
+
+/* ---------- procurement ---------- */
+const origins = [...new Set(P.suppliers.map(s => s.origin))], segs = [...new Set(P.suppliers.map(s => s.segment))];
+origins.forEach(o => $("#f-origin").insertAdjacentHTML("beforeend", `<option>${esc(o)}</option>`));
+segs.forEach(o => $("#f-seg").insertAdjacentHTML("beforeend", `<option>${esc(o)}</option>`));
+function drawProc() {
+  const o = $("#f-origin").value, sg = $("#f-seg").value, sup = P.suppliers.filter(s => (!o || s.origin === o) && (!sg || s.segment === sg));
+  const K = P.kpi, spend = sup.reduce((a, s) => a + s.spend_m, 0), wl = sup.reduce((a, s) => a + s.lines, 0), wotif = sup.reduce((a, s) => a + s.otif * s.lines, 0) / Math.max(1, wl);
+  $("#proc-tiles").innerHTML = [
+    tile("Suppliers in view", sup.length, `${fmt(wl)} PO lines`),
+    tile("External spend in view", pkr(spend), "committed, excl. interunit"),
+    tile("OTIF in view", pct(wotif), "line-weighted", wotif < 95 ? ["Below 95%", "crit"] : ["On target", "good"]),
+    tile("PR → PO cycle", fmt(K.pr_to_po_days, 1) + " days", `RFQ → award ${fmt(K.rfq_to_award_days, 1)} days (all suppliers)`),
+    tile("Price variance", pkr(K.ppv_PKR / 1e6, 2), "negative = paid below reference (all)"),
+    tile("Realised savings", pkr(K.realized_savings_PKR / 1e6, 1), `leakage ${pkr(K.leakage_PKR / 1e6, 2)} (all)`),
+    tile("Missed invoice discounts", pkr(K.missed_discount_PKR / 1e6, 2), "agreed − realised (all)", K.missed_discount_PKR > 0 ? ["Recover", "warn"] : null),
+    tile("Supplier concentration", "HHI " + fmt(K.hhi), `top 3 = ${pct(K.top3_share_pct)} of spend`, K.hhi > 2500 ? ["Concentrated", "serious"] : ["Moderate", "warn"]),
+  ].join("");
+  table("#proc-sup", [
+    {k: "id", h: "Supplier"}, {k: "name", h: "Name"}, {k: "origin", h: "Origin"}, {k: "segment", h: "Segment"},
+    {k: "lines", h: "Lines", n: 1, f: v => fmt(v)}, {k: "spend_m", h: "Spend PKR m", n: 1, f: v => fmt(v, 2)},
+    {k: "otif", h: "OTIF %", n: 1, f: v => fmt(v, 1)}, {k: "quality", h: "Quality accept %", n: 1, f: v => fmt(v, 2)},
+    {k: "model_risk", h: "Model risk %", n: 1, f: v => fmt(v, 1)}, {k: "overdue_m", h: "Overdue PKR m", n: 1, f: v => fmt(v, 2)},
+    {k: "risk_index", h: "Risk index", n: 1, f: v => `<b>${fmt(v, 1)}</b>`}], sup, {sort: "risk_index", caption: "Supplier risk ranking, highest first"});
+}
+$("#f-origin").onchange = $("#f-seg").onchange = drawProc;
+
+/* ---------- inventory ---------- */
+const INV = D.inventory.filter(x => x.cls !== "Finished goods");
+[...new Set(D.inventory.map(x => x.cls))].forEach(c => $("#f-cls").insertAdjacentHTML("beforeend", `<option>${esc(c)}</option>`));
+["Reorder now", "Approaching ROP", "Healthy", "Excess / slow"].forEach(c => $("#f-status").insertAdjacentHTML("beforeend", `<option>${c}</option>`));
+function invRows() { const c = $("#f-cls").value, s = $("#f-status").value; return D.inventory.filter(x => (!c || x.cls === c) && (!s || x.status === s)); }
+function drawInv() {
+  const rows = invRows(), reorder = rows.filter(x => x.status === "Reorder now");
+  $("#inv-tiles").innerHTML = [
+    tile("Items in view", rows.length, "item-locations"),
+    tile("Order now", reorder.length, "position ≤ reorder point", reorder.length ? ["Act", "crit"] : ["None", "good"]),
+    tile("Replenishment value", "PKR " + fmt(reorder.reduce((a, x) => a + x.order_value, 0) / 1e6, 2) + "m", "whole lots at standard cost"),
+    tile("Stock value in view", "PKR " + fmt(rows.reduce((a, x) => a + x.value, 0) / 1e6, 2) + "m", "on hand × unit cost"),
+  ].join("");
+  const st = {"Reorder now": "var(--crit)", "Approaching ROP": "var(--warn)", "Healthy": "var(--good)", "Excess / slow": "var(--serious)"};
+  const bars = rows.filter(x => x.rop > 0).map(x => ({label: x.sku, v: Math.min(x.position / x.rop, 3), over: x.position / x.rop > 3, color: st[x.status],
+    tip: `${x.name}\nPosition ${fmt(x.position, 1)} ${x.uom} vs ROP ${fmt(x.rop)} → ${fmt(x.position / x.rop, 2)}× · ${x.status} · ${fmt(x.days_supply, 1)} days of supply`})).sort((a, b) => a.v - b.v);
+  hbar("#inv-cover", bars, {label: "Inventory position divided by reorder point by item", ref: 1, refLabel: "ROP = 1.0", fmt: v => fmt(v, 2) + "×", max: 3, labelW: 120, catName: "Item", valName: "Position ÷ ROP",
+    legend: `<div class="legend">${Object.entries(st).map(([k, v]) => `<span><i style="background:${v};height:10px;width:10px;border-radius:3px"></i>${k}</span>`).join("")}</div>`});
+  table("#inv-table", [
+    {k: "sku", h: "Item"}, {k: "name", h: "Description"}, {k: "abc", h: "ABC"}, {k: "xyz", h: "XYZ"},
+    {k: "position", h: "Position", n: 1, f: (v, r) => fmt(v, 0) + " " + r.uom}, {k: "rop", h: "ROP", n: 1, f: v => fmt(v)},
+    {k: "safety_stock", h: "Safety stock", n: 1, f: v => fmt(v)}, {k: "days_supply", h: "Days supply", n: 1, f: v => fmt(v, 1)},
+    {k: "status", h: "Status", f: v => pill(v, statusOf(v))}, {k: "order", h: "Order qty", n: 1, f: v => v ? `<b>${fmt(v)}</b>` : "–"},
+    {k: "order_value", h: "Order PKR", n: 1, f: v => v ? fmt(v) : "–"}], rows, {sort: "order_value", caption: "Replenishment recommendations, largest value first"});
+  const ser = F.series, xs = ser.map(s => s.week).concat(F.forward.map(f => f.week)), nH = ser.length;
+  const hold = {}; F.holdout.forEach(h => hold[h.week] = h.forecast);
+  const marks = ser.map((s, i) => ({i, v: s.actual, n: s.note})).filter(m => m.n).slice(0, 4);
+  lineChart("#inv-demand", {label: "Weekly jeans demand, prior forecast, holdout forecast and forward forecast", x: xs, xFmt: weekFmt, xName: "Week starting",
+    series: [{name: "Actual demand", color: "var(--s1)", y: ser.map(s => s.actual).concat(F.forward.map(() => null))},
+             {name: "Holdout SES forecast", color: "var(--s2)", y: xs.map(w => hold[w] ?? null)},
+             {name: "Forward forecast", color: "var(--s3)", dash: 1, y: ser.map(() => null).concat(F.forward.map(f => f.forecast))}],
+    band: [nH - 12, nH - 1], bandLabel: "12-wk holdout", marks, dec: 0, yFmt: (v, l) => fmt(v) + (l ? " pairs" : ""),
+    note: i => i < nH ? [ser[i].note, ser[i].promo ? "promotion" : "", ser[i].stockout ? "stockout" : "", ser[i].event ? "event" : ""].filter(Boolean).join(" · ") : "forward forecast"});
+}
+$("#f-cls").onchange = $("#f-status").onchange = drawInv;
+
+/* ---------- ML ---------- */
+const ML = D.ml, card = ML.card, best = ML.comparison.find(c => c.model === card.algorithm), rule = ML.comparison[0], EW = D.early_warning;
+$("#ml-lede").textContent = `A ${card.algorithm.toLowerCase()} model scores each PO line on the day it is issued, using only facts known then (supplier, material, promised date, need date, sourcing path, supplier history). Target: the line is not accepted and available by the production need date. Trained on ${fmt(card.train_rows)} lines (${card.train_period}); tested on ${fmt(card.test_rows)} later lines (${card.test_period}).`;
+$("#ml-tiles").innerHTML = [
+  tile("ROC-AUC (test months)", fmt(best.roc_auc, 3), "0.5 = coin flip, 1.0 = perfect ranking"),
+  tile("Recall at threshold", pct(best.recall * 100), `of actual misses caught · threshold ${fmt(card.threshold, 2)}`),
+  tile("Precision at threshold", pct(best.precision * 100), `of flagged lines that really missed`),
+  tile("Missed by the model", fmt(card.confusion.fn), `false negatives in test · ${fmt(card.confusion.fp)} false alarms`, ["Watch", "warn"]),
+].join("");
+vbars("#ml-lift", ML.lift.map(l => ({label: l.decile === 1 ? "10" : String(11 - l.decile), v: l.miss, color: "var(--s1)", tip: `<b>Risk decile ${11 - l.decile}</b>${fmt(l.lines)} lines · mean predicted risk ${pct(l.p)} · actual miss rate ${pct(l.miss)}`, row: [11 - l.decile, fmt(l.lines), pct(l.p), pct(l.miss)]})).reverse(),
+  {label: "Actual miss rate by predicted risk decile", ref: card.positive_rate_test, refLabel: `test base rate ${pct(card.positive_rate_test)}`, cols: ["Decile", "Lines", "Mean predicted risk", "Actual miss rate"]});
+hbar("#ml-imp", ML.importance.map(f => ({label: f.feature, v: Math.max(0, f.value)})), {label: "Permutation importance by feature", fmt: v => fmt(v, 3), labelW: 170, catName: "Feature", valName: "PR-AUC drop"});
+table("#ml-comp", [{k: "model", h: "Approach"}, {k: "roc_auc", h: "ROC-AUC", n: 1, f: v => fmt(v, 3)}, {k: "pr_auc", h: "PR-AUC", n: 1, f: v => fmt(v, 3)},
+  {k: "recall", h: "Recall", n: 1, f: v => pct(v * 100)}, {k: "precision", h: "Precision", n: 1, f: v => pct(v * 100)}, {k: "flagged_share", h: "Flagged", n: 1, f: v => pct(v * 100)}], ML.comparison, {caption: "Same unseen test months for every approach"});
+$("#ml-read").innerHTML = `<b>Reading:</b> the simple rule "promised after need date" is precise (${pct(rule.precision * 100)}) but catches only ${pct(rule.recall * 100)} of misses. The model catches ${pct(best.recall * 100)} by also scoring tight-buffer lines and slow sourcing paths, at the cost of more false alarms. The two models perform almost the same, so the simpler logistic regression is easier to explain if management prefers it. Accuracy alone is not reported because it hides false negatives. <b>Caveat:</b> the model leans almost entirely on the buffer between promised date and need date; the other features add little in this synthetic data, so the real gain over the rule is in scoring lines with 0–5 days of buffer.`;
+$("#ml-card").innerHTML = [["Target", card.target], ["Algorithm", card.algorithm], ["Train / test", `${card.train_period} / ${card.test_period} (time-based split, no shuffling)`],
+  ["Base rate", `${pct(card.positive_rate_train)} train · ${pct(card.positive_rate_test)} test`], ["Threshold", `${fmt(card.threshold, 3)}: picked for ~80% recall on Feb–Apr 2026, then frozen`],
+  ["Confusion (test)", `TP ${card.confusion.tp} · FP ${card.confusion.fp} · FN ${card.confusion.fn} · TN ${card.confusion.tn}`],
+  ["Excluded (leakage)", card.excluded.join(", ")], ["Features", card.features.join(", ")]].map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+$("#reg-sub").textContent = `${D.register.length} PO lines were still open on ${D.as_of}. Every one is already past its production need date, so it is a certain miss and goes straight to expedite (rule, not model). Sorted by criticality.`;
+table("#reg-open", [{k: "line", h: "PO line"}, {k: "material", h: "Material"}, {k: "supplier", h: "Supplier"}, {k: "criticality", h: "Criticality", f: v => pill(v, statusOf(v === "High" ? "Critical" : v === "Medium" ? "Medium" : "Low"))},
+  {k: "need", h: "Need date", f: v => `<span class="nw">${esc(v)}</span>`}, {k: "days_to_need", h: "Days vs need", n: 1, f: v => fmt(v)}, {k: "open_qty", h: "Open qty", n: 1, f: v => fmt(v)}, {k: "cover", h: "Stock cover (days)", n: 1, f: v => fmt(v, 1)},
+  {k: "band", h: "Band", f: v => pill(v, statusOf(v))}, {k: "action", h: "Action"}, {k: "consequence", h: "Consequence"}], D.register, {caption: "Open lines to expedite"});
+$("#ew-sub").textContent = `What the register would have shown on ${EW.summary.decision_date} for the ${EW.summary.lines} lines due in the next 31 days, scored by a model that never saw them. The last column reveals what actually happened: ${pct(EW.summary.miss_rate_high)} of High-band lines missed vs ${pct(EW.summary.miss_rate_low)} of Low-band lines. Recall on this slice was ${pct(EW.summary.recall)} (${EW.summary.missed_by_model} misses not flagged), so Low-band critical materials still need routine ASN checks.`;
+function drawEW() { const b = $("#f-band").value, c = $("#f-crit").value; table("#ew-table", [{k: "line", h: "PO line"}, {k: "material", h: "Material"}, {k: "supplier", h: "Supplier"}, {k: "criticality", h: "Criticality"},
+  {k: "promised", h: "Promised", f: v => `<span class="nw">${esc(v)}</span>`}, {k: "need", h: "Need", f: v => `<span class="nw">${esc(v)}</span>`}, {k: "buffer", h: "Buffer days", n: 1, f: v => fmt(v)}, {k: "risk", h: "Risk %", n: 1, f: v => `<b>${fmt(v, 0)}</b>`},
+  {k: "band", h: "Band", f: v => pill(v, statusOf(v))}, {k: "action", h: "Action"}, {k: "outcome", h: "Actual outcome", f: v => pill(v, statusOf(v))}],
+  EW.rows.filter(r => (!b || r.band === b) && (!c || r.criticality === c)), {sort: "risk", caption: "Back-test register, riskiest first"}); }
+$("#f-band").onchange = $("#f-crit").onchange = drawEW;
+
+/* ---------- scenarios ---------- */
+const ropOf = (x, dm, add) => { const d = x.mean_daily * dm, sd = x.sd_daily * dm, L = x.lead_days + add; return d * L + x.z * Math.sqrt(L * sd * sd + d * d * x.lead_sd * x.lead_sd); };
+function drawScn() {
+  const dem = +$("#s-dem").value, lt = +$("#s-lt").value, cut = +$("#s-cut").value, dm = 1 + dem / 100;
+  $("#v-dem").textContent = (dem >= 0 ? "+" : "") + dem + "%"; $("#v-lt").textContent = "+" + lt + " days"; $("#v-cut").textContent = cut + "%";
+  const rows = INV.map(x => { const b = ropOf(x, 1, 0), n = ropOf(x, dm, lt); return {...x, base: b, new: n, below0: x.position <= b, below1: x.position <= n, dval: (n - b) * x.unit_cost}; });
+  const flip = rows.filter(r => r.below1 && !r.below0), below = rows.filter(r => r.below1).length, extra = rows.reduce((a, r) => a + Math.max(0, r.dval), 0);
+  const value = INV.reduce((a, x) => a + x.value, 0), target = value * cut / 100, releasable = INV.reduce((a, x) => a + Math.max(0, x.on_hand - ropOf(x, dm, lt)) * x.unit_cost, 0);
+  $("#scn-tiles").innerHTML = [
+    tile("Materials at or below ROP", `${below} of ${rows.length}`, `${flip.length >= 0 ? "+" : ""}${flip.length} vs base`, flip.length ? ["Worse", "crit"] : ["No change", "good"]),
+    tile("Extra reorder-point stock", "PKR " + fmt(extra / 1e6, 2) + "m", "value of higher ROPs (working capital)"),
+    tile("Inventory cut target", "PKR " + fmt(target / 1e6, 2) + "m", `${cut}% of raw-material stock value`),
+    tile("Releasable without breaching ROP", "PKR " + fmt(releasable / 1e6, 2) + "m", "on hand above the new ROP", releasable >= target ? ["Target feasible", "good"] : ["Target breaches ROP", "serious"]),
+  ].join("");
+  $("#scn-read").innerHTML = `<b>Decision:</b> ${flip.length ? `${flip.map(f => f.sku).join(", ")} newly fall below their reorder point, so release those lots first. ` : "No additional items fall below ROP. "}` +
+    (releasable >= target ? `The ${cut}% inventory cut can come from stock above ROP without raising stockout risk.` : `A ${cut}% cut would push items below ROP; cut only PKR ${fmt(releasable / 1e6, 2)}m now and revisit after supply readiness improves.`) +
+    ` <span class="small">Normal approximation; intermittent MRO spares are rough.</span>`;
+  table("#scn-table", [{k: "sku", h: "Item"}, {k: "base", h: "Base ROP", n: 1, f: v => fmt(v)}, {k: "new", h: "New ROP", n: 1, f: v => fmt(v)}, {k: "position", h: "Position", n: 1, f: v => fmt(v)},
+    {k: "below1", h: "Status", f: (v, r) => v ? pill(r.below0 ? "Already below" : "Newly below", r.below0 ? "serious" : "crit") : pill("Above ROP", "good")}, {k: "dval", h: "Δ ROP value PKR", n: 1, f: v => fmt(v)}],
+    rows, {sort: "dval", caption: "ROP change by item"});
+}
+["#s-dem", "#s-lt", "#s-cut"].forEach(s => $(s).oninput = drawScn);
+$("#s-reset").onclick = () => { $("#s-dem").value = 0; $("#s-lt").value = 0; $("#s-cut").value = 0; drawScn(); };
+table("#scn-static", [{k: "scenario", h: "Scenario"}, {k: "materials_below_rop", h: "Items ≤ ROP", n: 1}, {k: "change_vs_base", h: "Δ vs base", n: 1}, {k: "extra_rop_value_PKR", h: "Δ value PKR", n: 1, f: v => fmt(v)}, {k: "note", h: "Note"}], D.scenarios, {caption: "Executive decision challenge, pre-computed"});
+
+/* ---------- risk & ESG ---------- */
+(function () {
+  const h = $("#heat"); let s = "";
+  const sev = (l, i) => { const x = l * i; return x >= 20 ? "var(--crit)" : x >= 13 ? "var(--serious)" : x >= 7 ? "var(--warn)" : "var(--good)"; };
+  for (let l = 5; l >= 1; l--) { s += `<div class="ax">${l}</div>`; for (let i = 1; i <= 5; i++) { const ids = D.risk.filter(r => r.likelihood === l && r.impact === i); s += `<div style="background:color-mix(in srgb, ${sev(l, i)} 38%, transparent)" title="Likelihood ${l}, impact ${i}">${ids.map(r => `<span class="chip" title="${esc(r.risk)}">${r.id}</span>`).join("")}</div>`; } }
+  s += `<div class="ax"></div>` + [1, 2, 3, 4, 5].map(i => `<div class="ax">${i}</div>`).join("");
+  h.innerHTML = s; h.setAttribute("aria-label", "Risk heat map: " + D.risk.map(r => `${r.id} likelihood ${r.likelihood} impact ${r.impact}`).join("; "));
+  table("#risk-table", [{k: "id", h: "ID"}, {k: "risk", h: "Risk"}, {k: "area", h: "Area"}, {k: "likelihood", h: "L", n: 1}, {k: "impact", h: "I", n: 1}, {k: "score", h: "Score", n: 1},
+    {k: "rating", h: "Rating", f: v => pill(v, statusOf(v))}, {k: "evidence", h: "Evidence"}, {k: "mitigation", h: "Mitigation"}, {k: "trigger", h: "Review trigger"}, {k: "owner", h: "Owner"}], D.risk, {sort: "score", caption: "Supply chain risk register"});
+  table("#esg", [{k: "pillar", h: "Pillar"}, {k: "indicator", h: "Indicator"}, {k: "value", h: "Value", n: 1, f: (v, r) => v == null ? "–" : fmt(v, v < 10 ? 2 : 1)}, {k: "unit", h: "Unit"},
+    {k: "per_unit", h: "Intensity", n: 1, f: (v, r) => v == null ? "" : fmt(v, 1) + " " + esc(r.per_unit_label)}, {k: "provenance", h: "Provenance"}], D.esg, {caption: "ESG indicators"});
+})();
+
+/* ---------- about ---------- */
+$("#lineage").innerHTML = `<ol>
+<li><b>Milestone 1 · Forecasting</b>: 104 weeks of synthetic jeans demand (as carried into Milestone 2 <code>01_Data/m1_weekly_input.csv</code>); SES α 0.6 forward forecast <code>00_BOM/m1_forecast_input.csv</code>.</li>
+<li><b>Milestone 2 · Inventory</b>: approved BOM v1.0, safety stock, ROP, EOQ and the stock position snapshot (<code>02_Analysis/policy_calculations.csv</code>, <code>sku_position.csv</code>).</li>
+<li><b>Milestone 3 · Distribution</b>: network plan flows used for transport emissions and network risk.</li>
+<li><b>Milestone 4 · Procurement</b>: 10,000 PO lines with linked PR, RFQ, GRN, QA, invoice and payment events (<code>01_Data/p2p_po_line_fact.csv</code>) feed procurement KPIs, the supplier ranking and the ML model.</li>
+<li><b>Capstone</b>: <code>05-Capstone/src/capstone.py</code> joins them on material ID and writes every number on this page to <code>05-Capstone/outputs/</code>.</li></ol>
+<p>Milestone 4 volumes use an 18× plant-throughput teaching scale over Milestone 2's single-line demand, so compare rates and percentages across modules, not raw quantities. Milestone 3 used a crosswalked SKU ID (NML-JEAN-IND-3232) for the same jeans family.</p>`;
+table("#kpidefs", [{k: "k", h: "KPI"}, {k: "f", h: "Formula"}, {k: "s", h: "Source"}], [
+  {k: "Forecast accuracy", f: "100% − WAPE over the 12-week holdout; WAPE = Σ|A − F| ÷ ΣA", s: "M1 data"},
+  {k: "Supplier OTIF", f: "Lines fully accepted on or before promised date ÷ lines due to promise", s: "M4"},
+  {k: "Ready by need", f: "Lines fully accepted by required-by (production need) date ÷ lines due", s: "M4"},
+  {k: "Committed spend", f: "Σ external PO commitment, excl. interunit denim transfer and GST", s: "M4"},
+  {k: "Overdue payables", f: "Open AP past due date incl. GST", s: "M4"},
+  {k: "Reorder point", f: "d̄·L + z·√(L·σd² + d̄²·σL²); empirical for intermittent MRO", s: "M2"},
+  {k: "Inventory position", f: "On hand + on order − backorders", s: "M2"},
+  {k: "Fill rate", f: "Fulfilled pairs ÷ requested pairs, 182-day holdout", s: "M2"},
+  {k: "HHI", f: "Σ (supplier share of external spend in %)²; > 2,500 = concentrated", s: "M4"},
+  {k: "Model risk", f: "Predicted probability a PO line misses its need date", s: "Capstone ML"}], {caption: "KPI catalogue"});
+$("#limits").innerHTML = ["All transactions are synthetic, generated with seed 42 and calibrated to public context; no Nishat Mills internal data is used.",
+  "The PO model is trained on synthetic delays. Real ERP history would be needed to confirm which drivers matter.",
+  "Every open PO line in the dataset is already past its need date, so today's register is rule-based; the model's value is shown with a back-test at 30 Sep 2026.",
+  "Scenario ROPs use the normal approximation, which is weak for intermittent MRO spares.",
+  "Transport CO2e uses an assumed 0.75 kg per packed pair and 0.10 kg CO2e per tonne-km; water and energy are not modelled.",
+  "Recommendations are documented business rules, not mathematical optimisation (optimisation was done only in Milestone 3)."].map(x => `<li>${esc(x)}</li>`).join("");
+
+/* ---------- draw ---------- */
+function redraw() {
+  const on = document.querySelector("section.on")?.id;
+  if (on === "p-exec") {
+    lineChart("#exec-trend", {label: "Weekly raw-material inventory value", x: E.inventory_trend.map(t => t.week), xFmt: weekFmt, xName: "Week", series: [{name: "Inventory value", color: "var(--s1)", y: E.inventory_trend.map(t => t.value)}], yFmt: (v, l) => (l ? "PKR " : "") + fmt(v, 1) + (l ? "m" : ""), dec: 2});
+    lineChart("#exec-otif", {label: "Monthly OTIF and ready-by-need percentages", x: P.monthly.map(m => m.month), xFmt: monthFmt, xName: "Month", yMin: 0, yMax: 100, ref: 95, refLabel: "95% target",
+      series: [{name: "OTIF to promise", color: "var(--s1)", y: P.monthly.map(m => m.otif)}, {name: "Ready by need date", color: "var(--s2)", y: P.monthly.map(m => m.ready)}], yFmt: (v, l) => fmt(v, 0) + "%"});
+  }
+  if (on === "p-proc") {
+    drawProc();
+    lineChart("#proc-spend", {label: "Monthly committed and invoiced spend", x: P.monthly.map(m => m.month), xFmt: monthFmt, xName: "Month",
+      series: [{name: "Committed", color: "var(--s1)", y: P.monthly.map(m => m.committed_m)}, {name: "Invoiced", color: "var(--s2)", y: P.monthly.map(m => m.invoiced_m)}], yFmt: (v, l) => (l ? "PKR " : "") + fmt(v, 0) + (l ? "m" : "")});
+    hbar("#proc-cat", P.by_category.map(c => ({label: c.category, v: c.value_m})), {label: "External spend by category", fmt: v => "PKR " + fmt(v, 1) + "m", labelW: 140, catName: "Category", valName: "PKR m"});
+  }
+  if (on === "p-inv") drawInv();
+  if (on === "p-ml") { vbars("#ml-lift", ML.lift.map(l => ({label: String(11 - l.decile), v: l.miss, tip: `<b>Risk decile ${11 - l.decile}</b>${fmt(l.lines)} lines · mean predicted risk ${pct(l.p)} · actual miss rate ${pct(l.miss)}`, row: [11 - l.decile, fmt(l.lines), pct(l.p), pct(l.miss)]})).reverse(),
+      {label: "Actual miss rate by predicted risk decile", ref: card.positive_rate_test, refLabel: `test base rate ${pct(card.positive_rate_test)}`, cols: ["Decile", "Lines", "Mean predicted risk", "Actual miss rate"]});
+    hbar("#ml-imp", ML.importance.map(f => ({label: f.feature, v: Math.max(0, f.value)})), {label: "Permutation importance by feature", fmt: v => fmt(v, 3), labelW: 170, catName: "Feature", valName: "PR-AUC drop"}); drawEW(); }
+  if (on === "p-scn") drawScn();
+}
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(redraw, 150); });
+const start = tabs.find(t => "#" + t.id.slice(2) === location.hash) || tabs[0];
+activate(start, false);
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+﻿equipment_id,description,site_id,provenance_tag,basis
+EQ-01,Denim roll inspection station,NML-DEN-BHIKKI,ASSUMED,Inspection station is an assumed pathway; N-Denim site is documented.
+EQ-02,Fabric spreading and cutting station,NML-GAR-01,ASSUMED,Equipment class is an assumption for the teaching routing.
+EQ-03,Industrial sewing station,NML-GAR-01,ASSUMED,Company describes industrial sewing capability including Juki and other makes; exact assignment assumed.
+EQ-04,Overlock station,NML-GAR-01,ASSUMED,Exact line/station assignment is an assumption.
+EQ-05,Industrial garment wash station,NML-GAR-01,ASSUMED,Company reports Tonello machines; exact machine/SKU link assumed.
+EQ-06,Industrial drying station,NML-GAR-01,ASSUMED,Company reports Maino dryers; exact machine/SKU link assumed.
+EQ-07,Button and rivet press,NML-GAR-01,ASSUMED,Exact setup and equipment type are assumed.
+EQ-08,Measurement and inspection station,NML-GAR-01,ASSUMED,Inspection sequence and equipment assignment assumed.
+EQ-09,Packing and dispatch station,NML-GAR-01,ASSUMED,Exact setup is assumed.

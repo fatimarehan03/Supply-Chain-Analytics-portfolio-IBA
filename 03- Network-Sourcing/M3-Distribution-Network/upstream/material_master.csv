@@ -1,0 +1,40 @@
+﻿component_id,component_name,stock_uom,material_class,substitute_for,status,purchase_to_stock_factor,provenance_tag
+NML-JEAN-IND-3232,Men's regular-fit five-pocket zip-fly indigo jeans W32 x L32,ea,Make,,Active,,ASSUMED
+WASHED,Washed and finished jeans,ea,Make,,Active,,ASSUMED
+SEWN,Sewn and trimmed jeans,ea,Make,,Active,,ASSUMED
+PANELS,Cut denim panel set,set,Make,,Active,,ASSUMED
+DENIM,"Rigid 100% cotton indigo denim, 1.50 m usable width",m,Make,,Active,,ASSUMED
+WARP,Cotton warp yarn,kg,Direct,,Active,1,ASSUMED
+WEFT,Cotton weft yarn,kg,Direct,,Active,1,ASSUMED
+INDIGO,"Indigo colourant, active-dye basis",kg,Direct,,Active,,ASSUMED
+POCKET,Cotton pocketing,m,Direct,,Active,1,ASSUMED
+THREAD,Sewing thread,m,Direct,,Active,1,ASSUMED
+ZIP,Jeans zipper,ea,Direct,,Active,1,ASSUMED
+BUTTON,Jeans tack button,ea,Direct,,Active,1,ASSUMED
+RIVET,Jeans rivet fastening set,set,Direct,,Active,1,ASSUMED
+SIZE,Sewn size label,ea,Direct,,Active,1,ASSUMED
+CARE,Sewn care and composition label,ea,Direct,,Active,1,ASSUMED
+TAG,Hangtag and fastener set,set,Packaging,,Active,1,ASSUMED
+BAG,Individual garment bag,ea,Packaging,,Active,1,ASSUMED
+CARTON,20-garment shipping carton,ea,Packaging,,Active,1,ASSUMED
+SIZE_AGENT,Warp sizing agent,kg,Indirect,,Reference,,ASSUMED
+DYE_AUX,Dye bath auxiliaries,kg,Indirect,,Reference,,ASSUMED
+WASH_AUX,Rinse auxiliaries when used,kg,Indirect,,Reference,,ASSUMED
+WATER,Process water,L,Utility,,Reference,,ASSUMED
+POWER,Electricity,kWh,Utility,,Reference,,ASSUMED
+STEAM,Steam,kg,Utility,,Reference,,ASSUMED
+TEST_EXT,Outsourced testing,service,Service,,Reference,,ASSUMED
+WASH_EXT,Outsourced wash overflow,service,Service,,Reference,,ASSUMED
+LOOM_BELT,Loom drive belt,ea,MRO,,Illustrative,,ASSUMED
+FIN_BEARING,Finishing machine bearing,ea,MRO,,Illustrative,,ASSUMED
+CUT_BLADE,Cutter blade,ea,MRO,,Illustrative,,ASSUMED
+NEEDLE,Sewing machine needle,ea,MRO,,Illustrative,,ASSUMED
+SEW_HOOK,Sewing hook,ea,MRO,,Illustrative,,ASSUMED
+PRESS_DIE,Trim press die,ea,MRO,,Illustrative,,ASSUMED
+WASH_SEAL,Washer seal,ea,MRO,,Illustrative,,ASSUMED
+DRY_BELT,Dryer belt,ea,MRO,,Illustrative,,ASSUMED
+DENIM_ALT,Approved equivalent indigo denim candidate,m,Alternate,DENIM,Inactive,,ASSUMED
+ZIP_ALT,Equivalent qualified zipper candidate,ea,Alternate,ZIP,Inactive,,ASSUMED
+POCKET_ALT,Equivalent cotton pocketing candidate,m,Alternate,POCKET,Inactive,,ASSUMED
+BAG_ALT,Equivalent garment bag candidate,ea,Alternate,BAG,Inactive,,ASSUMED
+CARTON_ALT,Equivalent 20-garment carton candidate,ea,Alternate,CARTON,Inactive,,ASSUMED

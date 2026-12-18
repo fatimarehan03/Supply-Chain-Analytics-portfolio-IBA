@@ -1,0 +1,4 @@
+﻿case,net_marker_m,cutting_yield,final_yield,gross_m_per_pair,gross_m_per_1000,denim_cost_PKR_per_pair
+Low,1.15,0.90,0.99,1.290685,1290.68,1200.34
+Base,1.25,0.875,0.975,1.465201,1465.2,1362.64
+High,1.38,0.85,0.96,1.691176,1691.18,1572.79

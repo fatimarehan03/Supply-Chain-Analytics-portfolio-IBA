@@ -1,0 +1,27 @@
+﻿sku,location,unit_value_PKR,order_cost_PKR,annual_holding_rate,annual_storage_PKR_per_unit,unit_shortage_cost_PKR,MOQ,lot_size,order_multiple,current_ROP,capacity,current_review_policy,provenance
+DM-DENIM,GAR-RM,930.0,4200,0.2,37.2,139.5,500,3450,50,1129,20700,"Continuous position review, daily tick",ASSUMED
+DM-POCKET,GAR-RM,250.0,1025,0.2,10.0,37.5,100,320,20,244,3182,"Continuous position review, daily tick",ASSUMED
+TR-ZIP,GAR-RM,110.0,1150,0.2,4.4,16.5,500,1400,100,2463,15609,"Continuous position review, daily tick",ASSUMED
+TR-BUTTON,GAR-RM,24.0,1275,0.2,0.96,3.5999999999999996,500,2500,100,1056,15000,"Continuous position review, daily tick",ASSUMED
+TR-RIVET,GAR-RM,9.0,1400,0.2,0.36,1.3499999999999999,1000,8100,100,8498,88448,"Continuous position review, daily tick",ASSUMED
+TR-THREAD,GAR-RM,0.2,900,0.2,0.008,0.03,5000,210000,5000,190472,2012020,"Continuous position review, daily tick",ASSUMED
+TR-CARE,GAR-RM,11.0,1025,0.2,0.44,1.65,500,2500,100,985,15000,"Continuous position review, daily tick",ASSUMED
+TR-BRAND,GAR-RM,17.0,1150,0.2,0.68,2.55,500,1400,100,1322,14453,"Continuous position review, daily tick",ASSUMED
+TR-SIZE,GAR-RM,6.0,1275,0.2,0.24,0.8999999999999999,500,1400,100,1916,14453,"Continuous position review, daily tick",ASSUMED
+TR-PATCH,GAR-RM,28.0,1400,0.2,1.12,4.2,500,2500,100,1196,15320,"Continuous position review, daily tick",ASSUMED
+PK-TAG,GAR-RM,16.0,900,0.2,0.64,2.4,500,1400,100,921,12964,"Continuous position review, daily tick",ASSUMED
+PK-BAG,GAR-RM,18.0,1025,0.2,0.72,2.6999999999999997,500,1400,100,1068,12400,"Continuous position review, daily tick",ASSUMED
+PK-CTN,GAR-RM,280.0,1150,0.2,11.200000000000001,42.0,50,120,10,38,720,"Continuous position review, daily tick",ASSUMED
+PK-CASELBL,GAR-RM,12.0,1275,0.2,0.48,1.7999999999999998,100,100,10,42,628,"Continuous position review, daily tick",ASSUMED
+PK-TAPE,GAR-RM,3.2,1400,0.2,0.128,0.48,300,300,100,56,1800,"Continuous position review, daily tick",ASSUMED
+IC-DETERGENT,GAR-CHEM,390.0,900,0.2,15.6,58.5,25,50,25,9,300,"Continuous position review, daily tick",ASSUMED
+IC-SOFTENER,GAR-CHEM,485.0,1025,0.2,19.400000000000002,72.75,25,25,25,8,150,"Continuous position review, daily tick",ASSUMED
+MR-BLADE,GAR-MRO,450.0,1150,0.2,18.0,67.5,5,5,5,2,30,"Continuous position review, daily tick",ASSUMED
+MR-NEEDLE,GAR-MRO,85.0,1275,0.2,3.4,12.75,20,20,10,2,120,"Continuous position review, daily tick",ASSUMED
+MR-LOOPER,GAR-MRO,3800.0,1400,0.2,152.0,570.0,2,2,1,0,12,"Continuous position review, daily tick",ASSUMED
+MR-WSEAL,GAR-MRO,9800.0,900,0.2,392.0,1470.0,1,1,1,2,6,"Continuous position review, daily tick",ASSUMED
+MR-DBELT,GAR-MRO,6500.0,1025,0.2,260.0,975.0,2,2,1,2,12,"Continuous position review, daily tick",ASSUMED
+MR-DIE,GAR-MRO,8000.0,1150,0.2,320.0,1200.0,1,1,1,0,6,"Continuous position review, daily tick",ASSUMED
+MR-OIL,GAR-MRO,1550.0,1275,0.2,62.0,232.5,2,2,1,0,12,"Continuous position review, daily tick",ASSUMED
+MR-FILTER,GAR-MRO,4200.0,1400,0.2,168.0,630.0,2,2,1,0,12,"Continuous position review, daily tick",ASSUMED
+NML-MJ-IND-ST-W32L32,EXP-FG,2311.76,0,0.2,92.47040000000001,650,20,0,20,175,1800,Daily make-to-target,ASSUMED

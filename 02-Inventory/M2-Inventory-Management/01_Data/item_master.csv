@@ -1,0 +1,27 @@
+﻿sku,item_name,class,location,site,uom,criticality,material_capacity,source_category,bom_version,provenance
+DM-DENIM,"Rigid dark-indigo 100% cotton denim, 1.50 m usable width",Direct material,GAR-RM,NML-GAR-01,m,High,20700,S-DENIM,1.0,ASSUMED
+DM-POCKET,Natural cotton pocketing,Direct material,GAR-RM,NML-GAR-01,m,High,3182,S-POCKET,1.0,ASSUMED
+TR-ZIP,"Metal jeans zipper, nominal 18 cm",Direct trim,GAR-RM,NML-GAR-01,pc,High,15609,S-METAL,1.0,ASSUMED
+TR-BUTTON,Jeans tack-button assembly,Direct trim,GAR-RM,NML-GAR-01,set,High,15000,S-METAL,1.0,ASSUMED
+TR-RIVET,Jeans rivet assembly,Direct trim,GAR-RM,NML-GAR-01,set,Medium,88448,S-METAL,1.0,ASSUMED
+TR-THREAD,Polyester sewing thread,Direct trim,GAR-RM,NML-GAR-01,m,High,2012020,S-THREAD,1.0,ASSUMED
+TR-CARE,Care and composition label,Direct trim,GAR-RM,NML-GAR-01,pc,High,15000,S-LABEL,1.0,ASSUMED
+TR-BRAND,Buyer-approved brand label,Direct trim,GAR-RM,NML-GAR-01,pc,Medium,14453,S-LABEL,1.0,ASSUMED
+TR-SIZE,W32 × L32 size label,Direct trim,GAR-RM,NML-GAR-01,pc,High,14453,S-LABEL,1.0,ASSUMED
+TR-PATCH,Waistband patch,Direct trim,GAR-RM,NML-GAR-01,pc,Medium,15320,S-LABEL,1.0,ASSUMED
+PK-TAG,Hangtag and loop assembly,Packaging,GAR-RM,NML-GAR-01,set,Medium,12964,S-LABEL,1.0,ASSUMED
+PK-BAG,Individual garment bag,Packaging,GAR-RM,NML-GAR-01,pc,Medium,12400,S-PACK,1.0,ASSUMED
+PK-CTN,"Corrugated export carton, 20 pairs",Packaging,GAR-RM,NML-GAR-01,pc,Medium,720,S-PACK,1.0,ASSUMED
+PK-CASELBL,Carton label,Packaging,GAR-RM,NML-GAR-01,pc,Medium,628,S-LABEL,1.0,ASSUMED
+PK-TAPE,Carton sealing tape,Packaging,GAR-RM,NML-GAR-01,m,Low,1800,S-PACK,1.0,ASSUMED
+IC-DETERGENT,Rinse-wash detergent stock allowance,Process consumable,GAR-CHEM,NML-GAR-01,kg,Medium,300,S-CHEM,1.0,ASSUMED
+IC-SOFTENER,Finishing softener stock allowance,Process consumable,GAR-CHEM,NML-GAR-01,kg,Medium,150,S-CHEM,1.0,ASSUMED
+MR-BLADE,Cutter blade,MRO spare,GAR-MRO,NML-GAR-01,pc,High,30,S-MRO,1.0,ASSUMED
+MR-NEEDLE,Sewing needle,MRO spare,GAR-MRO,NML-GAR-01,pc,High,120,S-MRO,1.0,ASSUMED
+MR-LOOPER,Overlock looper,MRO spare,GAR-MRO,NML-GAR-01,pc,Medium,12,S-MRO,1.0,ASSUMED
+MR-WSEAL,Washer seal kit,MRO spare,GAR-MRO,NML-GAR-01,kit,High,6,S-MRO,1.0,ASSUMED
+MR-DBELT,Dryer drive belt,MRO spare,GAR-MRO,NML-GAR-01,pc,High,12,S-MRO,1.0,ASSUMED
+MR-DIE,Button/rivet press die set,MRO spare,GAR-MRO,NML-GAR-01,set,Medium,6,S-MRO,1.0,ASSUMED
+MR-OIL,Sewing machine service lubricant,MRO consumable,GAR-MRO,NML-GAR-01,L,Low,12,S-MRO,1.0,ASSUMED
+MR-FILTER,Wash-line strainer/filter,MRO spare,GAR-MRO,NML-GAR-01,pc,Medium,12,S-MRO,1.0,ASSUMED
+NML-MJ-IND-ST-W32L32,"Men's indigo denim jeans, W32 × L32",Finished goods,EXP-FG,NML-EXP-01,pair,High,1800,S-GAR,1.0,ASSUMED

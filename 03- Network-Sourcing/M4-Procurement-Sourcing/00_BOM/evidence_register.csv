@@ -1,0 +1,9 @@
+﻿evidence_id,provenance_tag,source_and_section,model_context,url_or_file
+E-01,REAL,"PSX company profile, NML",Nishat Mills Limited is PSX-listed under NML.,https://dps.psx.com.pk/company/NML
+E-02,REAL,"Nishat Mills Limited FY2026 Annual Report, standalone report pp. 9 and 61",FY2026 standalone revenue was PKR 181.645 billion. Denim fabric manufacturing and garment manufacturing are distinct reportable segments.,https://nishatmillsltd.com/wp-content/uploads/2026/10/Annual-Report-2026.pdf
+E-03,REAL,"Nishat Mills Limited Denim page, Product Range","N-Denim operates at Bhikki, Sheikhupura and offers 100% cotton denim and deep-indigo finishes.",https://nishatmillsltd.com/denim/
+E-04,REAL,"Nishat Mills Limited Garments page, capacity and equipment","The Garments division reports industrial sewing, garment wet processing and drying capability, including Tonello washers and Maino dryers.",https://nishatmillsltd.com/garments/
+E-05,SYNTHETIC,"Nishat Mills Milestone 1, 12-week SES outlook","Weekly projected bookings of 636.106507 pairs for 5 October through 21 December 2026. The outlook sums to 7,633 pairs after rounding.",m1_forecast_input.csv
+E-06,DERIVED,BOM engineering arithmetic,Gross usage is net / yield. Total component coefficients multiply successive parent levels.,bom_lines.csv
+E-07,REAL,"Chaudhry and Faran, A Comparison of Denim Production Across Factories in Punjab, Appendix 1, pp. 230–231",One anonymized firm's 85–90% fabric utilization informs the assumed cutting yield; no Nishat-specific yield is claimed.,https://nja.pastic.gov.pk/LJE/index.php/LJE/article/download/1125/1125
+E-08,REAL,"The Fold Line, Thread Theory Men's Quadra Jeans, Fabric and Notions","The 26–38 size range calls for six rivets and an 18 cm metal zipper. Pattern is a trim comparator, not a production marker.",https://thefoldline.com/products/thread-theory-mens-quadra-jeans
