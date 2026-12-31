@@ -92,11 +92,31 @@ async function exportDeck(browser, deck) {
   const sheet = await browser.newPage();
   await sheet.setContent(notesPage(deck, slides), { waitUntil: 'load' });
   await sheet.evaluate(() => document.fonts.ready);
+  // Keep each slide on one A4 page: where the notes run long, shrink that slide's picture
+  // (in 5% steps, down to 55%) until the page fits the printable area of 180 × 269 mm.
+  const mm = v => v / 25.4 * 96;
+  await sheet.setViewportSize({ width: Math.floor(mm(180)), height: Math.floor(mm(269)) });
+  await sheet.emulateMedia({ media: 'print' });
+  const shrunk = await sheet.evaluate(limit => {
+    let n = 0;
+    document.querySelectorAll('.pg').forEach(pg => {
+      const img = pg.querySelector('img');
+      let w = 100;
+      while (pg.getBoundingClientRect().height > limit && w > 55) {
+        w -= 5;
+        img.style.width = w + '%';
+        img.style.margin = '0 auto';
+      }
+      if (w < 100) n++;
+    });
+    return n;
+  }, mm(269));
   const notesPdf = file.replace(/\.html$/, '_Notes.pdf');
   await sheet.pdf({ path: notesPdf, format: 'A4', printBackground: true, preferCSSPageSize: true });
   await sheet.close();
   const missing = slides.filter(s => !s.notes).length;
-  console.log('wrote', rel(notesPdf), `(${count} slides${missing ? `, ${missing} without notes` : ''})`);
+  const extras = [missing ? `${missing} without notes` : '', shrunk ? `${shrunk} with a smaller slide picture` : ''].filter(Boolean);
+  console.log('wrote', rel(notesPdf), `(${count} slides${extras.length ? ', ' + extras.join(', ') : ''})`);
 }
 
 (async () => {
