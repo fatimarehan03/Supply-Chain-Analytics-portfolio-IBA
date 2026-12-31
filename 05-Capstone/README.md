@@ -1,6 +1,6 @@
 # 05 · Final Capstone: Supply Chain Control Tower
 
-**Fatima Rehan · IBA Karachi · MGT-353 Supply Chain Analytics · Faisal Jalal · Demonstration: 21 December 2026**
+**Fatima Rehan · IBA Karachi · MGT-353 Supply Chain Analytics · Faisal Jalal · Demonstration: 31 December 2026**
 **Nishat Mills Limited (PSX: NML)** · men's 100% cotton indigo denim jeans (SKU NML-MJ-IND-ST-W32L32, BOM v1.0)
 
 > Illustrative model built from public information and synthetic data. Not company internal data.
