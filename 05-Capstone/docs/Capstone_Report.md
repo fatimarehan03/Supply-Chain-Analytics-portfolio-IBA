@@ -37,7 +37,7 @@ Cotton & yarn ─► N-Denim (Bhikki) ─► Garment unit (cut, sew, wash, finis
 | M3 plan flows | plant-DC-zone-month | per scenario | Transport emissions, network risk |
 | M4 PO line fact | PO line | 10,000 | Procurement KPIs, supplier ranking, ML |
 
-Joins use the material ID shared by the BOM, M2 and M4. **Data integrity notes:** M4 volumes use an 18× throughput teaching scale, so cross-module comparisons use rates, not raw quantities. M3 uses the same SKU and BOM v1.0; it supplies emissions and network context here. Milestone 1's demand history uses seed 353 and everything after it uses seed 42, and every milestone ships its own validation file.
+Joins use the material ID shared by the BOM, M2 and M4. **Forecast link:** Milestone 2's published reorder points use past planned output (about 123 pairs a day), not the Milestone 1 forecast (about 91). The capstone recalculates them at the forecast rate. **Data integrity notes:** Stock is counted on 4 Oct 2026 and purchase orders on 31 Oct 2026. M4 volumes use an 18× throughput teaching scale, so cross-module comparisons use rates, not raw quantities. M3 uses the same SKU and BOM v1.0; it supplies emissions and network context here. Milestone 1's demand history uses seed 353 and everything after it uses seed 42, and every milestone ships its own validation file.
 
 ## 4. Analytical methods
 
@@ -55,16 +55,18 @@ Joins use the material ID shared by the BOM, M2 and M4. **Data integrity notes:*
 | Customer fill rate | 66.9% baseline → 98.7% improved policy | Replenishment trigger, not demand, caused stockouts |
 | Supplier OTIF | 51.2% | Far below an illustrative 95% target |
 | PO lines ready by need date | 48.5% | Main operational risk |
-| Items at or below ROP | 19 of 26 | Release PKR 1.37m of lots |
+| Items at or below ROP | 19 of 26 at the Milestone 2 rate; 16 at the forecast rate | Release 15 lots (PKR 1.14m), hold 3 |
+| Inventory turnover | 27.2× a year baseline; 20.9× improved policy | High because stock runs out, not because it is lean |
+| Supplier payment terms | 44 days on average, weighted by spend | Overdue balances sit on top of this credit |
 | Committed / invoiced / paid | PKR 1,517m / 1,496m net of credits / 1,610m incl. GST | Prices close to contract (price variance −0.05%) |
 | Overdue payables | PKR 60.3m of 154.9m open | Clear invoices on hold |
 | PO rule + model (test months) | Recall 82%, precision 77%; model adds 254 catches the rule misses | Only the buffer between promised and need date carries signal |
 
 ## 6. Recommendations and potential value
 
-1. **Expedite the 26 open lines already past need date** (11 line-stopping). Value: avoids line stoppage on the SKU; each day of lost output at ~90 pairs/day is roughly PKR 0.2m of finished-goods value at the M2 standard cost of PKR 2,312 a pair.
-2. **Move to the daily inventory-position trigger and release 19 lots (PKR 1.37m).** Value (M2 backtest): fill 66.9% → 98.7% and PKR 3.56m lower relevant cost over 182 days for PKR 1.91m more average stock.
-3. **Gate PO release on the model's risk band.** High band: confirm dispatch and line up an alternate source; never release a line with less than about 5 days of buffer without a confirmed date. Value: rule + model catch 82% of misses versus 61% for the "promised after need" check alone.
+1. **Expedite the 26 open lines already past need date** (11 line-stopping). Check pocketing (PL09626) first: almost none was on hand at the 4 October stock count. Value: avoids line stoppage on the SKU; each day of lost output at ~90 pairs/day is roughly PKR 0.2m of finished-goods value at the M2 standard cost of PKR 2,312 a pair.
+2. **Move to the daily inventory-position trigger, release 15 lots (PKR 1.14m) and hold 3.** The held lots (TR-RIVET, TR-SIZE, PK-TAPE, PKR 0.23m) clear their reorder point at the forecast rate. Nine of the 15 materials already have an open PO, so check it first. Value (M2 backtest): fill 66.9% → 98.7% and PKR 3.56m lower relevant cost over 182 days for PKR 1.91m more average stock. All of that saving comes from the assumed PKR 650 cost of a lost pair; the change breaks even at about PKR 40.
+3. **Hold any PO with 2 buffer days or less until the supplier confirms the date.** High band: confirm dispatch and line up an alternate source. Widening the check to under 5 days catches 90% but holds 68% of all lines. Value: rule + model catch 82% of misses versus 61% for the "promised after need" check alone.
 4. **Pilot a qualified local backup source (55/45) for denim, metal trims and critical MRO** (M4). Judge the pilot on ready-by-need, not price.
 5. **Clear 61+ day invoices on hold** to protect supplier goodwill (PKR 31.5m in the 61+ bucket).
 

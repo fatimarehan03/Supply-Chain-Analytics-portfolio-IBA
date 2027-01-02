@@ -37,7 +37,7 @@ Click a preview to open the live page. Everything runs in the browser with no in
 <tr>
 <td valign="top"><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/presentation/How_It_Was_Built.html"><img src="assets/thumbs/deck-build.jpg" alt="Title slide of the How it was built presentation"></a><br><b>How it was built</b><br>Pipeline, checks and the errors caught; <a href="05-Capstone/presentation/How_It_Was_Built.pdf">PDF</a> · <a href="05-Capstone/presentation/How_It_Was_Built_Notes.pdf">notes PDF</a></td>
 <td valign="top"><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/dashboard/Control_Tower.html#proc"><img src="assets/thumbs/ct-proc.jpg" alt="Procurement tab of the Control Tower"></a><br><b>Procurement &amp; suppliers</b><br>Committed against invoiced spend, supplier OTIF and payables ageing</td>
-<td valign="top"><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/dashboard/Control_Tower.html#inv"><img src="assets/thumbs/ct-inv.jpg" alt="Inventory and demand tab of the Control Tower"></a><br><b>Inventory &amp; demand</b><br>19 of 26 stock items at or below their reorder point</td>
+<td valign="top"><a href="https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/dashboard/Control_Tower.html#inv"><img src="assets/thumbs/ct-inv.jpg" alt="Inventory and demand tab of the Control Tower"></a><br><b>Inventory &amp; demand</b><br>19 of 26 stock items at or below their reorder point, 16 at the forecast rate</td>
 </tr>
 </table>
 
@@ -50,14 +50,16 @@ Click a preview to open the live page. Everything runs in the browser with no in
 | 3 | [Distribution network](03-%20Network-Sourcing/) | Which DC footprint and lanes? | Lahore east saves only 0.4% of landed cost, so pilot it with Sheikhupura as fallback | [CEO dashboard](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/03-%20Network-Sourcing/M3-Distribution-Network/dashboards/CEO.html) · [Memo](03-%20Network-Sourcing/M3-Distribution-Network/docs/Management_Recommendation.pdf) |
 | 4 | [Procurement & sourcing](03-%20Network-Sourcing/) | Where does source-to-pay lose money and time? | Losses come from late supply (51.2% OTIF), not price; pilot a qualified local backup source | [CEO dashboard](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/03-%20Network-Sourcing/M4-Procurement-Sourcing/03_Dashboards/CEO.html) · [Memo](03-%20Network-Sourcing/M4-Procurement-Sourcing/04_Documentation/Management_Recommendation.pdf) |
 | — | [Risk & ESG](04-risk-esg/) | Which risks matter most? | Supply timing scores 25/25; outbound transport is only ~62 g CO2e per pair | [Risk register](04-risk-esg/outputs/risk_register.csv) |
-| ★ | [Capstone: Control Tower](05-Capstone/) | Which POs will miss production, and what should management do this week? | Rule + model triage catches 82% of PO misses on unseen months; expedite 26 overdue lines, release 19 lots, gate PO release on risk | [Control Tower](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/dashboard/Control_Tower.html) · [ML notebook](05-Capstone/notebooks/PO_Delay_Risk_Model.ipynb) |
+| ★ | [Capstone: Control Tower](05-Capstone/) | Which POs will miss production, and what should management do this week? | Rule + model triage catches 82% of PO misses on unseen months; expedite 26 overdue lines, release 15 lots and hold 3, confirm dates on POs with 2 buffer days or less | [Control Tower](https://fatimarehan03.github.io/Supply-Chain-Analytics-portfolio-IBA/05-Capstone/dashboard/Control_Tower.html) · [ML notebook](05-Capstone/notebooks/PO_Delay_Risk_Model.ipynb) |
 
 ## How the modules connect
 
 ```
-M1 forecast ─► BOM v1.0 ─► M2 inventory (ROP, safety stock) ─► M4 procurement (POs, suppliers) ─► PO risk model ─► Control Tower actions
+M1 demand and forecast ─► BOM v1.0 ─► M2 inventory (ROP, safety stock) ─► M4 procurement (POs, suppliers) ─► PO risk model ─► Control Tower actions
                                      M3 network flows ─► transport cost, service and emissions ─┘
 ```
+
+Milestone 2's published reorder points use its past planned output (about 123 pairs a day), not the Milestone 1 forecast (about 91 a day). The capstone recalculates them at the forecast rate: 16 of 26 items need stock instead of 19, and the denim reorder point is 2,761 m instead of 3,743 m.
 
 ## Repository structure
 

@@ -26,12 +26,12 @@ Seven views: **CEO overview**, **Procurement & suppliers**, **Inventory & demand
 
 | Layer | Question | Answer from the data |
 |---|---|---|
-| Descriptive | What is happening? | PKR 1,517m committed spend; supplier OTIF 51.2%; only **48.5%** of PO lines ready by the need date; 19 of 26 item-locations at or below ROP; PKR 60.3m payables overdue |
-| Diagnostic | Why? | The buffer between promised date and need date drives misses: lines promised after need almost always miss, and 0–5 days of buffer is not enough. Prices are not the issue (PPV −PKR 0.74m, leakage PKR 1.21m) |
+| Descriptive | What is happening? | PKR 1,517m committed spend; supplier OTIF 51.2%; only **48.5%** of PO lines ready by the need date; 19 of 26 item-locations at or below the Milestone 2 ROP (16 at the forecast rate); PKR 60.3m payables overdue |
+| Diagnostic | Why? | The buffer between promised date and need date drives misses: lines promised after need almost always miss, and lines with 0–2 days of buffer are still risky. Prices are not the issue (PPV −PKR 0.74m, leakage PKR 1.21m) |
 | Predictive | What is likely next? | Rule + model triage at PO release catches 82% of misses at 77% precision on unseen months; the model adds 254 catches among lines the rule calls safe |
-| Prescriptive | What should management do? | (1) Expedite the 26 open lines already past need date, 11 of them line-stopping; (2) release 19 replenishment lots worth PKR 1.37m and move to the daily position trigger (fill 66.9% → 98.7% in Milestone 2); (3) gate every PO release on the model's risk band and qualify a local backup source (Milestone 4) |
+| Prescriptive | What should management do? | (1) Expedite the 26 open lines already past need date, 11 of them line-stopping; (2) release 15 replenishment lots worth PKR 1.14m, hold 3 that clear their reorder point at the forecast rate, and move to the daily position trigger (fill 66.9% → 98.7% in Milestone 2); (3) hold any PO with 2 buffer days or less until the supplier confirms the date, and qualify a local backup source (Milestone 4) |
 
-Recommendations are documented business rules fed by model outputs; they are not mathematical optimisation (optimisation was done in Milestone 3).
+Recommendations are documented business rules fed by model outputs; they are not mathematical optimisation (optimisation was done in Milestones 3 and 4).
 
 ## How the modules connect
 
@@ -42,6 +42,18 @@ Milestone 1 forecast ──► BOM v1.0 ──► Milestone 2 inventory ──�
 ```
 
 Milestone 4 uses an 18× plant-throughput teaching scale over Milestone 2's single-line demand, so the control tower compares rates and percentages across modules rather than raw quantities. Milestone 3 network flows feed the transport-emission and network-risk indicators.
+
+### Does the forecast change the reorder decision?
+
+Yes. Milestone 2 set its published reorder points from past planned output, about 123 pairs a day. That figure counts pairs again when the line failed to make them, so it sits above both orders (about 90 a day) and the Milestone 1 forecast (about 91 a day). `src/capstone.py` runs the same formula at forecast × BOM:
+
+| | Milestone 2 rate | Forecast rate |
+|---|---|---|
+| Items at or below ROP | 19 of 26 | 16 of 26 |
+| Denim ROP | 3,743 m | 2,761 m |
+| Raw materials at or below ROP, demand +20% | 19 of 25 (denim tips) | 17 of 25 (rivets and size labels tip; denim does not) |
+
+So 15 lots are released now, and 3 (TR-RIVET, TR-SIZE, PK-TAPE) are held. Nine of the 15 materials already have an open PO to check first. Milestone 2's submitted values are unchanged.
 
 ## Machine learning: which POs will miss production?
 
@@ -54,6 +66,7 @@ Milestone 4 uses an 18× plant-throughput teaching scale over Milestone 2's sing
 | Split and selection | Time-based: train on 7,647 lines issued 15 Oct 2024–30 Apr 2026, test on 2,327 lines issued 1 May–25 Oct 2026. Feb–Apr 2026 picks the stage-2 model (three candidates; simplest within 0.01 validation PR-AUC wins) and the threshold for ~80% combined recall, then both are frozen |
 | Result (test) | Rule + model: recall 82.0%, precision 77.0%, ROC-AUC 0.859; 736 misses caught by the rule and 254 more by the model; 218 misses not flagged, 296 false alarms. Rule alone: precision 89%, recall 61%. On lines the rule calls safe the model scores ROC-AUC 0.729, where the rule scores 0.500 |
 | What each signal adds | On lines the rule calls safe: buffer days alone 0.729; all 21 signals 0.715; all signals except the date cushion 0.520 (coin flip). Only the date cushion predicts misses here, because the Milestone 4 generator draws QA rejections and delivery noise at random. Supplier-specific drivers need real ERP history to test. See `outputs/ml_signal_ablation.csv` |
+| Release check | With one input the model works as a cutoff: it flags lines with 2 buffer days or less. Widening the check to under 5 days catches 89.9% of late lines, but precision falls to 68.4% and 68.2% of all lines are held. See `outputs/release_gate.csv` |
 | Early-warning back-test | On 30 Sep 2026 the rule flagged 12 lines (11 missed) and the model 20 more (11 missed). High-band lines missed 84.2% of the time vs 21.7% for Low-band; recall on that small slice was 52% |
 
 Walk-through with charts: [`notebooks/PO_Delay_Risk_Model.ipynb`](notebooks/PO_Delay_Risk_Model.ipynb).
@@ -62,7 +75,7 @@ Walk-through with charts: [`notebooks/PO_Delay_Risk_Model.ipynb`](notebooks/PO_D
 
 | Scenario | Effect |
 |---|---|
-| Demand +20% | 19 of 25 raw materials at or below ROP (+1 on a base of 18: denim tips first); PKR 0.94m more ROP stock |
+| Demand +20% | 19 of 25 raw materials at or below ROP (+1 on a base of 18: denim tips); PKR 0.94m more ROP stock. At the forecast rate, 17 of 25 and denim does not tip |
 | Supplier lead time +7 days | 20 at or below ROP (+2: denim and thread); PKR 1.58m more ROP stock |
 | Both together | 21 at or below ROP (+3); PKR 2.83m more ROP stock |
 | Inventory −10% target | Target cut PKR 0.11m, but only PKR 0.015m sits above ROP: cutting 10% now would breach ROP. Fix readiness first |
@@ -99,7 +112,7 @@ Run from the repository root (seed 42). The script reads Milestone 2, 3 and 4 fi
 
 ## Limitations
 
-All transactions are synthetic; the ML model learns the generator's logic, not real supplier behaviour. In this data only the date cushion predicts misses, because the Milestone 4 generator draws QA rejections and delivery noise at random; supplier- and material-specific drivers can only be tested on real ERP history. Every open PO line at the as-of date is already past need, so today's expedite list is rule-based and the model's value is shown by back-test. Scenarios move Milestone 2's own reorder points by the change the normal approximation gives, which is weak for intermittent MRO spares. To validate with real data, Nishat Mills would need ERP PO history with need dates, receipt and QA timestamps, actual stock positions, and line-stoppage logs.
+All transactions are synthetic; the ML model learns the generator's logic, not real supplier behaviour. In this data only the date cushion predicts misses, because the Milestone 4 generator draws QA rejections and delivery noise at random; supplier- and material-specific drivers can only be tested on real ERP history. Stock is counted on 4 Oct 2026 and purchase orders on 31 Oct 2026, and Milestone 4's 18× scale means open PO quantities are not netted from the recommended lots. Every open PO line at the as-of date is already past need, so today's expedite list is rule-based and the model's value is shown by back-test. Scenarios move Milestone 2's own reorder points by the change the normal approximation gives, which is weak for intermittent MRO spares. To validate with real data, Nishat Mills would need ERP PO history with need dates, receipt and QA timestamps, actual stock positions, and line-stoppage logs.
 
 ## Authorship and AI use
 
