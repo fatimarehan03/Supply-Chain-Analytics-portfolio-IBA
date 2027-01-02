@@ -46,7 +46,7 @@ g = d[d.open_line==0].groupby("buffer_days").target_miss_need.agg(["mean","size"
 g = g[g["size"]>=30]
 ax.plot(g.index, g["mean"]*100, color="#257de0", lw=2)
 ax.axvline(0, color="#666", ls="--", lw=1); ax.set_xlabel("Buffer days (need date − promised date)"); ax.set_ylabel("Missed need date, %")
-ax.set_title("Lines promised after need almost always miss; even 0–4 days of buffer is risky")
+ax.set_title("Lines promised after need almost always miss; even 0–2 days of buffer is risky")
 ax.spines[["top","right"]].set_visible(False); plt.tight_layout(); plt.show()"""),
 md("""## 2 · Design: rule first, model where the rule is blind
 
@@ -91,7 +91,9 @@ plt.tight_layout(); plt.show()
 cm = confusion_matrix(y, scorer.flag(test))
 print("Caught by rule:", card["caught_by_rule"], "· extra caught by model:", card["caught_by_model"])
 pd.DataFrame(cm, index=["Actual: ready","Actual: missed"], columns=["Pred: ready","Pred: missed"])"""),
-md("""**Errors that matter.** A false negative is a late line that was not expedited: production may stop for a line-stopping material. A false positive costs an unnecessary supplier call. Because a stopped line costs far more than a phone call, the threshold targets high recall (≈80%), accepting more false alarms. Practical rule from stage 2: *treat any line with fewer than about 5 buffer days as at risk until dispatch is confirmed.*"""),
+md("""**Errors that matter.** A false negative is a late line that was not expedited: production may stop for a line-stopping material. A false positive costs an unnecessary supplier call. Because a stopped line costs far more than a phone call, the threshold targets high recall (≈80%), accepting more false alarms. Because the chosen model has one input, it works as a cutoff. The table compares that cutoff with a wider check."""),
+code("""cs.release_gate(d, scorer).round(3)"""),
+md("""**Practical rule from stage 2:** *hold any line with 2 buffer days or less until the supplier confirms the date.* The 82% recall belongs to this cutoff. Widening it to under 5 days catches about 90% of late lines, but holds about two thirds of all orders."""),
 md("""## 4 · Early-warning back-test at 30 September 2026
 
 What would the register have shown on 30 Sep 2026 for lines due in the next 31 days? The model never saw these lines."""),
@@ -103,7 +105,7 @@ md("""The rule and the model each caught about half of the misses that were flag
 md("""## 5 · Today's register (as of 31 October 2026)"""),
 code("""reg = cs.risk_register(open_, inv, scorer.threshold)
 print(reg.band.value_counts().to_dict())
-reg[["po_line_id","material_id","supplier_id","criticality","required_by","days_to_need","open_qty","band","action"]].head(12)"""),
+reg[["priority","po_line_id","material_id","supplier_id","criticality","required_by","days_to_need","open_qty","band","action"]].head(12)"""),
 md("""All 26 open lines are already past their need date, so they are certain misses and go straight to expedite by rule; the model is not needed to rank them. The model's value is at PO release, before a line becomes overdue.
 
 ## 6 · Limitations

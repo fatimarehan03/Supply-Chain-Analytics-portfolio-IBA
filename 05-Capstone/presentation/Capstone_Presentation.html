@@ -354,7 +354,7 @@ body.show-notes .notes-panel { display: block; }
  <div class="mchain" role="list" aria-label="How the modules connect">
   <div class="mc m1" role="listitem"><div class="k">1 · Forecast</div><div class="v">636 pairs/wk</div><div class="d">SES α 0.60, M1</div></div>
   <div class="mc mbom" role="listitem"><div class="k">2 · BOM v1.0</div><div class="v">1.465 m/pair</div><div class="d">≈ 932 m denim a week</div></div>
-  <div class="mc m2" role="listitem"><div class="k">3 · Inventory</div><div class="v">19 of 26</div><div class="d">at or below reorder point, M2</div></div>
+  <div class="mc m2" role="listitem"><div class="k">3 · Inventory</div><div class="v">19 of 26</div><div class="d">at or below M2 reorder point; 16 at forecast rate</div></div>
   <div class="mc m4" role="listitem"><div class="k">4 · Procurement</div><div class="v">48.5% ready</div><div class="d">by need date, M4</div></div>
   <div class="mc mcap" role="listitem"><div class="k">5 · PO risk</div><div class="v">26 lines</div><div class="d">to expedite now</div></div>
   <div class="mc mr" role="listitem"><div class="k">6 · Action</div><div class="v">3 owners</div><div class="d">this week</div></div>
@@ -372,7 +372,7 @@ body.show-notes .notes-panel { display: block; }
  </table>
  <p class="note-line">Joins use the material ID shared by the BOM, M2 and M4. Milestone 1's demand history uses seed 353; everything after it uses seed 42. M4 volumes use an 18× throughput teaching scale, so modules are compared on rates, not raw quantities.</p>
  <footer class="sf"><span><b>Integrated data</b> · Capstone_Report.md, section 3</span><span class="pg"></span></footer>
- <aside class="notes"><p>“The six numbers along the top are the whole story. Buyers want about 636 pairs a week. At about one and a half metres of denim a pair, that's 932 metres a week. 19 of 26 materials are at or below their ‘time to reorder’ line, like a phone on 20% battery. Fewer than half the orders arrive in time. 26 need chasing today. And three people own the fix.”</p>
+ <aside class="notes"><p>“The six numbers along the top are the whole story. Buyers want about 636 pairs a week. At about one and a half metres of denim a pair, that's 932 metres a week. 19 of 26 materials are at or below their ‘time to reorder’ line, like a phone on 20% battery. Run that line at the forecast rate and it is 16. Fewer than half the orders arrive in time. 26 need chasing today. And three people own the fix.”</p>
 <p>“The table shows where each number comes from, so you can check me. And before anyone asks: the buying data is scaled up 18 times. That's a disclosed teaching assumption, and only percentages pass between the parts, never raw counts.”</p>
 <p><em>[About 45 seconds. Slides 1 to 5 together: about 5 minutes.]</em></p></aside>
 </section>
@@ -396,7 +396,7 @@ body.show-notes .notes-panel { display: block; }
  <footer class="sf"><span><b>Live demo</b> · Demo_Script.md, 4:00–9:00</span><span class="pg"></span></footer>
  <aside class="notes"><p><em>[Switch to the browser with the Control Tower open on the CEO overview. Aim for 4 minutes; the longer opening borrows the last minute.]</em></p>
 <ul>
-<li><em>0:00 CEO overview.</em> “This is the control room. Eight numbers, read left to right: what buyers want, what's on the shelf, what's coming in, and what's at risk. At the bottom are three jobs for this week. One: chase the 26 orders already past the day they were needed; 11 of them could stop the factory. That's Procurement. Two: place 19 orders now, worth 1.37 million rupees, and check stock every day instead of every week. That's Inventory Planning. Three: fix late deliveries for good, with the early-warning model and a backup supplier. That's the COO, who runs operations.”</li>
+<li><em>0:00 CEO overview.</em> “This is the control room. Eight numbers, read left to right: what buyers want, what's on the shelf, what's coming in, and what's at risk. At the bottom are three jobs for this week. One: chase the 26 orders already past the day they were needed; 11 of them could stop the factory. That's Procurement. Two: place 15 orders now, worth 1.14 million rupees, hold 3 more, and check stock every day instead of every week. That's Inventory Planning. Three: fix late deliveries for good, with the early-warning model and a backup supplier. That's the COO, who runs operations.”</li>
 <li><em>1:00 Procurement, filter Origin = Import.</em> “Now only the imported materials. Look at the prices: right where they were agreed. So the problem isn't money. It's time.”</li>
 <li><em>2:00 Inventory and demand, filter Status = Reorder now.</em> “These items have hit their ‘time to reorder’ line. The rule is simple: count what's on the shelf plus what's already on its way. When that drops to the line, order more. Like refilling the gas cylinder before it runs out, not after.”</li>
 <li><em>3:00 Risk and ESG.</em> “Ten things that could go wrong, scored on how likely and how bad. Only one is red: suppliers delivering late, five out of five on both. And for the planet: trucking each pair out gives off about 62 grams of CO2, roughly what a small car does in half a kilometre. Water and energy are blank on purpose: I had no real meter readings, and I wasn't going to invent them.”</li>
@@ -481,7 +481,7 @@ body.show-notes .notes-panel { display: block; }
   <caption class="sr-only">Decision challenge scenarios</caption>
   <thead><tr><th>Challenge</th><th>What the tower shows</th><th>Decision</th></tr></thead>
   <tbody>
-   <tr><td><b>Demand +20%</b></td><td>19 of 25 (+1) at or below ROP; PKR 0.94m more reorder-point stock</td><td>Denim tips first: release its lot now</td></tr>
+   <tr><td><b>Demand +20%</b></td><td>19 of 25 (+1) at or below ROP; PKR 0.94m more reorder-point stock</td><td>Denim tips at M2’s rate, not at the forecast rate (17 of 25): check the rate before ordering</td></tr>
    <tr><td><b>Supplier lead time +7 days</b></td><td>20 of 25 (+2, denim and thread); PKR 1.58m more</td><td>Lead time hurts more than demand: σ<sub>DLT</sub> grows with lead time</td></tr>
    <tr><td><b>Both together</b></td><td>21 of 25 (+3: denim, thread, softener); PKR 2.83m more</td><td>Budget PKR 2.83m of working capital for the higher reorder points</td></tr>
    <tr><td><b>Cut inventory 10%</b></td><td>Target PKR 0.11m; only PKR 0.015m sits above ROP</td><td>No blanket cut: trim slow movers (MR-WSEAL, MR-DIE) and revisit after readiness improves</td></tr>
@@ -493,7 +493,7 @@ body.show-notes .notes-panel { display: block; }
  <aside class="notes"><p><em>[If the panel wants to play, switch to the Decision challenge tab and move the sliders live. These rows are the backup if the browser fails.]</em></p>
 <p>“Now the fun part. You get to throw curveballs at the control tower.”</p>
 <p>“Starting point: 18 of 25 raw materials are at or below their ‘time to reorder’ line. That's slide 5's 19 of 26 without the finished jeans, which these sliders don't touch.”</p>
-<p>“What if customers want 20% more? One more item tips over, and it's denim. So order the denim now.”</p>
+<p>“What if customers want 20% more? One more item tips over, and it's denim. But start from the forecast instead and denim holds, so check the rate before ordering it.”</p>
 <p>“What if suppliers take a week longer? Two more tip: denim and thread. And here's the lesson: a slow supplier hurts more than a busy market, because the longer you wait for deliveries, the bigger the cushion you need.”</p>
 <p>“Both at once? 21 of 25, and about 2.8 million rupees more stock to stay safe.”</p>
 <p>“‘Cut stock by 10%’ sounds smart in a boardroom. Not here. The target is 1.1 lakh rupees, but only about 15,000 rupees of stock sits above the safety line. Trim the slow sellers instead.”</p>
@@ -511,8 +511,8 @@ body.show-notes .notes-panel { display: block; }
   <thead><tr><th></th><th>Action</th><th>Owner</th><th>Evidence of value</th></tr></thead>
   <tbody>
    <tr><td><span class="rn">1</span></td><td><b>Expedite the 26 open lines already past need date</b><span class="why">11 of them are line-stopping</span></td><td class="own">Procurement</td><td>Each lost day ≈ 90 pairs ≈ PKR 0.2m of finished-goods value</td></tr>
-   <tr><td><span class="rn">2</span></td><td><b>Move to a daily inventory-position trigger; release 19 lots</b><span class="why">PKR 1.37m of orders</span></td><td class="own">Inventory Planning</td><td>M2 back-test: fill 66.9% → 98.7%; PKR 3.56m lower cost over 182 days for PKR 1.91m more stock</td></tr>
-   <tr><td><span class="rn">3</span></td><td><b>Gate PO release on the model's risk band</b><span class="why">No release under about 5 buffer days without a confirmed date</span></td><td class="own">COO</td><td>Catches 82% of misses against 61% for the rule alone</td></tr>
+   <tr><td><span class="rn">2</span></td><td><b>Move to a daily inventory-position trigger; release 15 lots</b><span class="why">PKR 1.14m; hold 3 that clear at the forecast rate</span></td><td class="own">Inventory Planning</td><td>M2 back-test: fill 66.9% → 98.7%; PKR 3.56m lower cost over 182 days for PKR 1.91m more stock, at an assumed PKR 650 per lost pair</td></tr>
+   <tr><td><span class="rn">3</span></td><td><b>Gate PO release on the model's risk band</b><span class="why">No release at 2 buffer days or less without a confirmed date</span></td><td class="own">COO</td><td>Catches 82% of misses against 61% for the rule alone</td></tr>
    <tr><td><span class="rn">4</span></td><td><b>Pilot a qualified local backup source (55/45)</b><span class="why">Denim, metal trims and critical MRO</span></td><td class="own">Procurement</td><td>Judge the pilot on ready-by-need, not price (M4)</td></tr>
    <tr><td><span class="rn">5</span></td><td><b>Clear invoices held 61+ days</b><span class="why">Protects supplier goodwill</span></td><td class="own">Finance</td><td>PKR 31.5m in the 61+ day bucket</td></tr>
   </tbody>
@@ -520,8 +520,8 @@ body.show-notes .notes-panel { display: block; }
  <footer class="sf"><span><b>Recommendations</b> · Capstone_Report.md, section 6</span><span class="pg"></span></footer>
  <aside class="notes"><p>“Five fixes, and each one has a name next to it.”</p>
 <p>“One: chase the 26 orders that are already late. 11 of them can stop the factory, and every day saved is about 90 pairs.”</p>
-<p>“Two, the cheapest win: check stock every day, not every week, and place 19 orders now. When I tested that switch, orders filled went from about 67% to 99%. It needs 1.9 million rupees more stock, but saves 3.56 million over six months.”</p>
-<p>“Three: no order goes out with less than about five days of cushion unless the supplier confirms the date. That's what lifts the catch rate from 6 in 10 to 8 in 10.”</p>
+<p>“Two, the cheapest win: check stock every day, not every week, and place 15 orders now. When I tested that switch, orders filled went from about 67% to 99%. It needs 1.9 million rupees more stock, but saves 3.56 million over six months.”</p>
+<p>“Three: no order goes out with two days of cushion or less unless the supplier confirms the date. That's what lifts the catch rate from 6 in 10 to 8 in 10.”</p>
 <p>“Four: try a local backup supplier for denim, metal parts and key spares. Judge them on being on time, not on price.”</p>
 <p>“Five, my favourite: pay suppliers on time. 31.5 million rupees of bills are more than two months old. A supplier you pay late has no reason to deliver early.”</p>
 <p>“And an honest warning: these numbers come from made-up data. They show the direction, not a promise. With real records, I'd recalculate every one.”</p>
@@ -576,7 +576,7 @@ body.show-notes .notes-panel { display: block; }
 <p>“If you remember nothing else, remember three things.”</p>
 <p>“One: Pakistan runs on textiles. Yarn, cloth, towels and clothes are about 60% of everything the country sells abroad.”</p>
 <p>“Two: in a business that keeps about 3 rupees in every 100, the danger isn't the price or the customers. It's the clock. Late parts quietly eat the profit.”</p>
-<p>“Three: the fix isn't fancy. Leave about five days of cushion, check stock every day, and pay suppliers on time.”</p>
+<p>“Three: the fix isn't fancy. Leave more than two days of cushion, check stock every day, and pay suppliers on time.”</p>
 <p>“So next time you pull on your jeans, remember: making them was the easy part. Getting everything there on time was the hard part. Thank you. I'd love your questions.”</p>
 <p><em>[About 45 seconds, then about 4 minutes of questions. Keep each answer under 30 seconds and point at the tab or file that proves it. More answers: outline doc, sections 8 and 9. The 60%: Pakistan Textile Council, 2025-26.]</em></p>
 <ul>

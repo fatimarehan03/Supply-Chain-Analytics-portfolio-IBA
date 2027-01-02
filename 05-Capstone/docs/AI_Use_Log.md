@@ -10,5 +10,6 @@
 | Risk register | AI drafted risks | Likelihood tied to observed rates where possible; evidence column added |
 | ESG | AI suggested water and energy indicators | Not in the data, so marked as a data gap rather than invented. CO2e factors labelled ASSUMED with ranges |
 | Dashboard | AI generated HTML/SVG code | Checked every tab renders with no console errors, keyboard navigation, data tables and dark mode |
+| Rubric review (2 Jan 2027, after the demonstration) | AI re-checked the claims against the code and drafted the corrections | Corrected: the claim that the forecast sets Milestone 2's reorder points (now recalculated at the forecast rate); the "under 5 days" release check, which had been credited with the 2-day cutoff's 82% recall; 19 lots, now 15 to release and 3 to hold; a stock tile with the wrong date and label |
 
-All numbers in the dashboard are produced by `src/capstone.py` from the repository's milestone files; none were typed in by hand.
+Dashboard results are produced by `src/capstone.py` from the repository's milestone files. Until 2 January 2027 the two fill rates (66.9% and 98.7%) were typed into that script; they are now read from Milestone 2's results file. Explanatory sentences are written text.

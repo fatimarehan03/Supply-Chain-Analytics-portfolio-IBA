@@ -10,7 +10,7 @@ The course has no separate milestone brief for this module; the capstone guideli
 
 ## Key finding
 
-Supply timing is the dominant risk, not price or sustainability. Only 48.5% of PO lines are ready by the production need date (score 25/25, Critical), and 19 of 26 item-locations sit at or below their reorder point (16/25, High). Outbound transport emissions are small, about 62 g CO2e per pair (roughly 4 t over 24 months), so the network decision in Milestone 3 should be made on cost and continuity rather than carbon.
+Supply timing is the dominant risk, not price or sustainability. Only 48.5% of PO lines are ready by the production need date (score 25/25, Critical), and 19 of 26 item-locations sit at or below their Milestone 2 reorder point, or 16 at the forecast rate (score 16/25, High). Outbound transport emissions are small, about 62 g CO2e per pair (roughly 4 t over 24 months), so the network decision in Milestone 3 should be made on cost and continuity rather than carbon.
 
 ## Files
 

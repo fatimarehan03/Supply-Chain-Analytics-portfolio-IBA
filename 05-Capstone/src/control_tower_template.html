@@ -130,7 +130,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
  <div class="grid k4" id="exec-tiles"></div>
  <div class="grid c2" style="margin-top:14px">
   <div class="card"><h3>What management should do this week</h3><p class="sub">Prescriptive layer: documented business rules fed by the model outputs. This is not mathematical optimisation.</p><ol class="issues" id="exec-issues"></ol></div>
-  <div class="card"><h3>How the modules connect</h3><p class="sub">Forecast demand sets material needs, needs set reorder points, reorder points drive POs, and the PO risk model warns which POs will miss production.</p><div class="chain" id="chain"></div></div>
+  <div class="card"><h3>How the modules connect</h3><p class="sub">The forecast and the BOM set weekly material needs. Milestone 2 set its reorder points from past planned output, so this page also recalculates them at the forecast rate. Purchase orders then feed the PO risk model.</p><div class="chain" id="chain"></div></div>
  </div>
  <div class="grid c2" style="margin-top:14px">
   <div class="card"><h3 id="exec-trend-title">Inventory value swings with each lot arrival</h3><p class="sub">PKR million, weekly closing value across garment raw-material and export finished-goods sites (Milestone 2 baseline policy).</p><div class="chart" id="exec-trend"></div></div>
@@ -152,14 +152,14 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
 
 <section role="tabpanel" id="p-inv" aria-labelledby="t-inv">
  <h2>Most materials sit at or below their reorder point</h2>
- <p class="lede">Inventory position (on hand + on order − backorders) compared with the proposed reorder point from Milestone 2. Items at or below it need a replenishment lot now.</p>
+ <p class="lede">Inventory position (on hand + on order − backorders) compared with the proposed reorder point from Milestone 2. Milestone 2 set those points from about <b id="inv-hist"></b> pairs a day, its past planned output, which counts pairs again when the line failed to make them. The Milestone 1 forecast is about <b id="inv-fc"></b> a day. Lots that are short at both rates are released; lots that clear at the forecast rate are held for review.</p>
  <div class="filters"><label>Material class<select id="f-cls"><option value="">All</option></select></label><label>Status<select id="f-status"><option value="">All</option></select></label></div>
  <div class="grid k4" id="inv-tiles"></div>
  <div class="grid c2" style="margin-top:14px">
   <div class="card"><h3>Coverage of reorder point</h3><p class="sub">Inventory position ÷ reorder point. Below 1.0 means order now. Bars are capped at 3.0 for readability.</p><div class="chart" id="inv-cover"></div></div>
   <div class="card"><h3>Demand vs forecast for the finished jeans SKU</h3><p class="sub">Pairs per week. Shaded weeks are the 12-week holdout; the dashed line is the forward forecast that drives material needs.</p><div class="chart" id="inv-demand"></div></div>
  </div>
- <div class="card" style="margin-top:14px"><h3>Recommended replenishment</h3><p class="sub">Order whole lots until position clears the reorder point. Values in PKR at standard unit cost.</p><div class="tablewrap" id="inv-table"></div></div>
+ <div class="card" style="margin-top:14px"><h3>Recommended replenishment</h3><p class="sub">Order whole lots until position clears the Milestone 2 reorder point. "ROP at forecast" runs the same formula at the forecast rate. Where an open PO exists, check it before releasing a lot: Milestone 4 quantities use an 18× scale, so they are not netted here. Values in PKR at standard unit cost.</p><div class="tablewrap" id="inv-table"></div></div>
 </section>
 
 <section role="tabpanel" id="p-ml" aria-labelledby="t-ml">
@@ -171,7 +171,8 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
   <div class="card"><h3>What each signal adds where the rule is blind</h3><p class="sub">ROC-AUC on the same lines when the model gets each group of signals. The dashed line at 0.5 is a coin flip.</p><div class="chart" id="ml-imp"></div></div>
  </div>
  <div class="grid c2" style="margin-top:14px">
-  <div class="card"><h3>Model comparison on unseen months</h3><p class="sub">Thresholds chosen on the last three training months to reach about 80% recall, then fixed. "Where rule is blind" = ROC-AUC on lines promised on or before need.</p><div class="tablewrap" id="ml-comp"></div><div class="callout" id="ml-read"></div></div>
+  <div class="card"><h3>Model comparison on unseen months</h3><p class="sub">Thresholds chosen on the last three training months to reach about 80% recall, then fixed. "Where rule is blind" = ROC-AUC on lines promised on or before need.</p><div class="tablewrap" id="ml-comp"></div><div class="callout" id="ml-read"></div>
+   <h3 style="margin-top:14px">How strict should the release check be?</h3><p class="sub" id="gate-sub"></p><div class="tablewrap" id="ml-gate"></div></div>
   <div class="card"><h3>Model card</h3><dl class="kv" id="ml-card"></dl></div>
  </div>
  <div class="card" style="margin-top:14px"><h3>Open PO lines today: expedite list</h3><p class="sub" id="reg-sub"></p><div class="tablewrap" id="reg-open"></div></div>
@@ -182,9 +183,10 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:var(--ink-2);fon
 
 <section role="tabpanel" id="p-scn" aria-labelledby="t-scn">
  <h2>Executive decision challenge</h2>
- <p class="lede">Move the sliders to shift each raw material's Milestone 2 reorder point by the change in ROP = d̄·L + z·√(L·σd² + d̄²·σL²). At zero the base matches the CEO overview (18 of 25 raw materials; the 19th reorder item there is the finished-goods line). The table shows which items flip into "order now" and the extra stock value required.</p>
+ <p class="lede">Move the sliders to shift each raw material's Milestone 2 reorder point by the change in ROP = d̄·L + z·√(L·σd² + d̄²·σL²). At zero the base matches the CEO overview (18 of 25 raw materials; the 19th reorder item there is the finished-goods line). Switch the starting rate to run the same test from the Milestone 1 forecast. The table shows which items flip into "order now" and the extra stock value required.</p>
  <div class="card">
   <div class="filters">
+   <label for="s-rate">Starting demand rate<select id="s-rate"><option value="">Milestone 2 history</option><option value="fc">Milestone 1 forecast</option></select></label>
    <label for="s-dem">Demand change: <b id="v-dem">+20%</b><input type="range" id="s-dem" min="-30" max="40" step="5" value="20"></label>
    <label for="s-lt">Supplier lead time added: <b id="v-lt">+7 days</b><input type="range" id="s-lt" min="0" max="21" step="1" value="7"></label>
    <label for="s-cut">Inventory reduction target: <b id="v-cut">10%</b><input type="range" id="s-cut" min="0" max="30" step="5" value="10"></label>
@@ -238,7 +240,7 @@ const statusOf = s => ({"Reorder now": "crit", "Approaching ROP": "warn", "Exces
 
 /* ---------- header ---------- */
 $("#subtitle").textContent = `${D.company} · ${D.product} · SKU ${D.sku} · MGT-353 Capstone`;
-$("#asof").textContent = `Data as of ${D.as_of}. Fixed seed ${D.seed} (Milestone 1 demand: 353).`;
+$("#asof").textContent = `Purchase orders as of ${D.as_of}; stock as of ${D.stock_as_of}. Fixed seed ${D.seed} (Milestone 1 demand: 353).`;
 $("#foot").innerHTML = `Built from the repository's Milestone 1–4 outputs by <code>05-Capstone/src/capstone.py</code>. ${esc(D.disclosure)} Works offline; no external libraries.`;
 
 /* ---------- theme ---------- */
@@ -342,6 +344,7 @@ function vbars(id, rows, o = {}) {
 
 /* ---------- tiles ---------- */
 const tile = (lbl, val, note, st) => `<div class="card tile"><div class="lbl">${esc(lbl)}</div><div class="val">${val}</div><div class="note">${st ? pill(st[0], st[1]) + " " : ""}${note || ""}</div></div>`;
+const ML_CUT = D.ml.gate[1].gate.split(" ")[0];
 const E = D.exec, P = D.procurement, F = D.forecast, C = D.chain;
 const monthFmt = (m, long) => { const [y, mo] = m.split("-"); const nm = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+mo - 1]; return long ? `${nm} ${y}` : `${nm} ${y.slice(2)}`; };
 const weekFmt = (w, long) => { const d = new Date(w + "T00:00:00"); return d.toLocaleDateString("en-GB", long ? {day: "numeric", month: "short", year: "numeric"} : {month: "short", year: "2-digit"}); };
@@ -351,21 +354,21 @@ $("#exec-tiles").innerHTML = [
   tile("Supplier OTIF", pct(E.otif), "to promise; illustrative target 95%", ["Below target", "crit"]),
   tile("Ready by production need", pct(E.ready_by_need), "PO lines accepted by required-by date", ["Critical gap", "crit"]),
   tile("Procurement committed", pkr(E.committed_m, 0), `invoiced ${pkr(E.invoiced_m, 0)} net of credits · paid ${pkr(E.paid_m, 0)} incl. GST`, null),
-  tile("Raw-material stock value", pkr(E.inventory_value_m, 2), `at snapshot ${D.as_of}`, null),
+  tile("Inventory investment", pkr(E.inventory_value_m, 2), `raw material ${pkr(E.raw_value_m, 2)} + finished jeans ${pkr(E.fg_value_m, 2)}, ${D.stock_as_of} · turnover ${fmt(E.turns, 1)}× a year, high because stock runs out (${fmt(E.turns_improved, 1)}× with M2 improved policy)`, null),
   tile("Customer fill rate", pct(E.fill_rate_baseline), `baseline policy; ${pct(E.fill_rate_improved)} with M2 improved policy`, ["Improve", "serious"]),
-  tile("Items to reorder now", `${E.reorder_items} of ${D.inventory.length}`, `lots worth ${pkr(C.reorder_value / 1e6, 2)}`, ["Act", "crit"]),
+  tile("Items at or below reorder point", `${E.reorder_items} of ${D.inventory.length}`, `at Milestone 2's reorder points; ${C.reorder_forecast} of ${D.inventory.length} at the forecast rate`, ["Act", "crit"]),
   tile("Overdue supplier payables", pkr(E.overdue_m), `of ${pkr(E.ap_open_m)} open AP`, ["Review", "warn"]),
 ].join("");
 const topRisk = D.register.filter(r => r.criticality === "High");
 $("#exec-issues").innerHTML = [
-  [`Expedite ${D.register.length} open PO lines already past their need date`, `${topRisk.length} are high-criticality (line-stopping). Owner: Procurement. See Predictive risk.`],
-  [`Release ${E.reorder_items} replenishment lots (${pkr(C.reorder_value / 1e6, 2)})`, `Switch to the daily inventory-position trigger from Milestone 2, which lifted modelled fill from ${pct(E.fill_rate_baseline)} to ${pct(E.fill_rate_improved)}. Owner: Inventory Planning.`],
-  [`Fix supply readiness: only ${pct(E.ready_by_need)} of lines arrive before production needs them`, `Use the PO risk model at PO release to expedite High-band lines and qualify a local backup source for denim and trims (Milestone 4). Owner: COO.`],
+  [`Expedite ${D.register.length} open PO lines already past their need date`, `${topRisk.length} are high-criticality (line-stopping). ${C.empty_items.map(x => `Check ${x.sku} first (${x.lines.join(", ")}): almost none was on hand on ${D.stock_as_of}.`).join(" ")} Owner: Procurement. See Predictive risk.`],
+  [`Release ${C.release_lots} replenishment lots (${pkr(C.release_value / 1e6, 2)}) and hold ${C.hold_lots}`, `The ${C.hold_lots} held lots (${C.hold_items.join(", ")}, ${pkr(C.hold_value / 1e6, 2)}) clear their reorder point at the forecast rate. ${C.release_open_po} of the ${C.release_lots} materials already have an open PO, so check it before ordering again. Switch to the daily inventory-position trigger from Milestone 2, which lifted modelled fill from ${pct(E.fill_rate_baseline)} to ${pct(E.fill_rate_improved)}. Owner: Inventory Planning.`],
+  [`Fix supply readiness: only ${pct(E.ready_by_need)} of lines arrive before production needs them`, `Hold any PO promised ${ML_CUT} days or less before its need date, or after it, until the supplier confirms the date, and qualify a local backup source for denim and trims (Milestone 4). Owner: COO.`],
 ].map(([b, s]) => `<li><div><b>${esc(b)}</b><span>${esc(s)}</span></div></li>`).join("");
 $("#chain").innerHTML = [
   ["1 · Forecast", fmt(C.weekly_forecast_pairs) + " pairs/wk", "SES α 0.6, Milestone 1 data"],
   ["2 · BOM", fmt(C.denim_m_per_pair, 3) + " m denim/pair", `≈ ${fmt(C.denim_weekly_m)} m denim per week`],
-  ["3 · Inventory", C.materials_reorder + " items ≤ ROP", "Milestone 2 safety stock & ROP"],
+  ["3 · Inventory", C.materials_reorder + " items ≤ ROP", `Milestone 2 rate; ${C.reorder_forecast} at the forecast rate`],
   ["4 · Procurement", pct(C.ready_by_need_pct) + " ready", "Milestone 4 source-to-pay"],
   ["5 · ML alert", C.high_risk + " lines to expedite", "PO miss-need risk model"],
 ].map(([t, b, s]) => `<div class="step"><span class="t">${esc(t)}</span><b>${esc(b)}</b><small>${esc(s)}</small></div>`).join("");
@@ -381,7 +384,7 @@ function drawProc() {
     tile("Suppliers in view", sup.length, `${fmt(wl)} PO lines`),
     tile("External spend in view", pkr(spend), "committed, excl. interunit"),
     tile("OTIF in view", pct(wotif), "line-weighted", wotif < 95 ? ["Below 95%", "crit"] : ["On target", "good"]),
-    tile("PR → PO cycle", fmt(K.pr_to_po_days, 1) + " days", `RFQ → award ${fmt(K.rfq_to_award_days, 1)} days (all suppliers)`),
+    tile("PR → PO cycle", fmt(K.pr_to_po_days, 1) + " days", `RFQ → award ${fmt(K.rfq_to_award_days, 1)} days · payment terms average ${fmt(K.avg_payment_terms_days)} days, weighted by spend (all)`),
     tile("Price variance", pkr(K.ppv_PKR / 1e6, 2), "negative = paid below reference (all)"),
     tile("Realised savings", pkr(K.realized_savings_PKR / 1e6, 1), `leakage ${pkr(K.leakage_PKR / 1e6, 2)} (all)`),
     tile("Missed invoice discounts", pkr(K.missed_discount_PKR / 1e6, 2), "agreed − realised (all)", K.missed_discount_PKR > 0 ? ["Recover", "warn"] : null),
@@ -391,7 +394,7 @@ function drawProc() {
     {k: "id", h: "Supplier"}, {k: "name", h: "Name"}, {k: "origin", h: "Origin"}, {k: "segment", h: "Segment"},
     {k: "lines", h: "Lines", n: 1, f: v => fmt(v)}, {k: "spend_m", h: "Spend PKR m", n: 1, f: v => fmt(v, 2)},
     {k: "otif", h: "OTIF %", n: 1, f: v => fmt(v, 1)}, {k: "quality", h: "Quality accept %", n: 1, f: v => fmt(v, 2)},
-    {k: "model_risk", h: "Model risk %", n: 1, f: v => fmt(v, 1)}, {k: "overdue_m", h: "Overdue PKR m", n: 1, f: v => fmt(v, 2)},
+    {k: "model_risk", h: "Model risk %", n: 1, f: v => fmt(v, 1)}, {k: "terms", h: "Payment terms (days)", n: 1, f: v => v ? fmt(v) : "–"}, {k: "overdue_m", h: "Overdue PKR m", n: 1, f: v => fmt(v, 2)},
     {k: "risk_index", h: "Risk index", n: 1, f: v => `<b>${fmt(v, 1)}</b>`}], sup, {sort: "risk_index", caption: "Supplier risk ranking, highest first"});
 }
 $("#f-origin").onchange = $("#f-seg").onchange = drawProc;
@@ -400,14 +403,15 @@ $("#f-origin").onchange = $("#f-seg").onchange = drawProc;
 const INV = D.inventory.filter(x => x.cls !== "Finished goods");
 [...new Set(D.inventory.map(x => x.cls))].forEach(c => $("#f-cls").insertAdjacentHTML("beforeend", `<option>${esc(c)}</option>`));
 ["Reorder now", "Approaching ROP", "Healthy", "Excess / slow"].forEach(c => $("#f-status").insertAdjacentHTML("beforeend", `<option>${c}</option>`));
+$("#inv-hist").textContent = fmt(C.history_pairs_day); $("#inv-fc").textContent = fmt(C.forecast_pairs_day);
 function invRows() { const c = $("#f-cls").value, s = $("#f-status").value; return D.inventory.filter(x => (!c || x.cls === c) && (!s || x.status === s)); }
 function drawInv() {
   const rows = invRows(), reorder = rows.filter(x => x.status === "Reorder now");
   $("#inv-tiles").innerHTML = [
     tile("Items in view", rows.length, "item-locations"),
-    tile("Order now", reorder.length, "position ≤ reorder point", reorder.length ? ["Act", "crit"] : ["None", "good"]),
-    tile("Replenishment value", "PKR " + fmt(reorder.reduce((a, x) => a + x.order_value, 0) / 1e6, 2) + "m", "whole lots at standard cost"),
-    tile("Stock value in view", "PKR " + fmt(rows.reduce((a, x) => a + x.value, 0) / 1e6, 2) + "m", "on hand × unit cost"),
+    tile("At or below ROP", reorder.length, `Milestone 2 rate; ${rows.filter(x => x.position <= x.rop_fc).length} at the forecast rate`, reorder.length ? ["Act", "crit"] : ["None", "good"]),
+    tile("Replenishment value", "PKR " + fmt(reorder.reduce((a, x) => a + x.order_value, 0) / 1e6, 2) + "m", `release ${rows.filter(x => x.advice === "Release now").length} lots now, hold ${rows.filter(x => x.advice.startsWith("Hold")).length}`),
+    tile("Stock value in view", "PKR " + fmt(rows.reduce((a, x) => a + x.value, 0) / 1e6, 2) + "m", `on hand × unit cost, ${D.stock_as_of} · system turnover ${fmt(E.turns, 1)}× a year`),
   ].join("");
   const st = {"Reorder now": "var(--crit)", "Approaching ROP": "var(--warn)", "Healthy": "var(--good)", "Excess / slow": "var(--serious)"};
   const bars = rows.filter(x => x.rop > 0).map(x => ({label: x.sku, v: Math.min(x.position / x.rop, 3), over: x.position / x.rop > 3, color: st[x.status],
@@ -416,10 +420,11 @@ function drawInv() {
     legend: `<div class="legend">${Object.entries(st).map(([k, v]) => `<span><i style="background:${v};height:10px;width:10px;border-radius:3px"></i>${k}</span>`).join("")}</div>`});
   table("#inv-table", [
     {k: "sku", h: "Item"}, {k: "name", h: "Description"}, {k: "abc", h: "ABC"}, {k: "xyz", h: "XYZ"},
-    {k: "position", h: "Position", n: 1, f: (v, r) => fmt(v, 0) + " " + r.uom}, {k: "rop", h: "ROP", n: 1, f: v => fmt(v)},
-    {k: "safety_stock", h: "Safety stock", n: 1, f: v => fmt(v)}, {k: "days_supply", h: "Days supply", n: 1, f: v => fmt(v, 1)},
+    {k: "position", h: "Position", n: 1, f: (v, r) => fmt(v, 0) + " " + r.uom}, {k: "rop", h: "ROP", n: 1, f: v => fmt(v)}, {k: "rop_fc", h: "ROP at forecast", n: 1, f: v => fmt(v)},
+    {k: "safety_stock", h: "Safety stock", n: 1, f: v => fmt(v)}, {k: "days_supply", h: "Days supply", n: 1, f: v => fmt(v, 1)}, {k: "turns", h: "Turns a year", n: 1, f: v => fmt(v, 1)},
     {k: "status", h: "Status", f: v => pill(v, statusOf(v))}, {k: "order", h: "Order qty", n: 1, f: v => v ? `<b>${fmt(v)}</b>` : "–"},
-    {k: "order_value", h: "Order PKR", n: 1, f: v => v ? fmt(v) : "–"}], rows, {sort: "order_value", caption: "Replenishment recommendations, largest value first"});
+    {k: "order_value", h: "Order PKR", n: 1, f: v => v ? fmt(v) : "–"},
+    {k: "advice", h: "Advice", f: v => esc(v)}, {k: "open_po", h: "Open PO lines", n: 1, f: v => v || "–"}], rows, {sort: "order_value", caption: "Replenishment recommendations, largest value first"});
   const ser = F.series, xs = ser.map(s => s.week).concat(F.forward.map(f => f.week)), nH = ser.length;
   const hold = {}; F.holdout.forEach(h => hold[h.week] = h.forecast);
   const marks = ser.map((s, i) => ({i, v: s.actual, n: s.note})).filter(m => m.n).slice(0, 4);
@@ -450,6 +455,9 @@ drawLift(); drawAbl();
 table("#ml-comp", [{k: "model", h: "Approach"}, {k: "roc_auc", h: "ROC-AUC", n: 1, f: v => fmt(v, 3)}, {k: "segment_roc_auc", h: "Where rule is blind", n: 1, f: v => fmt(v, 3)},
   {k: "recall", h: "Recall", n: 1, f: v => pct(v * 100)}, {k: "precision", h: "Precision", n: 1, f: v => pct(v * 100)}, {k: "flagged_share", h: "Flagged", n: 1, f: v => pct(v * 100)}], ML.comparison, {caption: "Same unseen test months for every approach"});
 $("#ml-read").innerHTML = `<b>Reading:</b> the rule alone is precise (${pct(rule.precision * 100)}) but catches only ${pct(rule.recall * 100)} of misses. Adding the stage-2 model lifts recall to ${pct(best.recall * 100)} at ${pct(best.precision * 100)} precision by ranking the lines the rule calls safe: a line with zero buffer days is far riskier than one with a week. <b>What did not help:</b> ${fmt(card.features.length - 3)} other leakage-safe signals (supplier and material history, order size, sourcing path, season, category) were tested. Without the date cushion they score ${fmt(card.segment_auc_without_cushion, 3)}, close to a coin flip, and adding them to the buffer did not beat buffer alone (${fmt(card.segment_auc_all, 3)} vs ${fmt(card.segment_auc_buffer_only, 3)}). In this synthetic data, QA rejections and delivery noise are drawn at random, so no issue-day field can predict them. Real ERP history is needed to test supplier-specific drivers. Accuracy is not reported because it hides false negatives.`;
+$("#gate-sub").textContent = `With buffer days as its only input, the model works as a cutoff: it flags any line with ${ML_CUT} buffer days or less. A wider check catches more late lines but holds more orders.`;
+table("#ml-gate", [{k: "gate", h: "Hold for date confirmation when the buffer is"}, {k: "recall", h: "Late lines caught", n: 1, f: v => pct(v)}, {k: "precision", h: "Precision", n: 1, f: v => pct(v)},
+  {k: "flagged", h: "Share of all lines held", n: 1, f: v => pct(v)}, {k: "false_alarms", h: "False alarms", n: 1, f: v => fmt(v)}], ML.gate, {caption: "Unseen test months"});
 $("#ml-card").innerHTML = [["Target", card.target], ["Design", card.design], ["Train / test", `${card.train_period} / ${card.test_period} (time-based split, no shuffling)`],
   ["Base rate", `${pct(card.positive_rate_train)} train · ${pct(card.positive_rate_test)} test · ${pct(card.segment_positive_rate_test)} on lines the rule calls safe`],
   ["Rule scores (training miss rate)", Object.entries(card.rule_rates).map(([k, v]) => `${k}: ${pct(v)}`).join(" · ")],
@@ -458,8 +466,8 @@ $("#ml-card").innerHTML = [["Target", card.target], ["Design", card.design], ["T
   ["Validation PR-AUC", Object.entries(card.validation_pr_auc).map(([k, v]) => `${k}: ${fmt(v, 3)}`).join(" · ")],
   ["Top permutation importance", ML.importance.slice(0, 4).map(f => `${f.feature} ${fmt(f.value, 3)}`).join(" · ")],
   ["Excluded (leakage)", card.excluded.join(", ")], ["Signals tested", card.features.join(", ")]].map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
-$("#reg-sub").textContent = `${D.register.length} PO lines were still open on ${D.as_of}. Every one is already past its production need date, so it is a certain miss and goes straight to expedite (rule, not model). Sorted by criticality.`;
-table("#reg-open", [{k: "line", h: "PO line"}, {k: "material", h: "Material"}, {k: "supplier", h: "Supplier", f: v => `<span class="nw">${esc(v)}</span>`}, {k: "criticality", h: "Criticality", f: v => pill(v, statusOf(v === "High" ? "Critical" : v === "Medium" ? "Medium" : "Low"))},
+$("#reg-sub").textContent = `${D.register.length} PO lines were still open on ${D.as_of}. Every one is already past its production need date, so it is a certain miss and goes straight to expedite (rule, not model). Ranked by criticality, then need date. The stock-cover column uses the ${D.stock_as_of} stock count.${C.empty_items.map(x => ` ${x.sku} had almost none on hand then, so check ${x.lines.join(", ")} first.`).join("")}`;
+table("#reg-open", [{k: "priority", h: "Rank", n: 1}, {k: "line", h: "PO line"}, {k: "material", h: "Material"}, {k: "supplier", h: "Supplier", f: v => `<span class="nw">${esc(v)}</span>`}, {k: "criticality", h: "Criticality", f: v => pill(v, statusOf(v === "High" ? "Critical" : v === "Medium" ? "Medium" : "Low"))},
   {k: "need", h: "Need date", f: v => `<span class="nw">${esc(v)}</span>`}, {k: "days_to_need", h: "Days vs need", n: 1, f: v => fmt(v)}, {k: "open_qty", h: "Open qty", n: 1, f: v => fmt(v)}, {k: "cover", h: "Stock cover (days)", n: 1, f: v => fmt(v, 1)},
   {k: "band", h: "Band", f: v => pill(v, statusOf(v))}, {k: "action", h: "Action"}, {k: "consequence", h: "Consequence"}], D.register, {caption: "Open lines to expedite"});
 $("#ew-sub").textContent = `What the register would have shown on ${EW.summary.decision_date} for the ${EW.summary.lines} lines due in the next 31 days, scored by a model that never saw them. The rule flagged ${EW.summary.by_rule} lines (${EW.summary.misses_caught_by_rule} missed); the model flagged ${EW.summary.by_model} more (${EW.summary.misses_caught_by_model} missed). The last column shows what actually happened: ${pct(EW.summary.miss_rate_high)} of High-band lines missed vs ${pct(EW.summary.miss_rate_low)} of Low-band lines. Recall on this slice was ${pct(EW.summary.recall)} (${EW.summary.missed_by_model} misses not flagged), so Low-band critical materials still need routine ASN checks.`;
@@ -472,7 +480,8 @@ $("#f-band").onchange = $("#f-crit").onchange = drawEW;
 /* ---------- scenarios ---------- */
 const ropFormula = (x, dm, add) => { const d = x.mean_daily * dm, sd = x.sd_daily * dm, L = x.lead_days + add; return d * L + x.z * Math.sqrt(L * sd * sd + d * d * x.lead_sd * x.lead_sd); };
 // Base = Milestone 2's reorder point (matches the CEO overview); scenarios move it by the formula's change.
-const ropOf = (x, dm, add) => x.rop + (ropFormula(x, dm, add) - ropFormula(x, 1, 0));
+// With the forecast rate chosen, the base is the same formula at forecast × BOM.
+const ropOf = (x, dm, add) => { const fc = $("#s-rate").value === "fc", k = fc ? x.fc_ratio : 1; return (fc ? x.rop_fc : x.rop) + (ropFormula(x, dm * k, add) - ropFormula(x, k, 0)); };
 function drawScn() {
   const dem = +$("#s-dem").value, lt = +$("#s-lt").value, cut = +$("#s-cut").value, dm = 1 + dem / 100;
   $("#v-dem").textContent = (dem >= 0 ? "+" : "") + dem + "%"; $("#v-lt").textContent = "+" + lt + " days"; $("#v-cut").textContent = cut + "%";
@@ -485,16 +494,17 @@ function drawScn() {
     tile("Inventory cut target", "PKR " + fmt(target / 1e6, 2) + "m", `${cut}% of raw-material stock value`),
     tile("Releasable without breaching ROP", "PKR " + fmt(releasable / 1e6, 2) + "m", "on hand above the new ROP", releasable >= target ? ["Target feasible", "good"] : ["Target breaches ROP", "serious"]),
   ].join("");
-  $("#scn-read").innerHTML = `<b>Decision:</b> ${flip.length ? `${flip.map(f => f.sku).join(", ")} newly fall below their reorder point, so release those lots first. ` : "No additional items fall below ROP. "}` +
+  $("#scn-read").innerHTML = `<b>Decision:</b> ${flip.length ? `${flip.map(f => f.sku).join(", ")} newly fall below their reorder point, so review those lots first. ` : "No additional items fall below ROP. "}` +
     (releasable >= target ? `The ${cut}% inventory cut can come from stock above ROP without raising stockout risk.` : `A ${cut}% cut would push items below ROP; cut only PKR ${fmt(releasable / 1e6, 2)}m now and revisit after supply readiness improves.`) +
     ` <span class="small">Normal approximation; intermittent MRO spares are rough.</span>`;
   table("#scn-table", [{k: "sku", h: "Item"}, {k: "base", h: "Base ROP", n: 1, f: v => fmt(v)}, {k: "new", h: "New ROP", n: 1, f: v => fmt(v)}, {k: "position", h: "Position", n: 1, f: v => fmt(v)},
     {k: "below1", h: "Status", f: (v, r) => v ? pill(r.below0 ? "Already below" : "Newly below", r.below0 ? "serious" : "crit") : pill("Above ROP", "good")}, {k: "dval", h: "Δ ROP value PKR", n: 1, f: v => fmt(v)}],
     rows, {sort: "dval", caption: "ROP change by item"});
 }
+$("#s-rate").onchange = drawScn;
 ["#s-dem", "#s-lt", "#s-cut"].forEach(s => $(s).oninput = drawScn);
-$("#s-reset").onclick = () => { $("#s-dem").value = 0; $("#s-lt").value = 0; $("#s-cut").value = 0; drawScn(); };
-table("#scn-static", [{k: "scenario", h: "Scenario"}, {k: "materials_below_rop", h: "Items ≤ ROP", n: 1}, {k: "change_vs_base", h: "Δ vs base", n: 1}, {k: "extra_rop_value_PKR", h: "Δ value PKR", n: 1, f: v => fmt(v)}, {k: "note", h: "Note"}], D.scenarios, {caption: "Executive decision challenge, pre-computed"});
+$("#s-reset").onclick = () => { $("#s-rate").value = ""; $("#s-dem").value = 0; $("#s-lt").value = 0; $("#s-cut").value = 0; drawScn(); };
+table("#scn-static", [{k: "scenario", h: "Scenario"}, {k: "materials_below_rop", h: "Items ≤ ROP", n: 1}, {k: "change_vs_base", h: "Δ vs base", n: 1}, {k: "below_rop_at_forecast_rate", h: "Items ≤ ROP at forecast rate", n: 1}, {k: "extra_rop_value_PKR", h: "Δ value PKR", n: 1, f: v => fmt(v)}, {k: "note", h: "Note"}], D.scenarios, {caption: "Executive decision challenge, pre-computed"});
 
 /* ---------- risk & ESG ---------- */
 (function () {
@@ -524,6 +534,9 @@ table("#kpidefs", [{k: "k", h: "KPI"}, {k: "f", h: "Formula"}, {k: "s", h: "Sour
   {k: "Committed spend", f: "Σ external PO commitment, excl. interunit denim transfer and GST", s: "M4"},
   {k: "Overdue payables", f: "Open AP past due date incl. GST", s: "M4"},
   {k: "Reorder point", f: "d̄·L + z·√(L·σd² + d̄²·σL²); empirical for intermittent MRO", s: "M2"},
+  {k: "ROP at forecast", f: "Same formula with d̄ = M1 forecast × BOM and σd scaled in proportion; spares and finished goods keep the M2 value", s: "Capstone"},
+  {k: "Inventory turnover", f: "Finished-goods issue value over the 182-day back-test, annualised ÷ average inventory value", s: "M2"},
+  {k: "Payment terms", f: "Supplier credit days, weighted by external commitment", s: "M4"},
   {k: "Inventory position", f: "On hand + on order − backorders", s: "M2"},
   {k: "Fill rate", f: "Fulfilled pairs ÷ requested pairs, 182-day holdout", s: "M2"},
   {k: "HHI", f: "Σ (supplier share of external spend in %)²; > 2,500 = concentrated", s: "M4"},
@@ -531,9 +544,11 @@ table("#kpidefs", [{k: "k", h: "KPI"}, {k: "f", h: "Formula"}, {k: "s", h: "Sour
 $("#limits").innerHTML = ["All transactions are synthetic, generated with fixed seeds (353 for the Milestone 1 demand history, 42 for the rest) and calibrated to public context; no Nishat Mills internal data is used.",
   "The PO model is trained on synthetic delays. Only the date cushion carries signal: the generator draws QA rejections and delivery noise at random, so the 18 other tested signals add nothing. Real ERP history is needed to test supplier-specific drivers.",
   "Every open PO line in the dataset is already past its need date, so today's register is rule-based; the model's value is shown with a back-test at 30 Sep 2026.",
+  "Milestone 2's published reorder points use past planned output, not the Milestone 1 forecast. The forecast-rate ROP on this page shows what changes; the published values are kept as submitted.",
+  `Stock is counted on ${D.stock_as_of} and purchase orders on ${D.as_of}, so deliveries in between are not in the stock figures.`,
   "Scenario ROPs use the normal approximation, which is weak for intermittent MRO spares.",
   "Transport CO2e uses an assumed 0.85 kg per packed pair (the Milestone 3 assumption) and 0.10 kg CO2e per tonne-km; water and energy are not modelled.",
-  "Recommendations are documented business rules, not mathematical optimisation (optimisation was done only in Milestone 3)."].map(x => `<li>${esc(x)}</li>`).join("");
+  "Recommendations are documented business rules, not mathematical optimisation (optimisation was done only in the Milestone 3 network and Milestone 4 sourcing models)."].map(x => `<li>${esc(x)}</li>`).join("");
 
 /* ---------- draw ---------- */
 function redraw() {
